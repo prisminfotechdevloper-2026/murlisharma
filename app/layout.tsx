@@ -17,13 +17,12 @@ const tiroDevanagari = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://murlisharma.vercel.app"),
   title: "पंडित मुरली शर्मा जी | माँ बगलामुखी हवन पूजा, नलखेड़ा",
   description:
     "माँ बगलामुखी सिद्ध पीठ नलखेड़ा में वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान, ऑनलाइन संकल्प एवं धार्मिक मार्गदर्शन।",
   icons: {
-    icon: [
-      { url: "/images/brand-logo.png", type: "image/png" },
-    ],
+    icon: [{ url: "/images/brand-logo.png", type: "image/png" }],
     shortcut: "/images/brand-logo.png",
     apple: "/images/brand-logo.png",
   },
@@ -31,16 +30,25 @@ export const metadata: Metadata = {
     title: "पंडित मुरली शर्मा जी • माँ बगलामुखी हवन पूजा, नलखेड़ा",
     description:
       "वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान एवं नलखेड़ा या ऑनलाइन पूजा बुकिंग के लिए संपर्क करें।",
+    url: "https://murlisharma.vercel.app",
+    siteName: "पंडित मुरली शर्मा जी",
     images: [
       {
-        url: "/images/dham-hero-nalkheda.jpg",
+        url: "/images/brand-logo.png",
         width: 1200,
         height: 630,
-        alt: "माँ बगलामुखी मंदिर नलखेड़ा",
+        alt: "पंडित मुरली शर्मा जी - माँ बगलामुखी धाम, नलखेड़ा",
       },
     ],
     locale: "hi_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "पंडित मुरली शर्मा जी • माँ बगलामुखी हवन पूजा, नलखेड़ा",
+    description:
+      "वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान एवं नलखेड़ा या ऑनलाइन पूजा बुकिंग के लिए संपर्क करें।",
+    images: ["/images/brand-logo.png"],
   },
 };
 
