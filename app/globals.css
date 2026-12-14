@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFFDF8;
+  color: #3B1206;
+  font-family: var(--font-noto), Arial, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-tiro), var(--font-noto), Georgia, serif;
+}
+
+
+@keyframes mantraMarquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.anim-mantra-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: mantraMarquee 18s linear infinite;
+}
+
+.anim-mantra-marquee:hover {
+  animation-play-state: paused;
 }
