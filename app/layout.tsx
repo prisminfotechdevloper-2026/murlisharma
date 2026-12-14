@@ -21,7 +21,9 @@ export const metadata: Metadata = {
   description:
     "माँ बगलामुखी सिद्ध पीठ नलखेड़ा में वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान, ऑनलाइन संकल्प एवं धार्मिक मार्गदर्शन।",
   icons: {
-    icon: "/images/brand-logo.png",
+    icon: [
+      { url: "/images/brand-logo.png", type: "image/png" },
+    ],
     shortcut: "/images/brand-logo.png",
     apple: "/images/brand-logo.png",
   },
