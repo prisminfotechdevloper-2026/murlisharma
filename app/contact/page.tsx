@@ -121,7 +121,7 @@ export default function ContactPage() {
                     {isHi ? "मोबाइल नंबर" : "Mobile Number"}
                   </p>
                   <a
-                    href={`tel:${COMMON_INFO.phone}`}
+                    href={`tel:${COMMON_INFO.phone || "9993438840"}`}
                     className="font-bold text-base text-[#3B1206] hover:text-[#EA580C]"
                   >
                     9993438840
@@ -198,7 +198,6 @@ export default function ContactPage() {
             </div>
 
             <form onSubmit={handleWhatsAppSubmit} className="p-5 sm:p-6 space-y-4">
-              {/* Mode Toggle */}
               <div>
                 <label className="block text-sm font-bold text-[#3B1206] mb-2">
                   {isHi ? "अनुष्ठान का माध्यम चुनें *" : "Select Anushthan Mode *"}
@@ -244,7 +243,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Name & Mobile */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#3B1206] mb-1">
@@ -279,7 +277,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Gotra, City, State */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#3B1206] mb-1">
@@ -327,7 +324,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Service & Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#3B1206] mb-1">
@@ -359,7 +355,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Message */}
               <div>
                 <label className="block text-xs font-bold text-[#3B1206] mb-1">
                   {isHi ? "आपका संदेश / उद्देश्य" : "Message / Purpose"}
@@ -377,17 +372,6 @@ export default function ContactPage() {
                 />
               </div>
 
-              {/* Live Preview Box */}
-              <div className="bg-[#FFF8EB] border border-[#F3C98B] rounded-xl p-3.5 text-xs text-[#7C2D12] whitespace-pre-line">
-                <p className="font-bold mb-1 text-[#B43703]">
-                  {isHi
-                    ? "● लाइव संकल्प संदेश प्रीव्यू (WhatsApp पर ऐसा जाएगा):"
-                    : "● Live Sankalp Message Preview (Sent to WhatsApp):"}
-                </p>
-                {formattedWhatsAppText}
-              </div>
-
-              {/* Submit Button */}
               <button
                 type="submit"
                 className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm sm:text-base transition cursor-pointer"
