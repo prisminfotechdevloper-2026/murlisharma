@@ -27,13 +27,12 @@ import {
 } from "lucide-react";
 import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
-import HavanPricing from "@/components/home/HavanPricing";
 import HavanFinderComparison from "@/components/home/HavanFinderComparison";
 import ReviewsSlider from "@/components/home/ReviewsSlider";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import MobileActionBar from "@/components/layout/MobileActionBar";
-import BookingModal from "@/components/booking/BookingModal";
+import BookingModal, { HAVAN_PACKAGES } from "@/components/booking/BookingModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_DATA, COMMON_INFO } from "@/data/siteData";
 
@@ -71,7 +70,7 @@ const ANUSHTHAN_STEPS = {
     {
       step: "03",
       title: "हवन एवं औषधीय आहुति",
-      desc: "सामान्य, विशेष या 41 जड़ी-बूटी महाविशेष हवन के माध्यम से आहुति दी जाती है।",
+      desc: "सामान्य, विशेष, महाविशेष या महामंत्र अनुष्ठान के माध्यम से विधिपूर्वक आहुति दी जाती है।",
       icon: Flame,
     },
     {
@@ -97,7 +96,7 @@ const ANUSHTHAN_STEPS = {
     {
       step: "03",
       title: "Havan & Herbal Ahuti",
-      desc: "Sacred offerings with Vedic mantras across Samanya, Vishesh, or 41-herb Mahavishesh Havan.",
+      desc: "Sacred offerings with Vedic mantras across Samanya, Vishesh, Mahavishesh, or Mahamantar rituals.",
       icon: Flame,
     },
     {
@@ -113,12 +112,12 @@ const SPECIAL_DAYS = {
   hi: [
     { day: "मंगलवार", focus: "शत्रु बाधा निवारण, साहस एवं कोर्ट-कचहरी विजय" },
     { day: "शुक्रवार", focus: "लक्ष्मी प्राप्ति, सुख-समृद्धि एवं पारिवारिक शांति" },
-    { day: "विशेष पर्व / नवरात्रि", focus: "महाविशेष 41 जड़ी-बूटी हवन एवं विशेष अनुष्ठान" },
+    { day: "विशेष पर्व / नवरात्रि", focus: "महाविशेष हवन, लाल मिर्च हवन एवं महामंत्र अनुष्ठान" },
   ],
   en: [
     { day: "Tuesday", focus: "Enemy obstacle removal, courage & legal victory" },
     { day: "Friday", focus: "Lakshmi Prapti, prosperity & family harmony" },
-    { day: "Navratri & Auspicious Days", focus: "41-herb Mahavishesh Havan & special Anushthan" },
+    { day: "Navratri & Auspicious Days", focus: "Mahavishesh Havan, Lal Mirch Havan & Mahamantar Anushthan" },
   ],
 };
 
@@ -151,6 +150,10 @@ const FAQS = {
       a: "Maa Baglamukhi Siddha Peeth is located in Nalkheda, Madhya Pradesh.",
     },
   ],
+};
+
+const CTA_BTN_STYLE: React.CSSProperties = {
+  background: "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
 };
 
 export default function HomePage() {
@@ -243,10 +246,11 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="anim-shimmer-wrap inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#FFF7ED] text-[#C2410C] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                style={CTA_BTN_STYLE}
+                className="inline-flex items-center justify-center gap-1.5 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 shrink-0 anim-flame" />
-                <span>{content.nav.bookBtn}</span>
+                <span>{lang === "hi" ? "बुक करें →" : "Book Now →"}</span>
               </button>
             </div>
           </div>
@@ -351,8 +355,112 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Havan Dakshina Packages */}
-        <HavanPricing onOpenBooking={openBooking} />
+        {/* 4. All Havan & Mahamantar Anushthan Cards (Single Grid, No Duplicate Rows Below) */}
+        <section id="havan" className="py-10 sm:py-12 px-3 sm:px-4 bg-[#FFFDF8]">
+          <div className="max-w-7xl mx-auto space-y-7">
+            <div className="text-center space-y-1.5">
+              <p className="text-xs sm:text-sm font-bold text-[#B45309]">
+                ✦{" "}
+                {lang === "hi"
+                  ? "|| वैदिक एवं तांत्रिक हवन ||"
+                  : "|| Vedic & Tantrik Havan ||"}{" "}
+                ✦
+              </p>
+              <h2 className="font-heading text-xl sm:text-3xl md:text-4xl font-bold text-[#7C2D12]">
+                {lang === "hi"
+                  ? "हवन एवं महामंत्र अनुष्ठान सेवाएं"
+                  : "Havan & Mahamantar Anushthan Services"}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {HAVAN_PACKAGES.map((pkg) => {
+                const showPanditCount = Boolean(pkg.pandits);
+
+                return (
+                  <div
+                    key={pkg.id}
+                    className="bg-white rounded-2xl border border-[#E6A145] shadow-2xs hover:shadow-lg transition p-4 sm:p-5 flex flex-col justify-between space-y-4 min-w-0"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold bg-[#FFF2DB] text-[#B43703] px-3 py-1 rounded-full border border-[#E5A95C]/60">
+                          <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
+                          <span>{lang === "hi" ? pkg.badgeHi : pkg.badgeEn}</span>
+                        </span>
+
+                        <span className="font-heading text-lg sm:text-xl font-extrabold text-[#C2410C] bg-[#FFF8EB] border border-[#F3C98B] px-3 py-1 rounded-xl shrink-0">
+                          {pkg.fee}
+                        </span>
+                      </div>
+
+                      <h3 className="font-heading text-base sm:text-lg font-bold text-[#3B1206] leading-snug">
+                        {lang === "hi" ? pkg.hiTitle : pkg.enTitle}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#4A1808] leading-relaxed">
+                        {lang === "hi" ? pkg.hiDesc : pkg.enDesc}
+                      </p>
+
+                      <div
+                        className={`grid gap-2 text-xs ${
+                          showPanditCount ? "grid-cols-2" : "grid-cols-1"
+                        }`}
+                      >
+                        <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2 min-w-0">
+                          <Clock className="w-4 h-4 text-[#EA580C] shrink-0" />
+                          <div className="min-w-0">
+                            <p className="text-[11px] text-[#9A3412]">
+                              {lang === "hi" ? "समय" : "Duration"}
+                            </p>
+                            <p className="font-bold text-[#3B1206] truncate">
+                              {pkg.duration}
+                            </p>
+                          </div>
+                        </div>
+
+                        {showPanditCount && (
+                          <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2 min-w-0">
+                            <Users className="w-4 h-4 text-[#EA580C] shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[11px] text-[#9A3412]">
+                                {lang === "hi" ? "पंडित संख्या" : "Pandits"}
+                              </p>
+                              <p className="font-bold text-[#3B1206] truncate">
+                                {pkg.pandits}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="bg-[#FFF8EB] border border-[#F3C98B]/70 rounded-xl p-2.5 text-xs flex items-start gap-2">
+                        <Sparkles className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="font-bold text-[#7C2D12]">
+                            {lang === "hi" ? "सामग्री: " : "Samagri: "}
+                          </span>
+                          <span className="text-[#3B1206] break-words">
+                            {pkg.samagri}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openBooking(pkg.value)}
+                      style={CTA_BTN_STYLE}
+                      className="w-full hover:brightness-105 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                    >
+                      {lang === "hi" ? "बुक करें →" : "Book Now →"}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
         {/* 5. Interactive Havan Finder + Comparison Table */}
         <HavanFinderComparison onOpenBooking={openBooking} />
@@ -362,7 +470,9 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-6">
               <p className="text-xs font-bold text-[#C2410C]">
-                ✦ {lang === "hi" ? "वैदिक अनुष्ठान प्रक्रिया" : "SACRED RITUAL FLOW"} ✦
+                ✦{" "}
+                {lang === "hi" ? "वैदिक अनुष्ठान प्रक्रिया" : "SACRED RITUAL FLOW"}{" "}
+                ✦
               </p>
               <h2 className="font-heading text-xl sm:text-3xl font-bold text-[#7C2D12] mt-0.5">
                 ✦{" "}
@@ -468,9 +578,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="bg-orange-cta text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer"
+                style={CTA_BTN_STYLE}
+                className="hover:brightness-105 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer"
               >
-                {content.nav.bookBtn}
+                {lang === "hi" ? "बुक करें →" : "Book Now →"}
               </button>
             </div>
           </div>
