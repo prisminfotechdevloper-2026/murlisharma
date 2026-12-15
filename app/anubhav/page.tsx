@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 const HERO_IMAGE_CANDIDATES = [
+  "/images/hero-bg.jpg",
   "/images/brand-logo.png",
 ];
 
@@ -361,7 +362,7 @@ export default function AnubhavPage() {
       <TopBar />
       <Navbar />
 
-      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[410px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      <section className="relative overflow-hidden min-h-[360px] sm:min-h-[430px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B] bg-[#431407]">
         <img
           src={currentHeroSrc}
           alt={
@@ -374,18 +375,18 @@ export default function AnubhavPage() {
               prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
             );
           }}
-          className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #431407 0%, #9A3412 52%, #2B0D03 100%)",
+              "linear-gradient(180deg, rgba(46,11,2,0.52) 0%, rgba(74,24,6,0.38) 55%, rgba(46,11,2,0.68) 100%)",
           }}
         />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-9 space-y-4">
-          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
+          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/60 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-md">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               {isHi
@@ -394,13 +395,13 @@ export default function AnubhavPage() {
             </span>
           </p>
 
-          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-md">
+          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">
             {isHi
               ? "श्रद्धालुओं के अनुभव • एवं दिव्य समीक्षाएं"
               : "Devotee Experiences • & Sacred Reviews"}
           </h1>
 
-          <p className="text-xs sm:text-base text-[#FEF3C7] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-base text-white font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
             {isHi
               ? "माँ बगलामुखी सिद्ध पीठ नलखेड़ा में संपन्न हवन, विशेष अनुष्ठान एवं ऑनलाइन संकल्प के प्रमाण व भक्तों के अनुभव।"
               : "Verified feedback, sankalp updates, and devotional experiences from havans and anushthans at Nalkheda Dham."}
@@ -409,7 +410,7 @@ export default function AnubhavPage() {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href={`tel:${phoneRaw}`}
-              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4 fill-[#EA580C] text-[#EA580C]" />
               <span>{phoneRaw}</span>
@@ -419,7 +420,7 @@ export default function AnubhavPage() {
               href={heroWaHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>WhatsApp</span>
@@ -432,7 +433,7 @@ export default function AnubhavPage() {
                 background:
                   "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
               }}
-              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/45 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>{isHi ? "बुक करें →" : "Book Now →"}</span>

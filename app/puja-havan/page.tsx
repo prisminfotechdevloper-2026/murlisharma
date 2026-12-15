@@ -16,10 +16,13 @@ import {
   CalendarCheck,
   CheckCircle2,
   HelpCircle,
+  ChevronDown,
+  MapPin,
 } from "lucide-react";
 import { COMMON_INFO } from "@/data/siteData";
 
 const HERO_IMAGE_CANDIDATES = [
+  "/images/hero-bg.jpg",
   "/images/brand-logo.png",
 ];
 
@@ -134,10 +137,15 @@ export default function PujaHavanPage() {
   const [selectedService, setSelectedService] = useState(
     HAVAN_PACKAGES[0].value
   );
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const openBookingWith = (serviceValue: string) => {
     setSelectedService(serviceValue);
     setModalOpen(true);
+  };
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqIndex((prev) => (prev === idx ? null : idx));
   };
 
   const phoneRaw = COMMON_INFO.phone || "9993438840";
@@ -149,6 +157,10 @@ export default function PujaHavanPage() {
       : "Jai Maa Baglamukhi! I need details regarding Havan / Anushthan."
   )}`;
 
+  const mapsHref =
+    COMMON_INFO.mapUrl ||
+    "https://maps.google.com/?q=Maa+Baglamukhi+Mandir+Nalkheda";
+
   const currentHeroSrc =
     HERO_IMAGE_CANDIDATES[heroImgIdx] || "/images/brand-logo.png";
 
@@ -157,8 +169,8 @@ export default function PujaHavanPage() {
       <TopBar />
       <Navbar />
 
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[410px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      {/* Hero Banner with Visible Background Image */}
+      <section className="relative overflow-hidden min-h-[360px] sm:min-h-[430px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B] bg-[#431407]">
         <img
           src={currentHeroSrc}
           alt={
@@ -171,18 +183,18 @@ export default function PujaHavanPage() {
               prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
             );
           }}
-          className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #431407 0%, #9A3412 52%, #2B0D03 100%)",
+              "linear-gradient(180deg, rgba(46,11,2,0.52) 0%, rgba(74,24,6,0.38) 55%, rgba(46,11,2,0.68) 100%)",
           }}
         />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-9 space-y-4">
-          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
+          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/60 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-md">
             <Flame className="w-4 h-4 text-[#FDE68A]" />
             <span>
               {isHi
@@ -191,13 +203,13 @@ export default function PujaHavanPage() {
             </span>
           </p>
 
-          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-md">
+          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">
             {isHi
               ? "वैदिक पूजा, हवन • एवं महामंत्र अनुष्ठान"
               : "Vedic Puja, Havan • & Mahamantar Anushthan"}
           </h1>
 
-          <p className="text-xs sm:text-base text-[#FEF3C7] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-base text-white font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
             {isHi
               ? "सामान्य हवन (₹2450), विशेष हवन व महाविशेष हवन से लेकर स्पेशल लाल मिर्च हवन (₹21000) और 36,000 / 1,25,000 महामंत्र अनुष्ठान तक संपूर्ण वैदिक व्यवस्थाएं।"
               : "Complete Vedic arrangements from Samanya Havan (₹2450), Vishesh Havan & Mahavishesh Havan to Special Lal Mirch Havan (₹21000) and 36,000 / 1,25,000 Mahamantar Anushthan."}
@@ -211,7 +223,7 @@ export default function PujaHavanPage() {
                 background:
                   "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
               }}
-              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/45 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>{isHi ? "बुक करें →" : "Book Now →"}</span>
@@ -221,7 +233,7 @@ export default function PujaHavanPage() {
               href={waGeneralHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>WhatsApp</span>
@@ -229,7 +241,7 @@ export default function PujaHavanPage() {
 
             <a
               href={`tel:${phoneRaw}`}
-              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4 fill-[#EA580C] text-[#EA580C]" />
               <span>{phoneRaw}</span>
@@ -239,7 +251,6 @@ export default function PujaHavanPage() {
       </section>
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-3.5 sm:px-6 py-8 sm:py-12 space-y-12">
-        {/* 3-Step Anushthan Process */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {PROCESS_STEPS.map((item, idx) => (
             <RevealOnScroll key={item.step} delayMs={idx * 80}>
@@ -261,7 +272,6 @@ export default function PujaHavanPage() {
           ))}
         </section>
 
-        {/* All Puja & Havan Cards (No Duplicate Table) */}
         <section className="space-y-5">
           <RevealOnScroll>
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
@@ -366,7 +376,53 @@ export default function PujaHavanPage() {
           </div>
         </section>
 
-        {/* Helpful FAQ Section */}
+        <section>
+          <RevealOnScroll>
+            <div className="bg-white rounded-2xl border-2 border-[#E5A95C] p-5 sm:p-7 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-3xl">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B43703] bg-[#FFF2DB] px-3 py-1 rounded-full">
+                  <MapPin className="w-3.5 h-3.5 text-[#EA580C]" />
+                  <span>
+                    {isHi
+                      ? "माँ बगलामुखी मंदिर परिसर, नलखेड़ा (म.प्र.)"
+                      : "Maa Baglamukhi Temple Campus, Nalkheda (M.P.)"}
+                  </span>
+                </p>
+                <h2 className="font-heading text-lg sm:text-2xl font-bold text-[#2B0D03]">
+                  {isHi
+                    ? "व्यक्तिगत संकल्प व तिथि परामर्श के लिए संपर्क करें"
+                    : "Need Guidance on Sankalp Selection & Muhurat?"}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
+                  {isHi
+                    ? "यदि आप अपनी स्थिति के अनुसार सही हवन या महामंत्र अनुष्ठान चुनना चाहते हैं, तो पंडित मुरली शर्मा जी से सीधे कॉल या WhatsApp पर मार्गदर्शन ले सकते हैं।"
+                    : "Speak directly with Pandit Murli Sharma Ji on call or WhatsApp to choose the right havan or mahamantar anushthan."}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href={mapsHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#FFF8EB] hover:bg-[#FFF0D6] text-[#7C2D12] border border-[#E5A95C] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+                >
+                  Google Maps →
+                </a>
+                <a
+                  href={waGeneralHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition"
+                >
+                  <MessageCircle className="w-4 h-4 fill-white" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </RevealOnScroll>
+        </section>
+
         <section className="space-y-4">
           <RevealOnScroll>
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
@@ -377,19 +433,40 @@ export default function PujaHavanPage() {
             </h2>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {PUJA_FAQS.map((faq, idx) => (
-              <RevealOnScroll key={faq.qEn} delayMs={idx * 75}>
-                <div className="h-full bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs space-y-2 min-w-0">
-                  <h3 className="font-bold text-sm text-[#7C2D12] leading-snug">
-                    {isHi ? faq.qHi : faq.qEn}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed">
-                    {isHi ? faq.aHi : faq.aEn}
-                  </p>
-                </div>
-              </RevealOnScroll>
-            ))}
+          <div className="space-y-3">
+            {PUJA_FAQS.map((faq, idx) => {
+              const isExpanded = openFaqIndex === idx;
+
+              return (
+                <RevealOnScroll key={faq.qEn} delayMs={idx * 70}>
+                  <div className="bg-white rounded-2xl border border-[#F3C98B] shadow-2xs overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(idx)}
+                      aria-expanded={isExpanded}
+                      className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left font-bold text-xs sm:text-sm text-[#7C2D12] hover:bg-[#FFFBF2] transition cursor-pointer"
+                    >
+                      <span className="leading-snug">
+                        {isHi ? faq.qHi : faq.qEn}
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#FFF2DB] text-[#EA580C] flex items-center justify-center shrink-0">
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-[#FFF2DB] text-xs sm:text-sm text-[#3B1206] leading-relaxed bg-[#FFFDF9]">
+                        {isHi ? faq.aHi : faq.aEn}
+                      </div>
+                    )}
+                  </div>
+                </RevealOnScroll>
+              );
+            })}
           </div>
         </section>
       </main>

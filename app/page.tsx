@@ -27,7 +27,6 @@ import {
 } from "lucide-react";
 import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
-import HavanFinderComparison from "@/components/home/HavanFinderComparison";
 import ReviewsSlider from "@/components/home/ReviewsSlider";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
@@ -161,7 +160,7 @@ export default function HomePage() {
   const content = SITE_DATA[lang];
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [lightboxImg, setLightboxImg] = useState<{ src: string; title: string } | null>(
     null
   );
@@ -355,7 +354,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. All Havan & Mahamantar Anushthan Cards (Single Grid, No Duplicate Rows Below) */}
+        {/* 4. All Havan & Mahamantar Anushthan Cards (Single Grid — No Duplicate Table Below) */}
         <section id="havan" className="py-10 sm:py-12 px-3 sm:px-4 bg-[#FFFDF8]">
           <div className="max-w-7xl mx-auto space-y-7">
             <div className="text-center space-y-1.5">
@@ -462,10 +461,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Interactive Havan Finder + Comparison Table */}
-        <HavanFinderComparison onOpenBooking={openBooking} />
-
-        {/* 6. 4-Step Anushthan Flow */}
+        {/* 5. 4-Step Anushthan Flow */}
         <section className="py-9 sm:py-11 px-3 sm:px-4 bg-[#FFF8EB] border-y border-[#F5D09A]">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-6">
@@ -512,7 +508,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Special Days & Muhurat Focus */}
+        {/* 6. Special Days & Muhurat Focus */}
         <section className="py-8 sm:py-10 px-3 sm:px-4 bg-[#FFFDF8]">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-center font-heading text-xl sm:text-2xl font-bold text-[#7C2D12] mb-5">
@@ -546,7 +542,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Nalkheda Yatra & Darshan Guidance Banner */}
+        {/* 7. Nalkheda Yatra & Darshan Guidance Banner */}
         <section className="py-8 sm:py-10 px-3 sm:px-4 bg-[#FFF8EB] border-y border-[#F5D09A]">
           <div className="max-w-7xl mx-auto bg-white border-2 border-[#E6A145] rounded-2xl p-5 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-2xs">
             <div className="space-y-1.5 text-center lg:text-left">
@@ -587,7 +583,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 9. Kyon Chunein Hamein? */}
+        {/* 8. Kyon Chunein Hamein? */}
         <section className="py-8 sm:py-10 px-3 sm:px-4 bg-[#FFFDF8]">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-center font-heading text-xl sm:text-3xl font-bold text-[#7C2D12] mb-5 sm:mb-6">
@@ -614,7 +610,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 10. Gallery Preview with Lightbox */}
+        {/* 9. Gallery Preview with Lightbox */}
         <section className="py-8 sm:py-10 px-3 sm:px-4 bg-[#FFF8EB] border-t border-[#F5D09A]">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between gap-2 mb-4">
@@ -654,10 +650,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 11. Verified Devotee Reviews Slider */}
+        {/* 10. Verified Devotee Reviews Slider */}
         <ReviewsSlider />
 
-        {/* 12. FAQ Accordion */}
+        {/* 11. FAQ Accordion (Closed by default until clicked) */}
         <section className="py-8 sm:py-10 px-3 sm:px-4 bg-[#FFFDF8] border-t border-[#F5D09A]">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-center font-heading text-lg sm:text-2xl font-bold text-[#7C2D12] mb-5">
@@ -670,7 +666,7 @@ export default function HomePage() {
 
             <div className="space-y-2.5">
               {faqList.map((item, idx) => {
-                const isOpen = openFaq === idx;
+                const isExpanded = openFaq === idx;
                 return (
                   <div
                     key={idx}
@@ -678,17 +674,18 @@ export default function HomePage() {
                   >
                     <button
                       type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#3B1206] cursor-pointer"
+                      onClick={() => setOpenFaq(isExpanded ? null : idx)}
+                      aria-expanded={isExpanded}
+                      className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#3B1206] hover:bg-[#FFFBF2] transition cursor-pointer"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#EA580C] shrink-0 transition-transform ${
-                          isOpen ? "rotate-180" : ""
+                        className={`w-4 h-4 text-[#EA580C] shrink-0 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-                    {isOpen && (
+                    {isExpanded && (
                       <div className="px-4 pb-3.5 text-xs sm:text-sm text-[#4A1808] leading-relaxed border-t border-[#FFF4E0] pt-2.5">
                         {item.a}
                       </div>
