@@ -4,9 +4,20 @@ import React, { useEffect, useRef, useState } from "react";
 import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BookingModal from "@/components/booking/BookingModal";
 import { useLanguage } from "@/context/LanguageContext";
-import { Star, MessageSquareQuote, ShieldCheck, Send, Sparkles } from "lucide-react";
 import { COMMON_INFO } from "@/data/siteData";
+import {
+  Phone,
+  MessageCircle,
+  Sparkles,
+  Star,
+  MessageSquareQuote,
+  ShieldCheck,
+  Send,
+  CalendarCheck,
+  CheckCircle2,
+} from "lucide-react";
 
 function RevealOnScroll({
   children,
@@ -33,7 +44,7 @@ function RevealOnScroll({
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     observer.observe(el);
@@ -45,7 +56,7 @@ function RevealOnScroll({
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
       className={`transform transition-all duration-700 ease-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       } ${className}`}
     >
       {children}
@@ -53,47 +64,128 @@ function RevealOnScroll({
   );
 }
 
+const HIGHLIGHTS_STATS = [
+  {
+    valueHi: "15+ वर्ष",
+    valueEn: "15+ Years",
+    labelHi: "वैदिक एवं तांत्रिक साधना अनुभव",
+    labelEn: "Vedic & Tantrik Sadhana Experience",
+  },
+  {
+    valueHi: "10,000+",
+    valueEn: "10,000+",
+    labelHi: "सफल हवन एवं अनुष्ठान संपन्न",
+    labelEn: "Completed Havans & Anushthans",
+  },
+  {
+    valueHi: "4.9 ★",
+    valueEn: "4.9 ★",
+    labelHi: "श्रद्धालुओं की विश्वास रेटिंग",
+    labelEn: "Devotee Trust Rating",
+  },
+  {
+    valueHi: "ऑनलाइन व मंदिर",
+    valueEn: "Mandir & Online",
+    labelHi: "नलखेड़ा धाम एवं घर से संकल्प",
+    labelEn: "Nalkheda Dham & Home Sankalp",
+  },
+];
+
 const SCREENSHOT_EXPERIENCES = [
   {
     id: "proof-1",
     tagHi: "WhatsApp संकल्प एवं वीडियो प्रमाण",
     tagEn: "WhatsApp Sankalp & Video Proof",
-    devoteeHi: "राजेश शर्मा • इंदौर",
-    devoteeEn: "Rajesh Sharma • Indore",
+    devoteeHi: "राजेश शर्मा • इंदौर (म.प्र.)",
+    devoteeEn: "Rajesh Sharma • Indore (M.P.)",
     serviceHi: "माँ बगलामुखी विशेष हवन",
     serviceEn: "Maa Baglamukhi Special Havan",
+    dateHi: "अनुष्ठान: ऑनलाइन संकल्प",
+    dateEn: "Mode: Online Sankalp",
     summaryHi:
-      "घर से ऑनलाइन संकल्प लिया था, समय पर हवन व संकल्प का वीडियो और फोटो प्राप्त हुए। कार्य में सकारात्मक प्रगति मिली।",
+      "घर से ऑनलाइन संकल्प लिया था, समय पर हवन व संकल्प का वीडियो और फोटो WhatsApp पर प्राप्त हुए। कार्य में सकारात्मक प्रगति मिली।",
     summaryEn:
-      "Booked online sankalp from home and received timely havan & sankalp photos and videos with positive progress.",
+      "Booked online sankalp from home and received timely havan & sankalp photos and videos on WhatsApp with positive progress.",
     rating: "5.0 ★",
   },
   {
     id: "proof-2",
     tagHi: "मंदिर दर्शन एवं प्रत्यक्ष हवन",
     tagEn: "Mandir Darshan & Havan",
-    devoteeHi: "अमित पाटीदार • कोटा",
-    devoteeEn: "Amit Patidar • Kota",
-    serviceHi: "स्पेशल लाल मिर्च हवन (4 पंडित)",
-    serviceEn: "Special Lal Mirch Havan (4 Pandits)",
+    devoteeHi: "अमित पाटीदार • कोटा (राज.)",
+    devoteeEn: "Amit Patidar • Kota (Raj.)",
+    serviceHi: "स्पेशल लाल मिर्च हवन (4 पंडित • ₹21000)",
+    serviceEn: "Special Lal Mirch Havan (4 Pandits • ₹21000)",
+    dateHi: "समय: 3 घंटा • नलखेड़ा मंदिर",
+    dateEn: "Duration: 3 Hrs • Nalkheda Temple",
     summaryHi:
-      "नलखेड़ा मंदिर में विधि-विधान से हवन संपन्न हुआ। पंडित जी व सभी विद्वान आचार्यों द्वारा पूर्ण मार्गदर्शन मिला।",
+      "नलखेड़ा मंदिर में 51 औषधि, लाल मिर्च व विधि-विधान से हवन संपन्न हुआ। पंडित जी व आचार्यों द्वारा पूर्ण मार्गदर्शन मिला।",
     summaryEn:
-      "Havan was performed with full Vedic rituals at Nalkheda temple with clear guidance from Pandit Ji and acharyas.",
+      "Havan was performed at Nalkheda temple with traditional rituals and clear guidance from Pandit Ji and acharyas.",
     rating: "5.0 ★",
   },
   {
     id: "proof-3",
     tagHi: "महामंत्र अनुष्ठान अनुभव",
     tagEn: "Mahamantar Anushthan Feedback",
-    devoteeHi: "विकास गुप्ता • जयपुर",
-    devoteeEn: "Vikas Gupta • Jaipur",
-    serviceHi: "36,000 महामंत्र अनुष्ठान",
-    serviceEn: "36,000 Mahamantar Anushthan",
+    devoteeHi: "विकास गुप्ता • जयपुर (राज.)",
+    devoteeEn: "Vikas Gupta • Jaipur (Raj.)",
+    serviceHi: "36,000 महामंत्र अनुष्ठान (21 पंडित • ₹31000)",
+    serviceEn: "36,000 Mahamantar Anushthan (21 Pandits • ₹31000)",
+    dateHi: "समय: 6 घंटा • अर्चन व अभिषेक",
+    dateEn: "Duration: 6 Hrs • Archana & Abhishek",
     summaryHi:
       "अनुष्ठान के प्रत्येक चरण की जानकारी समय पर मिली और परिवार में शांति व आत्मविश्वास का अनुभव हुआ।",
     summaryEn:
       "Received timely updates at every step of the anushthan along with peace and confidence at home.",
+    rating: "4.9 ★",
+  },
+  {
+    id: "proof-4",
+    tagHi: "वृहद अनुष्ठान अभिषेक अनुभव",
+    tagEn: "Grand Anushthan Abhishek Proof",
+    devoteeHi: "प्रदीप चौहान • नागपुर (महा.)",
+    devoteeEn: "Pradeep Chouhan • Nagpur (Maha.)",
+    serviceHi: "1,25,000 महामंत्र अनुष्ठान (35 पंडित • ₹51000)",
+    serviceEn: "1,25,000 Mahamantar Anushthan (35 Pandits • ₹51000)",
+    dateHi: "समय: 6 घंटा • वृहद अनुष्ठान",
+    dateEn: "Duration: 6 Hrs • Grand Anushthan",
+    summaryHi:
+      "35 पंडितों के साथ भव्य अनुष्ठान की व्यवस्था सुव्यवस्थित रही। संकल्प के अनुसार सभी विधि-विधान पूर्ण हुए।",
+    summaryEn:
+      "The grand anushthan with 35 pandits was smoothly arranged with complete adherence to sankalp rituals.",
+    rating: "5.0 ★",
+  },
+  {
+    id: "proof-5",
+    tagHi: "सामान्य हवन व पूजन प्रमाण",
+    tagEn: "Samanya Havan & Puja Proof",
+    devoteeHi: "कविता मालवीय • उज्जैन (म.प्र.)",
+    devoteeEn: "Kavita Malviya • Ujjain (M.P.)",
+    serviceHi: "सामान्य हवन एवं पूजन (₹2450)",
+    serviceEn: "Samanya Havan & Puja (₹2450)",
+    dateHi: "बुकिंग: त्वरित WhatsApp पुष्टि",
+    dateEn: "Booking: Quick WhatsApp Confirmation",
+    summaryHi:
+      "सामान्य हवन के लिए WhatsApp पर तुरंत संपर्क व समय मिला। पूजा अत्यंत श्रद्धा और शांतिपूर्ण वातावरण में हुई।",
+    summaryEn:
+      "Got instant WhatsApp coordination for Samanya Havan and experienced a calm, devotional ritual.",
+    rating: "5.0 ★",
+  },
+  {
+    id: "proof-6",
+    tagHi: "ऑनलाइन संकल्प फीडबैक",
+    tagEn: "Online Sankalp Feedback",
+    devoteeHi: "अंकित जैन • अहमदाबाद (गुज.)",
+    devoteeEn: "Ankit Jain • Ahmedabad (Guj.)",
+    serviceHi: "महाविशेष बगलामुखी अनुष्ठान एवं हवन",
+    serviceEn: "Mahavishesh Baglamukhi Anushthan & Havan",
+    dateHi: "नाम व गोत्र से संकल्प",
+    dateEn: "Sankalp by Name & Gotra",
+    summaryHi:
+      "बाहर रहकर भी नाम व गोत्र से संकल्प लेना सरल रहा। हवन समापन के बाद स्पष्ट अपडेट प्राप्त हुआ।",
+    summaryEn:
+      "Taking sankalp by name and gotra from outside was easy, with clear post-havan updates shared.",
     rating: "4.9 ★",
   },
 ];
@@ -138,17 +230,53 @@ const INITIAL_REVIEWS = [
       "Online sankalp was convenient even from outside, with regular updates keeping everything transparent.",
     stars: 5,
   },
+  {
+    nameHi: "राहुल चतुर्वेदी",
+    nameEn: "Rahul Chaturvedi",
+    cityHi: "ग्वालियर",
+    cityEn: "Gwalior",
+    pujaHi: "स्पेशल लाल मिर्च हवन (₹21000)",
+    pujaEn: "Special Lal Mirch Havan (₹21000)",
+    commentHi:
+      "शत्रु बाधा निवारण हेतु लाल मिर्च हवन विधिपूर्वक संपन्न हुआ। पंडित जी की वाणी और मार्गदर्शन अत्यंत प्रभावशाली रहा।",
+    commentEn:
+      "Lal Mirch Havan was performed properly with clear guidance and devotional discipline.",
+    stars: 5,
+  },
+  {
+    nameHi: "पूजा राठौर",
+    nameEn: "Pooja Rathore",
+    cityHi: "रतलाम",
+    cityEn: "Ratlam",
+    pujaHi: "36,000 महामंत्र अनुष्ठान (₹31000)",
+    pujaEn: "36,000 Mahamantar Anushthan (₹31000)",
+    commentHi:
+      "21 पंडितों द्वारा अर्चन, अभिषेक और हवन शांतिपूर्ण ढंग से हुआ। परिवार को सकारात्मक ऊर्जा महसूस हुई।",
+    commentEn:
+      "Archana, abhishek, and havan by 21 pandits went peacefully, bringing positive energy to our family.",
+    stars: 5,
+  },
 ];
 
 export default function AnubhavPage() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
 
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [reviews, setReviews] = useState(INITIAL_REVIEWS);
   const [reviewerName, setReviewerName] = useState("");
   const [reviewerCity, setReviewerCity] = useState("");
   const [reviewerPuja, setReviewerPuja] = useState("सामान्य हवन एवं पूजन (₹2450)");
   const [reviewerComment, setReviewerComment] = useState("");
+
+  const phoneRaw = COMMON_INFO.phone || "9993438840";
+  const waNumber = COMMON_INFO.whatsapp || "919993438840";
+
+  const heroWaHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    isHi
+      ? "जय माँ बगलामुखी! मुझे हवन / अनुष्ठान के अनुभव व बुकिंग के बारे में संपर्क करना है।"
+      : "Jai Maa Baglamukhi! I want to connect regarding Havan / Anushthan experiences and booking."
+  )}`;
 
   const handleAddReview = (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,9 +309,8 @@ export default function AnubhavPage() {
       `• अनुभव: ${cleanComment}`,
     ].join("\n");
 
-    const phone = COMMON_INFO.whatsapp || "919993438840";
     window.open(
-      `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`,
+      `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`,
       "_blank",
       "noopener,noreferrer"
     );
@@ -198,10 +325,27 @@ export default function AnubhavPage() {
       <TopBar />
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-12">
-        {/* Hero Header */}
-        <section className="text-center max-w-3xl mx-auto space-y-2.5 animate-fade-in">
-          <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] bg-[#FFF2DB] border border-[#E5A95C]/70 px-3.5 py-1 rounded-full">
+      {/* Full-Width Hero Section Matching Other Pages */}
+      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[400px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+        <img
+          src="/images/mandir-hero.jpg"
+          alt={
+            isHi
+              ? "माँ बगलामुखी मंदिर परिसर नलखेड़ा"
+              : "Maa Baglamukhi Temple Campus Nalkheda"
+          }
+          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(43,13,3,0.72) 0%, rgba(124,45,18,0.68) 55%, rgba(28,8,2,0.84) 100%)",
+          }}
+        />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               {isHi
@@ -209,48 +353,108 @@ export default function AnubhavPage() {
                 : "|| Jai Maa Baglamukhi • Nalkheda Dham ||"}
             </span>
           </p>
-          <h1 className="font-heading text-2xl sm:text-4xl font-bold text-[#2B0D03] tracking-tight">
-            {isHi ? "भक्तों के अनुभव एवं समीक्षाएं" : "Devotee Experiences & Reviews"}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#7C2D12] leading-relaxed">
+
+          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-md">
             {isHi
-              ? "संकल्प, हवन व महामंत्र अनुष्ठान के अनुभव विवरण और श्रद्धालुओं के वास्तविक रिव्यू।"
-              : "Experience highlights from sankalp, havan, and mahamantar anushthan along with devotee reviews."}
+              ? "श्रद्धालुओं के अनुभव • एवं दिव्य समीक्षाएं"
+              : "Devotee Experiences • & Sacred Reviews"}
+          </h1>
+
+          <p className="text-xs sm:text-base text-[#FEF3C7] max-w-2xl mx-auto leading-relaxed">
+            {isHi
+              ? "माँ बगलामुखी सिद्ध पीठ नलखेड़ा में संपन्न हवन, विशेष अनुष्ठान एवं ऑनलाइन संकल्प के प्रमाण व भक्तों के अनुभव।"
+              : "Verified feedback, sankalp updates, and devotional experiences from havans and anushthans at Nalkheda Dham."}
           </p>
+
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`tel:${phoneRaw}`}
+              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Phone className="w-4 h-4 fill-[#EA580C] text-[#EA580C]" />
+              <span>{phoneRaw}</span>
+            </a>
+
+            <a
+              href={heroWaHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <MessageCircle className="w-4 h-4 fill-white" />
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setBookingOpen(true)}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#EA580C] to-[#B43703] hover:brightness-110 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <CalendarCheck className="w-4 h-4" />
+              <span>{isHi ? "अभी पूजा बुक करें" : "Book Puja Now"}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+        {/* Trust & Experience Stats Strip */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {HIGHLIGHTS_STATS.map((stat, idx) => (
+            <RevealOnScroll key={stat.valueEn} delayMs={idx * 70}>
+              <div className="bg-white rounded-2xl border border-[#E5A95C] p-4 sm:p-5 text-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+                <p className="font-heading text-xl sm:text-2xl font-extrabold text-[#C2410C]">
+                  {isHi ? stat.valueHi : stat.valueEn}
+                </p>
+                <p className="text-xs text-[#5A1E08] font-medium mt-1">
+                  {isHi ? stat.labelHi : stat.labelEn}
+                </p>
+              </div>
+            </RevealOnScroll>
+          ))}
         </section>
 
         {/* Screenshot / Proof Style Experience Cards */}
-        <section className="space-y-4">
+        <section className="space-y-5">
           <RevealOnScroll>
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-              <ShieldCheck className="w-6 h-6 text-[#EA580C]" />
-              <span>
-                {isHi
-                  ? "अनुभव प्रमाण / स्क्रीनशॉट विवरण"
-                  : "Experience Proof / Screenshot Cards"}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
+                <ShieldCheck className="w-6 h-6 text-[#EA580C]" />
+                <span>
+                  {isHi
+                    ? "अनुभव प्रमाण एवं संकल्प विवरण"
+                    : "Experience Proof & Sankalp Highlights"}
+                </span>
+              </h2>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#15803D] bg-[#F0FDF4] border border-[#86EFAC] px-3 py-1 rounded-full">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{isHi ? "सत्यापित अनुभव" : "Verified Feedback"}</span>
               </span>
-            </h2>
+            </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SCREENSHOT_EXPERIENCES.map((item, idx) => (
-              <RevealOnScroll key={item.id} delayMs={idx * 90}>
-                <article className="h-full bg-white rounded-2xl border-2 border-[#E5A95C] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+              <RevealOnScroll key={item.id} delayMs={idx * 80}>
+                <article className="h-full bg-white rounded-2xl border-2 border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
                   <div>
                     <div className="bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] text-white px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-bold">
-                      <span>{isHi ? item.tagHi : item.tagEn}</span>
-                      <span className="shrink-0 bg-white/15 px-2 py-0.5 rounded-full">
+                      <span className="truncate">{isHi ? item.tagHi : item.tagEn}</span>
+                      <span className="shrink-0 bg-white/15 px-2.5 py-0.5 rounded-full">
                         {item.rating}
                       </span>
                     </div>
 
                     <div className="p-4 sm:p-5 space-y-3">
-                      <div className="bg-[#FFF8EB] border border-dashed border-[#E5A95C] rounded-xl p-3.5 space-y-1.5">
-                        <p className="text-xs font-bold text-[#B43703]">
-                          {isHi ? item.serviceHi : item.serviceEn}
-                        </p>
+                      <div className="bg-[#FFF8EB] border border-dashed border-[#E5A95C] rounded-xl p-3.5 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-[#9A3412]">
+                          <span>{isHi ? item.serviceHi : item.serviceEn}</span>
+                        </div>
                         <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed">
                           “{isHi ? item.summaryHi : item.summaryEn}”
+                        </p>
+                        <p className="text-[11px] font-semibold text-[#B43703] pt-1 border-t border-[#F3C98B]">
+                          {isHi ? item.dateHi : item.dateEn}
                         </p>
                       </div>
                     </div>
@@ -277,8 +481,8 @@ export default function AnubhavPage() {
 
             <div className="space-y-4">
               {reviews.map((rev, idx) => (
-                <RevealOnScroll key={`${rev.nameEn}-${idx}`} delayMs={idx * 70}>
-                  <div className="bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs hover:shadow-md hover:border-[#E5A95C] transition-all duration-300 space-y-2">
+                <RevealOnScroll key={`${rev.nameEn}-${idx}`} delayMs={idx * 65}>
+                  <div className="bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#E5A95C] transition-all duration-300 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <p className="font-bold text-sm sm:text-base text-[#2B0D03]">
@@ -314,7 +518,7 @@ export default function AnubhavPage() {
           </div>
 
           <RevealOnScroll className="lg:col-span-5" delayMs={120}>
-            <div className="bg-white rounded-2xl border border-[#E5A95C] shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-[#E5A95C] shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden">
               <div className="bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] text-white font-heading font-bold text-base sm:text-lg text-center py-3 px-4">
                 {isHi
                   ? "अपना अनुभव / रिव्यू लिखें"
@@ -417,6 +621,11 @@ export default function AnubhavPage() {
       </main>
 
       <Footer />
+
+      <BookingModal
+        isOpen={bookingOpen}
+        onClose={() => setBookingOpen(false)}
+      />
     </div>
   );
 }

@@ -16,6 +16,8 @@ export const HAVAN_PACKAGES = [
   {
     id: "samanya-havan",
     value: "Samanya Havan Puja (₹2450)",
+    badgeHi: "सामान्य सेवा",
+    badgeEn: "Standard Service",
     hiTitle: "सामान्य हवन एवं पूजन",
     enTitle: "Samanya Havan & Puja",
     hiDesc: "दैनिक/सामान्य वैदिक पूजन एवं हवन संकल्प।",
@@ -26,8 +28,42 @@ export const HAVAN_PACKAGES = [
     samagri: "सामान्य पूजन एवं हवन सामग्री",
   },
   {
+    id: "vishesh-havan",
+    value: "Vishesh Baglamukhi Havan",
+    badgeHi: "विशेष हवन",
+    badgeEn: "Vishesh Havan",
+    hiTitle: "विशेष बगलामुखी हवन एवं पूजन",
+    enTitle: "Vishesh Baglamukhi Havan & Puja",
+    hiDesc:
+      "विशेष संकल्प के साथ माँ बगलामुखी वैदिक पूजन, पाठ एवं हवन।",
+    enDesc:
+      "Special sankalp Maa Baglamukhi Vedic puja, path, and havan.",
+    fee: "संपर्क करें",
+    duration: "2 - 3 घंटे",
+    pandits: "2 - 3 पंडित",
+    samagri: "विशेष पूजन व हवन सामग्री",
+  },
+  {
+    id: "mahavishesh-havan",
+    value: "Mahavishesh Baglamukhi Havan",
+    badgeHi: "महाविशेष हवन",
+    badgeEn: "Mahavishesh Havan",
+    hiTitle: "महाविशेष बगलामुखी अनुष्ठान एवं हवन",
+    enTitle: "Mahavishesh Baglamukhi Anushthan & Havan",
+    hiDesc:
+      "गंभीर बाधा व विशेष मनोकामना हेतु महाविशेष संकल्प, पाठ, अभिषेक एवं हवन।",
+    enDesc:
+      "Mahavishesh sankalp, path, abhishek, and havan for major obstacles and wishes.",
+    fee: "संपर्क करें",
+    duration: "4 - 5 घंटे",
+    pandits: "5 - 11 पंडित",
+    samagri: "महाविशेष अनुष्ठान एवं हवन सामग्री",
+  },
+  {
     id: "lal-mirch-havan",
     value: "Special Lal Mirch Havan (₹21000)",
+    badgeHi: "शत्रु निवारण हवन",
+    badgeEn: "Shatru Nivaran Havan",
     hiTitle: "स्पेशल लाल मिर्च हवन (शत्रु निवारण हेतु)",
     enTitle: "Special Lal Mirch Havan (Shatru Nivaran)",
     hiDesc:
@@ -42,6 +78,8 @@ export const HAVAN_PACKAGES = [
   {
     id: "36000-mahamantar",
     value: "36000 Mahamantar Anushthan Archana Abhishek Havan (₹31000)",
+    badgeHi: "महामंत्र अनुष्ठान",
+    badgeEn: "Mahamantar Anushthan",
     hiTitle: "36,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन",
     enTitle: "36,000 Mahamantar Anushthan Archana Abhishek Havan",
     hiDesc: "महामंत्र जाप, अर्चन, अभिषेक एवं हवन अनुष्ठान।",
@@ -54,6 +92,8 @@ export const HAVAN_PACKAGES = [
   {
     id: "125000-mahamantar",
     value: "125000 Mahamantar Anushthan Archana Abhishek Havan (₹51000)",
+    badgeHi: "वृहद महामंत्र अनुष्ठान",
+    badgeEn: "Grand Anushthan",
     hiTitle: "1,25,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन",
     enTitle: "1,25,000 Mahamantar Anushthan Archana Abhishek Havan",
     hiDesc: "वृहद 1,25,000 महामंत्र अनुष्ठान, अर्चन, अभिषेक एवं हवन।",
@@ -62,6 +102,70 @@ export const HAVAN_PACKAGES = [
     duration: "6 घंटा",
     pandits: "35 पंडित",
     samagri: "वृहद अनुष्ठान, अभिषेक व हवन सामग्री",
+  },
+  {
+    id: "court-case-puja",
+    value: "Court Case & Legal Victory Puja",
+    badgeHi: "विजय व रक्षा अनुष्ठान",
+    badgeEn: "Victory & Protection Puja",
+    hiTitle: "न्यायालय / कोर्ट केस विजय एवं बाधा निवारण पूजा",
+    enTitle: "Legal / Court Case Victory & Obstacle Puja",
+    hiDesc:
+      "विवाद, कानूनी अड़चन व प्रतिद्वंद्वी बाधा शांति हेतु बगलामुखी पाठ एवं हवन।",
+    enDesc:
+      "Baglamukhi path and havan for legal hurdles, disputes, and opposition relief.",
+    fee: "संपर्क करें",
+    duration: "2.5 - 3.5 घंटे",
+    pandits: "3 - 5 पंडित",
+    samagri: "पीली सरसों, हल्दी, हवन व पूजन सामग्री",
+  },
+  {
+    id: "vyapar-siddhi-havan",
+    value: "Vyapar & Karya Siddhi Havan",
+    badgeHi: "व्यापार एवं कार्य सिद्धि",
+    badgeEn: "Business & Career Siddhi",
+    hiTitle: "व्यापार वृद्धि, कर्ज मुक्ति एवं कार्य सिद्धि हवन",
+    enTitle: "Business Growth, Debt Relief & Career Siddhi Havan",
+    hiDesc:
+      "व्यापार स्थिरता, नई शुरुआत, नौकरी/करियर सफलता व धन बाधा निवारण हवन।",
+    enDesc:
+      "Havan for business stability, new ventures, career progress, and financial flow.",
+    fee: "संपर्क करें",
+    duration: "2 - 3 घंटे",
+    pandits: "2 - 4 पंडित",
+    samagri: "श्री सूक्त / बगलामुखी पूजन व हवन सामग्री",
+  },
+  {
+    id: "navagraha-shanti-puja",
+    value: "Navagraha Shanti & Rudrabhishek Puja",
+    badgeHi: "ग्रह शांति व अभिषेक",
+    badgeEn: "Graha Shanti & Abhishek",
+    hiTitle: "नवग्रह शांति, कालसर्प दोष निवारण एवं रुद्राभिषेक",
+    enTitle: "Navagraha Shanti, Kaalsarp Dosh & Rudrabhishek",
+    hiDesc:
+      "ग्रह दोष शांति, पारिवारिक सुख-समृद्धि व स्वास्थ्य कल्याण हेतु विशेष पूजन।",
+    enDesc:
+      "Special puja for planetary peace, family harmony, and health well-being.",
+    fee: "संपर्क करें",
+    duration: "2.5 - 4 घंटे",
+    pandits: "2 - 5 पंडित",
+    samagri: "नवग्रह, अभिषेक व वैदिक पूजन सामग्री",
+  },
+  {
+    id: "online-sankalp-puja",
+    value: "Online Sankalp Havan From Home",
+    badgeHi: "ऑनलाइन संकल्प",
+    badgeEn: "Online Sankalp",
+    hiTitle: "घर बैठे ऑनलाइन संकल्प हवन (नाम व गोत्र से)",
+    enTitle: "Online Sankalp Havan From Home (By Name & Gotra)",
+    hiDesc:
+      "जो भक्त नलखेड़ा नहीं आ सकते उनके नाम व गोत्र से मंदिर में संकल्प व हवन।",
+    enDesc:
+      "Sankalp and havan performed at the temple by name and gotra for remote devotees.",
+    fee: "संपर्क करें",
+    duration: "1.5 - 3 घंटे",
+    pandits: "विद्वान आचार्य",
+    samagri: "संपूर्ण संकल्प व हवन सामग्री + अपडेट",
   },
 ];
 

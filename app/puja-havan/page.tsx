@@ -1,12 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BookingModal, { HAVAN_PACKAGES } from "@/components/booking/BookingModal";
 import { useLanguage } from "@/context/LanguageContext";
-import { Clock, Users, Sparkles, Flame } from "lucide-react";
+import {
+  Clock,
+  Users,
+  Sparkles,
+  Flame,
+  MessageCircle,
+  Phone,
+  CalendarCheck,
+  CheckCircle2,
+} from "lucide-react";
+import { COMMON_INFO } from "@/data/siteData";
+
+function RevealOnScroll({
+  children,
+  className = "",
+  delayMs = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delayMs?: number;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transform transition-all duration-700 ease-out ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+const PROCESS_STEPS = [
+  {
+    step: "01",
+    titleHi: "संकल्प एवं सेवा चयन",
+    titleEn: "Select Havan & Sankalp",
+    descHi: "अपनी आवश्यकता अनुसार सामान्य, विशेष, महाविशेष या महामंत्र अनुष्ठान चुनें।",
+    descEn: "Choose Samanya, Vishesh, Mahavishesh, or Mahamantar anushthan.",
+  },
+  {
+    step: "02",
+    titleHi: "नाम, गोत्र व तिथि साझा करें",
+    titleEn: "Share Name, Gotra & Date",
+    descHi: "पूरा नाम, गोत्र, स्थान व संभावित तिथि भरकर WhatsApp पर विवरण भेजें।",
+    descEn: "Submit your name, gotra, city, and preferred date directly via WhatsApp.",
+  },
+  {
+    step: "03",
+    titleHi: "वैदिक विधि से अनुष्ठान",
+    titleEn: "Vedic Ritual Execution",
+    descHi: "नलखेड़ा मंदिर में प्रत्यक्ष या नाम व गोत्र से ऑनलाइन विधि-विधान से पूजन।",
+    descEn: "Performed at Nalkheda temple or via online sankalp with proper rituals.",
+  },
+];
 
 export default function PujaHavanPage() {
   const { lang } = useLanguage();
@@ -22,96 +101,201 @@ export default function PujaHavanPage() {
     setModalOpen(true);
   };
 
+  const phoneRaw = COMMON_INFO.phone || "9993438840";
+  const waNumber = COMMON_INFO.whatsapp || "919993438840";
+
+  const waGeneralHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    isHi
+      ? "जय माँ बगलामुखी! मुझे हवन / विशेष अनुष्ठान के बारे में जानकारी चाहिए।"
+      : "Jai Maa Baglamukhi! I need details regarding Havan / Anushthan."
+  )}`;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206]">
       <TopBar />
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        <div className="text-center max-w-3xl mx-auto space-y-2">
-          <p className="text-xs sm:text-sm font-bold text-[#C2410C] tracking-wide">
-            || जय माँ बगलामुखी • नलखेड़ा सिद्ध पीठ ||
+      {/* Full-Width Hero Section Matching Mandir & Anubhav Pages */}
+      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[400px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+        <img
+          src="/images/mandir-hero.jpg"
+          alt={
+            isHi
+              ? "माँ बगलामुखी हवन एवं अनुष्ठान नलखेड़ा"
+              : "Maa Baglamukhi Havan & Anushthan Nalkheda"
+          }
+          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(43,13,3,0.72) 0%, rgba(124,45,18,0.68) 55%, rgba(28,8,2,0.84) 100%)",
+          }}
+        />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+          <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
+            <Flame className="w-4 h-4 text-[#FDE68A]" />
+            <span>
+              {isHi
+                ? "|| जय माँ बगलामुखी • नलखेड़ा सिद्ध पीठ ||"
+                : "|| Jai Maa Baglamukhi • Nalkheda Siddh Peeth ||"}
+            </span>
           </p>
-          <h1 className="font-heading text-2xl sm:text-4xl font-bold text-[#2B0D03]">
+
+          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-md">
             {isHi
-              ? "वैदिक पूजा, हवन एवं महामंत्र अनुष्ठान"
-              : "Vedic Puja, Havan & Mahamantar Anushthan"}
+              ? "वैदिक पूजा, हवन • एवं महामंत्र अनुष्ठान"
+              : "Vedic Puja, Havan • & Mahamantar Anushthan"}
           </h1>
-          <p className="text-xs sm:text-sm text-[#7C2D12]">
+
+          <p className="text-xs sm:text-base text-[#FEF3C7] max-w-2xl mx-auto leading-relaxed">
             {isHi
-              ? "सामान्य हवन (₹2450) से लेकर विशेष लाल मिर्च हवन व 36,000 / 1,25,000 महामंत्र अनुष्ठान तक सभी व्यवस्थाएं उपलब्ध।"
-              : "From Standard Havan (₹2450) to Special Lal Mirch Havan and 36,000 / 1,25,000 Mahamantar Anushthan."}
+              ? "सामान्य हवन (₹2450), विशेष हवन व महाविशेष हवन से लेकर स्पेशल लाल मिर्च हवन (₹21000) और 36,000 / 1,25,000 महामंत्र अनुष्ठान तक संपूर्ण वैदिक व्यवस्थाएं।"
+              : "Complete Vedic arrangements from Samanya Havan (₹2450), Vishesh Havan & Mahavishesh Havan to Special Lal Mirch Havan (₹21000) and 36,000 / 1,25,000 Mahamantar Anushthan."}
           </p>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {HAVAN_PACKAGES.map((pkg) => (
-            <div
-              key={pkg.id}
-              className="bg-white rounded-2xl border border-[#E5A95C] shadow-sm hover:shadow-md transition p-5 sm:p-6 flex flex-col justify-between space-y-5"
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => openBookingWith(HAVAN_PACKAGES[0].value)}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#EA580C] to-[#B43703] hover:brightness-110 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#FFF2DB] text-[#B43703] px-3 py-1 rounded-full border border-[#E5A95C]/60">
-                    <Flame className="w-3.5 h-3.5" />
-                    <span>{isHi ? "अनुष्ठान सेवा" : "Sacred Service"}</span>
-                  </span>
-                  <span className="font-heading text-xl sm:text-2xl font-extrabold text-[#C2410C] shrink-0">
-                    {pkg.fee}
-                  </span>
-                </div>
+              <CalendarCheck className="w-4 h-4" />
+              <span>{isHi ? "तुरंत हवन बुक करें" : "Book Havan Now"}</span>
+            </button>
 
-                <h2 className="font-heading text-lg sm:text-xl font-bold text-[#2B0D03] leading-snug">
-                  {isHi ? pkg.hiTitle : pkg.enTitle}
-                </h2>
+            <a
+              href={waGeneralHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <MessageCircle className="w-4 h-4 fill-white" />
+              <span>WhatsApp</span>
+            </a>
 
-                <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
-                  {isHi ? pkg.hiDesc : pkg.enDesc}
-                </p>
-
-                <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs">
-                  <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#EA580C] shrink-0" />
-                    <div>
-                      <p className="text-[11px] text-[#9A3412]">
-                        {isHi ? "समय" : "Duration"}
-                      </p>
-                      <p className="font-bold text-[#3B1206]">{pkg.duration}</p>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-[#EA580C] shrink-0" />
-                    <div>
-                      <p className="text-[11px] text-[#9A3412]">
-                        {isHi ? "पंडित संख्या" : "Pandits"}
-                      </p>
-                      <p className="font-bold text-[#3B1206]">{pkg.pandits}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-[#FFF8EB] border border-[#F3C98B]/70 rounded-xl p-2.5 text-xs flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-[#7C2D12]">
-                      {isHi ? "सामग्री / विशेषता: " : "Samagri / Details: "}
-                    </span>
-                    <span className="text-[#3B1206]">{pkg.samagri}</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openBookingWith(pkg.value)}
-                className="w-full bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] hover:opacity-95 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-xs transition cursor-pointer"
-              >
-                {isHi ? "अभी बुक करें" : "Book Now"}
-              </button>
-            </div>
-          ))}
+            <a
+              href={`tel:${phoneRaw}`}
+              className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Phone className="w-4 h-4 fill-[#EA580C] text-[#EA580C]" />
+              <span>{phoneRaw}</span>
+            </a>
+          </div>
         </div>
+      </section>
+
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+        {/* 3-Step Anushthan Process */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {PROCESS_STEPS.map((item, idx) => (
+            <RevealOnScroll key={item.step} delayMs={idx * 80}>
+              <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-heading text-lg font-extrabold text-[#EA580C]">
+                    {item.step}
+                  </span>
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+                </div>
+                <h2 className="font-heading text-base sm:text-lg font-bold text-[#2B0D03]">
+                  {isHi ? item.titleHi : item.titleEn}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
+                  {isHi ? item.descHi : item.descEn}
+                </p>
+              </div>
+            </RevealOnScroll>
+          ))}
+        </section>
+
+        {/* All Puja & Havan Cards */}
+        <section className="space-y-5">
+          <RevealOnScroll>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
+              <Flame className="w-6 h-6 text-[#EA580C]" />
+              <span>
+                {isHi
+                  ? "उपलब्ध हवन, अनुष्ठान एवं विशेष पूजाएं"
+                  : "Available Havans, Anushthans & Special Pujas"}
+              </span>
+            </h2>
+          </RevealOnScroll>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HAVAN_PACKAGES.map((pkg, idx) => (
+              <RevealOnScroll key={pkg.id} delayMs={(idx % 4) * 70}>
+                <article className="h-full bg-white rounded-2xl border border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#FFF2DB] text-[#B43703] px-3 py-1 rounded-full border border-[#E5A95C]/60">
+                        <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
+                        <span>{isHi ? pkg.badgeHi : pkg.badgeEn}</span>
+                      </span>
+
+                      <span className="font-heading text-base sm:text-xl font-extrabold text-[#C2410C] bg-[#FFF8EB] border border-[#F3C98B] px-3 py-1 rounded-xl shrink-0">
+                        {pkg.fee}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-[#2B0D03] leading-snug">
+                      {isHi ? pkg.hiTitle : pkg.enTitle}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
+                      {isHi ? pkg.hiDesc : pkg.enDesc}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs">
+                      <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-[#EA580C] shrink-0" />
+                        <div>
+                          <p className="text-[11px] text-[#9A3412]">
+                            {isHi ? "समय" : "Duration"}
+                          </p>
+                          <p className="font-bold text-[#3B1206]">
+                            {pkg.duration}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
+                        <Users className="w-4 h-4 text-[#EA580C] shrink-0" />
+                        <div>
+                          <p className="text-[11px] text-[#9A3412]">
+                            {isHi ? "पंडित संख्या" : "Pandits"}
+                          </p>
+                          <p className="font-bold text-[#3B1206]">
+                            {pkg.pandits}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#FFF8EB] border border-[#F3C98B]/70 rounded-xl p-3 text-xs flex items-start gap-2">
+                      <Sparkles className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold text-[#7C2D12]">
+                          {isHi ? "सामग्री / विशेषता: " : "Samagri / Details: "}
+                        </span>
+                        <span className="text-[#3B1206]">{pkg.samagri}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openBookingWith(pkg.value)}
+                    className="w-full bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] hover:opacity-95 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition-all duration-200 cursor-pointer"
+                  >
+                    {isHi ? "अभी बुक करें" : "Book Now"}
+                  </button>
+                </article>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </section>
       </main>
 
       <Footer />
