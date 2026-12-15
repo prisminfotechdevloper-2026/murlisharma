@@ -23,29 +23,27 @@ export const HAVAN_PACKAGES = [
     hiDesc: "दैनिक/सामान्य वैदिक पूजन एवं हवन संकल्प।",
     enDesc: "Standard Vedic puja and havan sankalp.",
     fee: "₹2450",
-    duration: "1.5 घंटे",
-    pandits: "1 पंडित",
+    duration: "1.5 घंटा",
+    pandits: "",
     samagri: "सामान्य पूजन एवं हवन सामग्री",
   },
   {
     id: "vishesh-havan",
-    value: "Vishesh Baglamukhi Havan",
+    value: "Vishesh Baglamukhi Havan (₹5600)",
     badgeHi: "विशेष हवन",
     badgeEn: "Vishesh Havan",
     hiTitle: "विशेष बगलामुखी हवन एवं पूजन",
     enTitle: "Vishesh Baglamukhi Havan & Puja",
-    hiDesc:
-      "विशेष संकल्प के साथ माँ बगलामुखी वैदिक पूजन, पाठ एवं हवन।",
-    enDesc:
-      "Special sankalp Maa Baglamukhi Vedic puja, path, and havan.",
+    hiDesc: "विशेष संकल्प के साथ माँ बगलामुखी वैदिक पूजन, पाठ एवं हवन।",
+    enDesc: "Special sankalp Maa Baglamukhi Vedic puja, path, and havan.",
     fee: "₹5600",
-    duration: "1.5 - 2 घंटे",
-    pandits: "2 पंडित",
+    duration: "2 घंटा",
+    pandits: "",
     samagri: "विशेष पूजन व हवन सामग्री",
   },
   {
     id: "mahavishesh-havan",
-    value: "Mahavishesh Baglamukhi Havan",
+    value: "Mahavishesh Baglamukhi Havan (₹11500)",
     badgeHi: "महाविशेष हवन",
     badgeEn: "Mahavishesh Havan",
     hiTitle: "महाविशेष बगलामुखी अनुष्ठान एवं हवन",
@@ -55,8 +53,8 @@ export const HAVAN_PACKAGES = [
     enDesc:
       "Mahavishesh sankalp, path, abhishek, and havan for major obstacles and wishes.",
     fee: "₹11500",
-    duration: "2 - 2.5 घंटे",
-    pandits: "3 पंडित",
+    duration: "3 - 4 घंटा",
+    pandits: "",
     samagri: "महाविशेष अनुष्ठान एवं हवन सामग्री",
   },
   {
@@ -104,42 +102,58 @@ export const HAVAN_PACKAGES = [
     samagri: "वृहद अनुष्ठान, अभिषेक व हवन सामग्री",
   },
   {
-    id: "court-case-puja",
+    id: "shatru-badha-nivaran",
+    value: "Baglamukhi Shatru Badha Nivaran Havan",
+    badgeHi: "नया अनुष्ठान",
+    badgeEn: "New Anushthan",
+    hiTitle: "बगलामुखी शत्रु बाधा निवारण विशेष हवन",
+    enTitle: "Baglamukhi Shatru Badha Nivaran Special Havan",
+    hiDesc:
+      "गुप्त व प्रकट शत्रु बाधा, ईर्ष्या व अनावश्यक विरोध शांति हेतु विशेष हवन।",
+    enDesc:
+      "Special havan for relief from hidden or open opposition, envy, and obstacles.",
+    fee: "संपर्क करें",
+    duration: "2.5 - 3 घंटा",
+    pandits: "",
+    samagri: "हल्दी, पीली सरसों, हवन एवं पूजन सामग्री",
+  },
+  {
+    id: "court-case-vijay",
     value: "Court Case & Legal Victory Puja",
-    badgeHi: "विजय व रक्षा अनुष्ठान",
-    badgeEn: "Victory & Protection Puja",
-    hiTitle: "न्यायालय / कोर्ट केस विजय एवं बाधा निवारण पूजा",
-    enTitle: "Legal / Court Case Victory & Obstacle Puja",
+    badgeHi: "नया अनुष्ठान",
+    badgeEn: "New Anushthan",
+    hiTitle: "न्यायालय / कोर्ट केस विजय एवं रक्षा अनुष्ठान",
+    enTitle: "Legal / Court Case Victory & Protection Puja",
     hiDesc:
-      "विवाद, कानूनी अड़चन व प्रतिद्वंद्वी बाधा शांति हेतु बगलामुखी पाठ एवं हवन।",
+      "कानूनी विवाद, कोर्ट केस व निर्णय में अनुकूलता हेतु बगलामुखी पाठ एवं हवन।",
     enDesc:
-      "Baglamukhi path and havan for legal hurdles, disputes, and opposition relief.",
+      "Baglamukhi path and havan for legal disputes, court cases, and favorable resolution.",
     fee: "संपर्क करें",
-    duration: "2 घंटे",
-    pandits: "3 - 5 पंडित",
-    samagri: "पीली सरसों, हल्दी, हवन व पूजन सामग्री",
+    duration: "2.5 - 3.5 घंटा",
+    pandits: "",
+    samagri: "पीली सामग्री, पाठ एवं हवन सामग्री",
   },
   {
-    id: "vyapar-siddhi-havan",
-    value: "Vyapar & Karya Siddhi Havan",
-    badgeHi: "व्यापार एवं कार्य सिद्धि",
-    badgeEn: "Business & Career Siddhi",
-    hiTitle: "व्यापार वृद्धि, कर्ज मुक्ति एवं कार्य सिद्धि हवन",
-    enTitle: "Business Growth, Debt Relief & Career Siddhi Havan",
+    id: "vyapar-rin-mukti",
+    value: "Vyapar Vriddhi & Rin Mukti Havan",
+    badgeHi: "नया अनुष्ठान",
+    badgeEn: "New Anushthan",
+    hiTitle: "व्यापार वृद्धि, कर्ज मुक्ति एवं धन सिद्धि हवन",
+    enTitle: "Business Growth, Debt Relief & Prosperity Havan",
     hiDesc:
-      "व्यापार स्थिरता, नई शुरुआत, नौकरी/करियर सफलता व धन बाधा निवारण हवन।",
+      "व्यापार में स्थिरता, रुके कार्य पूर्णता और आर्थिक बाधा निवारण हेतु हवन।",
     enDesc:
-      "Havan for business stability, new ventures, career progress, and financial flow.",
+      "Havan for business stability, completion of stalled work, and financial relief.",
     fee: "संपर्क करें",
-    duration: "2 - 3 घंटे",
-    pandits: "2 - 3 पंडित",
-    samagri: "श्री सूक्त / बगलामुखी पूजन व हवन सामग्री",
+    duration: "2 - 3 घंटा",
+    pandits: "",
+    samagri: "वैदिक पूजन व हवन सामग्री",
   },
   {
-    id: "navagraha-shanti-puja",
+    id: "navagraha-rudrabhishek",
     value: "Navagraha Shanti & Rudrabhishek Puja",
-    badgeHi: "ग्रह शांति व अभिषेक",
-    badgeEn: "Graha Shanti & Abhishek",
+    badgeHi: "नया अनुष्ठान",
+    badgeEn: "New Anushthan",
     hiTitle: "नवग्रह शांति, कालसर्प दोष निवारण एवं रुद्राभिषेक",
     enTitle: "Navagraha Shanti, Kaalsarp Dosh & Rudrabhishek",
     hiDesc:
@@ -147,25 +161,9 @@ export const HAVAN_PACKAGES = [
     enDesc:
       "Special puja for planetary peace, family harmony, and health well-being.",
     fee: "संपर्क करें",
-    duration: "2 - 3 घंटे",
-    pandits: "2 पंडित",
+    duration: "2.5 - 4 घंटा",
+    pandits: "",
     samagri: "नवग्रह, अभिषेक व वैदिक पूजन सामग्री",
-  },
-  {
-    id: "online-sankalp-puja",
-    value: "Online Sankalp Havan From Home",
-    badgeHi: "ऑनलाइन संकल्प",
-    badgeEn: "Online Sankalp",
-    hiTitle: "घर बैठे ऑनलाइन संकल्प हवन (नाम व गोत्र से)",
-    enTitle: "Online Sankalp Havan From Home (By Name & Gotra)",
-    hiDesc:
-      "जो भक्त नलखेड़ा नहीं आ सकते उनके नाम व गोत्र से मंदिर में संकल्प व हवन।",
-    enDesc:
-      "Sankalp and havan performed at the temple by name and gotra for remote devotees.",
-    fee: "संपर्क करें",
-    duration: "1.5 - 3 घंटे",
-    pandits: "विद्वान आचार्य",
-    samagri: "संपूर्ण संकल्प व हवन सामग्री + अपडेट",
   },
 ];
 
@@ -226,7 +224,9 @@ export default function BookingModal({
         `• मोबाइल नंबर: ${mobile || "—"}`,
         `• अनुष्ठान / हवन: ${displayServiceLabel}`,
         selectedPkg ? `• समय: ${selectedPkg.duration}` : "",
-        selectedPkg ? `• पंडित संख्या: ${selectedPkg.pandits}` : "",
+        selectedPkg && selectedPkg.pandits
+          ? `• पंडित संख्या: ${selectedPkg.pandits}`
+          : "",
         `• गोत्र: ${gotra || "—"}`,
         `• संभावित तिथि: ${preferredDate || "—"}`,
       ]
@@ -239,7 +239,9 @@ export default function BookingModal({
         `• Mobile Number: ${mobile || "—"}`,
         `• Havan / Service: ${displayServiceLabel}`,
         selectedPkg ? `• Duration: ${selectedPkg.duration}` : "",
-        selectedPkg ? `• Pandits: ${selectedPkg.pandits}` : "",
+        selectedPkg && selectedPkg.pandits
+          ? `• Pandits: ${selectedPkg.pandits}`
+          : "",
         `• Gotra: ${gotra || "—"}`,
         `• Preferred Date: ${preferredDate || "—"}`,
       ]
@@ -330,8 +332,16 @@ export default function BookingModal({
             {selectedPkg && (
               <p className="text-xs text-[#9A3412] mt-1.5 font-medium">
                 {isHi
-                  ? `शुल्क: ${selectedPkg.fee} • समय: ${selectedPkg.duration} • पंडित संख्या: ${selectedPkg.pandits}`
-                  : `Fee: ${selectedPkg.fee} • Duration: ${selectedPkg.duration} • Pandits: ${selectedPkg.pandits}`}
+                  ? `शुल्क: ${selectedPkg.fee} • समय: ${selectedPkg.duration}${
+                      selectedPkg.pandits
+                        ? ` • पंडित संख्या: ${selectedPkg.pandits}`
+                        : ""
+                    }`
+                  : `Fee: ${selectedPkg.fee} • Duration: ${selectedPkg.duration}${
+                      selectedPkg.pandits
+                        ? ` • Pandits: ${selectedPkg.pandits}`
+                        : ""
+                    }`}
               </p>
             )}
           </div>
@@ -374,13 +384,17 @@ export default function BookingModal({
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-[#EA580C] to-[#C2410C] hover:from-[#C2410C] hover:to-[#9A3412] text-white font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition cursor-pointer"
+            style={{
+              background:
+                "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
+            }}
+            className="w-full hover:brightness-105 text-white font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>
               {isHi
-                ? "WhatsApp पर बुकिंग भेजें"
-                : "Send Booking on WhatsApp"}
+                ? "WhatsApp पर बुकिंग भेजें →"
+                : "Send Booking on WhatsApp →"}
             </span>
           </button>
         </form>

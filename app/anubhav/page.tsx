@@ -21,9 +21,6 @@ import {
 } from "lucide-react";
 
 const HERO_IMAGE_CANDIDATES = [
-  "/images/mandir-hero.jpg",
-  "/images/mandir.jpg",
-  "/images/hero-bg.jpg",
   "/images/brand-logo.png",
 ];
 
@@ -360,12 +357,11 @@ export default function AnubhavPage() {
     HERO_IMAGE_CANDIDATES[heroImgIdx] || "/images/brand-logo.png";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206]">
+    <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206] overflow-x-clip">
       <TopBar />
       <Navbar />
 
-      {/* Full-Width Hero Section with Image & Fallback */}
-      <section className="relative overflow-hidden min-h-[350px] sm:min-h-[420px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[410px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
         <img
           src={currentHeroSrc}
           alt={
@@ -378,17 +374,17 @@ export default function AnubhavPage() {
               prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
             );
           }}
-          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
+          className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(35,10,2,0.68) 0%, rgba(124,45,18,0.62) 55%, rgba(28,8,2,0.82) 100%)",
+              "linear-gradient(135deg, #431407 0%, #9A3412 52%, #2B0D03 100%)",
           }}
         />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-9 space-y-4">
           <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
@@ -410,7 +406,7 @@ export default function AnubhavPage() {
               : "Verified feedback, sankalp updates, and devotional experiences from havans and anushthans at Nalkheda Dham."}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href={`tel:${phoneRaw}`}
               className="inline-flex items-center gap-2 bg-[#FFF8EB] hover:bg-white text-[#C2410C] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
@@ -432,25 +428,28 @@ export default function AnubhavPage() {
             <button
               type="button"
               onClick={() => setBookingOpen(true)}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#EA580C] to-[#B43703] hover:brightness-110 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
+              }}
+              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/45 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
-              <span>{isHi ? "अभी पूजा बुक करें" : "Book Puja Now"}</span>
+              <span>{isHi ? "बुक करें →" : "Book Now →"}</span>
             </button>
           </div>
         </div>
       </section>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-12">
-        {/* Trust & Experience Stats Strip */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-3.5 sm:px-6 py-8 sm:py-12 space-y-12">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {HIGHLIGHTS_STATS.map((stat, idx) => (
             <RevealOnScroll key={stat.valueEn} delayMs={idx * 70}>
-              <div className="bg-white rounded-2xl border border-[#E5A95C] p-4 sm:p-5 text-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <p className="font-heading text-xl sm:text-2xl font-extrabold text-[#C2410C]">
+              <div className="bg-white rounded-2xl border border-[#E5A95C] p-4 sm:p-5 text-center shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 min-w-0">
+                <p className="font-heading text-lg sm:text-2xl font-extrabold text-[#C2410C] break-words">
                   {isHi ? stat.valueHi : stat.valueEn}
                 </p>
-                <p className="text-xs text-[#5A1E08] font-medium mt-1">
+                <p className="text-xs text-[#5A1E08] font-medium mt-1 break-words">
                   {isHi ? stat.labelHi : stat.labelEn}
                 </p>
               </div>
@@ -458,11 +457,10 @@ export default function AnubhavPage() {
           ))}
         </section>
 
-        {/* Key Experience Pillars */}
         <section className="space-y-4">
           <RevealOnScroll>
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-              <Award className="w-6 h-6 text-[#EA580C]" />
+              <Award className="w-6 h-6 text-[#EA580C] shrink-0" />
               <span>
                 {isHi
                   ? "श्रद्धालुओं के भरोसे के प्रमुख आधार"
@@ -471,10 +469,10 @@ export default function AnubhavPage() {
             </h2>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {EXPERIENCE_PILLARS.map((pillar, idx) => (
               <RevealOnScroll key={pillar.titleEn} delayMs={idx * 80}>
-                <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2">
+                <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-4 sm:p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2 min-w-0">
                   <h3 className="font-heading text-base sm:text-lg font-bold text-[#2B0D03]">
                     {isHi ? pillar.titleHi : pillar.titleEn}
                   </h3>
@@ -487,12 +485,11 @@ export default function AnubhavPage() {
           </div>
         </section>
 
-        {/* Screenshot / Proof Style Experience Cards */}
         <section className="space-y-5">
           <RevealOnScroll>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-[#EA580C]" />
+                <ShieldCheck className="w-6 h-6 text-[#EA580C] shrink-0" />
                 <span>
                   {isHi
                     ? "अनुभव प्रमाण एवं संकल्प विवरण"
@@ -506,13 +503,15 @@ export default function AnubhavPage() {
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SCREENSHOT_EXPERIENCES.map((item, idx) => (
               <RevealOnScroll key={item.id} delayMs={idx * 80}>
-                <article className="h-full bg-white rounded-2xl border-2 border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                <article className="h-full bg-white rounded-2xl border-2 border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between min-w-0">
                   <div>
                     <div className="bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] text-white px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="truncate">{isHi ? item.tagHi : item.tagEn}</span>
+                      <span className="truncate">
+                        {isHi ? item.tagHi : item.tagEn}
+                      </span>
                       <span className="shrink-0 bg-white/15 px-2.5 py-0.5 rounded-full">
                         {item.rating}
                       </span>
@@ -520,20 +519,20 @@ export default function AnubhavPage() {
 
                     <div className="p-4 sm:p-5 space-y-3">
                       <div className="bg-[#FFF8EB] border border-dashed border-[#E5A95C] rounded-xl p-3.5 space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-[#9A3412]">
-                          <span>{isHi ? item.serviceHi : item.serviceEn}</span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed">
+                        <p className="text-xs font-bold text-[#B43703] break-words">
+                          {isHi ? item.serviceHi : item.serviceEn}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed break-words">
                           “{isHi ? item.summaryHi : item.summaryEn}”
                         </p>
-                        <p className="text-[11px] font-semibold text-[#B43703] pt-1 border-t border-[#F3C98B]">
+                        <p className="text-[11px] font-semibold text-[#B43703] pt-1 border-t border-[#F3C98B] break-words">
                           {isHi ? item.dateHi : item.dateEn}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="px-4 sm:px-5 pb-4 text-xs font-bold text-[#7C2D12]">
+                  <div className="px-4 sm:px-5 pb-4 text-xs font-bold text-[#7C2D12] break-words">
                     {isHi ? item.devoteeHi : item.devoteeEn}
                   </div>
                 </article>
@@ -542,12 +541,11 @@ export default function AnubhavPage() {
           </div>
         </section>
 
-        {/* Reviews Grid + Add Review Form */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-4 min-w-0">
             <RevealOnScroll>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-                <MessageSquareQuote className="w-6 h-6 text-[#EA580C]" />
+                <MessageSquareQuote className="w-6 h-6 text-[#EA580C] shrink-0" />
                 <span>{isHi ? "श्रद्धालुओं के रिव्यू" : "Devotee Reviews"}</span>
               </h2>
             </RevealOnScroll>
@@ -555,16 +553,16 @@ export default function AnubhavPage() {
             <div className="space-y-4">
               {reviews.map((rev, idx) => (
                 <RevealOnScroll key={`${rev.nameEn}-${idx}`} delayMs={idx * 65}>
-                  <div className="bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#E5A95C] transition-all duration-300 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <p className="font-bold text-sm sm:text-base text-[#2B0D03]">
+                  <div className="bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#E5A95C] transition-all duration-300 space-y-2 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm sm:text-base text-[#2B0D03] break-words">
                           {isHi ? rev.nameHi : rev.nameEn}{" "}
                           <span className="text-xs font-medium text-[#9A3412]">
                             ({isHi ? rev.cityHi : rev.cityEn})
                           </span>
                         </p>
-                        <p className="text-xs text-[#C2410C] font-semibold">
+                        <p className="text-xs text-[#C2410C] font-semibold break-words">
                           {isHi ? rev.pujaHi : rev.pujaEn}
                         </p>
                       </div>
@@ -581,7 +579,7 @@ export default function AnubhavPage() {
                       </div>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed break-words">
                       {isHi ? rev.commentHi : rev.commentEn}
                     </p>
                   </div>
@@ -590,7 +588,7 @@ export default function AnubhavPage() {
             </div>
           </div>
 
-          <RevealOnScroll className="lg:col-span-5" delayMs={120}>
+          <RevealOnScroll className="lg:col-span-5 min-w-0" delayMs={120}>
             <div className="bg-white rounded-2xl border border-[#E5A95C] shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden">
               <div className="bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] text-white font-heading font-bold text-base sm:text-lg text-center py-3 px-4">
                 {isHi
@@ -598,7 +596,7 @@ export default function AnubhavPage() {
                   : "Share Your Experience / Review"}
               </div>
 
-              <form onSubmit={handleAddReview} className="p-5 space-y-3.5 text-sm">
+              <form onSubmit={handleAddReview} className="p-4 sm:p-5 space-y-3.5 text-sm">
                 <div>
                   <label className="block text-xs font-bold mb-1">
                     {isHi ? "आपका नाम *" : "Your Name *"}
@@ -639,6 +637,16 @@ export default function AnubhavPage() {
                       {isHi
                         ? "सामान्य हवन एवं पूजन (₹2450)"
                         : "Samanya Havan & Puja (₹2450)"}
+                    </option>
+                    <option value="विशेष बगलामुखी हवन (₹5600)">
+                      {isHi
+                        ? "विशेष बगलामुखी हवन (₹5600)"
+                        : "Vishesh Baglamukhi Havan (₹5600)"}
+                    </option>
+                    <option value="महाविशेष बगलामुखी अनुष्ठान (₹11500)">
+                      {isHi
+                        ? "महाविशेष बगलामुखी अनुष्ठान (₹11500)"
+                        : "Mahavishesh Baglamukhi Anushthan (₹11500)"}
                     </option>
                     <option value="स्पेशल लाल मिर्च हवन (₹21000)">
                       {isHi

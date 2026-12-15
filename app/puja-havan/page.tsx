@@ -20,9 +20,6 @@ import {
 import { COMMON_INFO } from "@/data/siteData";
 
 const HERO_IMAGE_CANDIDATES = [
-  "/images/mandir-hero.jpg",
-  "/images/mandir.jpg",
-  "/images/hero-bg.jpg",
   "/images/brand-logo.png",
 ];
 
@@ -156,12 +153,12 @@ export default function PujaHavanPage() {
     HERO_IMAGE_CANDIDATES[heroImgIdx] || "/images/brand-logo.png";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206]">
+    <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206] overflow-x-clip">
       <TopBar />
       <Navbar />
 
-      {/* Full-Width Hero Section with Image & Fallback */}
-      <section className="relative overflow-hidden min-h-[350px] sm:min-h-[420px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[410px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
         <img
           src={currentHeroSrc}
           alt={
@@ -174,17 +171,17 @@ export default function PujaHavanPage() {
               prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
             );
           }}
-          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
+          className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(35,10,2,0.68) 0%, rgba(124,45,18,0.62) 55%, rgba(28,8,2,0.82) 100%)",
+              "linear-gradient(135deg, #431407 0%, #9A3412 52%, #2B0D03 100%)",
           }}
         />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-9 space-y-4">
           <p className="inline-flex items-center gap-2 bg-[#B43703]/85 border border-[#FDE68A]/50 text-[#FDE68A] text-xs sm:text-sm font-bold px-4 py-1 rounded-full shadow-xs">
             <Flame className="w-4 h-4 text-[#FDE68A]" />
             <span>
@@ -206,14 +203,18 @@ export default function PujaHavanPage() {
               : "Complete Vedic arrangements from Samanya Havan (₹2450), Vishesh Havan & Mahavishesh Havan to Special Lal Mirch Havan (₹21000) and 36,000 / 1,25,000 Mahamantar Anushthan."}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => openBookingWith(HAVAN_PACKAGES[0].value)}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#EA580C] to-[#B43703] hover:brightness-110 border border-[#FDE68A]/50 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
+              }}
+              className="inline-flex items-center gap-2 hover:brightness-105 border border-[#FDE68A]/45 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
-              <span>{isHi ? "तुरंत हवन बुक करें" : "Book Havan Now"}</span>
+              <span>{isHi ? "बुक करें →" : "Book Now →"}</span>
             </button>
 
             <a
@@ -237,12 +238,12 @@ export default function PujaHavanPage() {
         </div>
       </section>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-3.5 sm:px-6 py-8 sm:py-12 space-y-12">
         {/* 3-Step Anushthan Process */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {PROCESS_STEPS.map((item, idx) => (
             <RevealOnScroll key={item.step} delayMs={idx * 80}>
-              <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2">
+              <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-4 sm:p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2 min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-lg font-extrabold text-[#EA580C]">
                     {item.step}
@@ -260,11 +261,11 @@ export default function PujaHavanPage() {
           ))}
         </section>
 
-        {/* All Puja & Havan Cards */}
+        {/* All Puja & Havan Cards (No Duplicate Table) */}
         <section className="space-y-5">
           <RevealOnScroll>
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-              <Flame className="w-6 h-6 text-[#EA580C]" />
+              <Flame className="w-6 h-6 text-[#EA580C] shrink-0" />
               <span>
                 {isHi
                   ? "उपलब्ध हवन, अनुष्ठान एवं विशेष पूजाएं"
@@ -273,77 +274,95 @@ export default function PujaHavanPage() {
             </h2>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {HAVAN_PACKAGES.map((pkg, idx) => (
-              <RevealOnScroll key={pkg.id} delayMs={(idx % 4) * 70}>
-                <article className="h-full bg-white rounded-2xl border border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between space-y-5">
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#FFF2DB] text-[#B43703] px-3 py-1 rounded-full border border-[#E5A95C]/60">
-                        <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
-                        <span>{isHi ? pkg.badgeHi : pkg.badgeEn}</span>
-                      </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {HAVAN_PACKAGES.map((pkg, idx) => {
+              const showPanditCount = Boolean(pkg.pandits);
 
-                      <span className="font-heading text-base sm:text-xl font-extrabold text-[#C2410C] bg-[#FFF8EB] border border-[#F3C98B] px-3 py-1 rounded-xl shrink-0">
-                        {pkg.fee}
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading text-lg sm:text-xl font-bold text-[#2B0D03] leading-snug">
-                      {isHi ? pkg.hiTitle : pkg.enTitle}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
-                      {isHi ? pkg.hiDesc : pkg.enDesc}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs">
-                      <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#EA580C] shrink-0" />
-                        <div>
-                          <p className="text-[11px] text-[#9A3412]">
-                            {isHi ? "समय" : "Duration"}
-                          </p>
-                          <p className="font-bold text-[#3B1206]">
-                            {pkg.duration}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2">
-                        <Users className="w-4 h-4 text-[#EA580C] shrink-0" />
-                        <div>
-                          <p className="text-[11px] text-[#9A3412]">
-                            {isHi ? "पंडित संख्या" : "Pandits"}
-                          </p>
-                          <p className="font-bold text-[#3B1206]">
-                            {pkg.pandits}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="bg-[#FFF8EB] border border-[#F3C98B]/70 rounded-xl p-3 text-xs flex items-start gap-2">
-                      <Sparkles className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
-                      <div>
-                        <span className="font-bold text-[#7C2D12]">
-                          {isHi ? "सामग्री / विशेषता: " : "Samagri / Details: "}
+              return (
+                <RevealOnScroll key={pkg.id} delayMs={(idx % 4) * 70}>
+                  <article className="h-full bg-white rounded-2xl border border-[#E5A95C] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-4 sm:p-6 flex flex-col justify-between space-y-5 min-w-0">
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-between gap-2.5 flex-wrap">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#FFF2DB] text-[#B43703] px-3 py-1 rounded-full border border-[#E5A95C]/60">
+                          <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
+                          <span>{isHi ? pkg.badgeHi : pkg.badgeEn}</span>
                         </span>
-                        <span className="text-[#3B1206]">{pkg.samagri}</span>
+
+                        <span className="font-heading text-base sm:text-xl font-extrabold text-[#C2410C] bg-[#FFF8EB] border border-[#F3C98B] px-3 py-1 rounded-xl shrink-0">
+                          {pkg.fee}
+                        </span>
+                      </div>
+
+                      <h3 className="font-heading text-base sm:text-xl font-bold text-[#2B0D03] leading-snug">
+                        {isHi ? pkg.hiTitle : pkg.enTitle}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
+                        {isHi ? pkg.hiDesc : pkg.enDesc}
+                      </p>
+
+                      <div
+                        className={`grid gap-2.5 pt-1 text-xs ${
+                          showPanditCount
+                            ? "grid-cols-1 sm:grid-cols-2"
+                            : "grid-cols-1"
+                        }`}
+                      >
+                        <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2 min-w-0">
+                          <Clock className="w-4 h-4 text-[#EA580C] shrink-0" />
+                          <div className="min-w-0">
+                            <p className="text-[11px] text-[#9A3412]">
+                              {isHi ? "समय" : "Duration"}
+                            </p>
+                            <p className="font-bold text-[#3B1206] truncate">
+                              {pkg.duration}
+                            </p>
+                          </div>
+                        </div>
+
+                        {showPanditCount && (
+                          <div className="bg-[#FFFBF2] border border-[#F3C98B] rounded-xl p-2.5 flex items-center gap-2 min-w-0">
+                            <Users className="w-4 h-4 text-[#EA580C] shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[11px] text-[#9A3412]">
+                                {isHi ? "पंडित संख्या" : "Pandits"}
+                              </p>
+                              <p className="font-bold text-[#3B1206] truncate">
+                                {pkg.pandits}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="bg-[#FFF8EB] border border-[#F3C98B]/70 rounded-xl p-3 text-xs flex items-start gap-2">
+                        <Sparkles className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <span className="font-bold text-[#7C2D12]">
+                            {isHi ? "सामग्री / विशेषता: " : "Samagri / Details: "}
+                          </span>
+                          <span className="text-[#3B1206] break-words">
+                            {pkg.samagri}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openBookingWith(pkg.value)}
-                    className="w-full bg-gradient-to-r from-[#B43703] via-[#EA580C] to-[#C2410C] hover:opacity-95 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition-all duration-200 cursor-pointer"
-                  >
-                    {isHi ? "अभी बुक करें" : "Book Now"}
-                  </button>
-                </article>
-              </RevealOnScroll>
-            ))}
+                    <button
+                      type="button"
+                      onClick={() => openBookingWith(pkg.value)}
+                      style={{
+                        background:
+                          "linear-gradient(90deg, #D97706 0%, #EA580C 55%, #C2410C 100%)",
+                      }}
+                      className="w-full hover:brightness-105 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition-all duration-200 cursor-pointer"
+                    >
+                      {isHi ? "बुक करें →" : "Book Now →"}
+                    </button>
+                  </article>
+                </RevealOnScroll>
+              );
+            })}
           </div>
         </section>
 
@@ -351,17 +370,17 @@ export default function PujaHavanPage() {
         <section className="space-y-4">
           <RevealOnScroll>
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
-              <HelpCircle className="w-6 h-6 text-[#EA580C]" />
+              <HelpCircle className="w-6 h-6 text-[#EA580C] shrink-0" />
               <span>
                 {isHi ? "अनुष्ठान संबंधी सामान्य प्रश्न" : "Frequently Asked Questions"}
               </span>
             </h2>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {PUJA_FAQS.map((faq, idx) => (
               <RevealOnScroll key={faq.qEn} delayMs={idx * 75}>
-                <div className="h-full bg-white rounded-2xl border border-[#F3C98B] p-5 shadow-2xs space-y-2">
+                <div className="h-full bg-white rounded-2xl border border-[#F3C98B] p-4 sm:p-5 shadow-2xs space-y-2 min-w-0">
                   <h3 className="font-bold text-sm text-[#7C2D12] leading-snug">
                     {isHi ? faq.qHi : faq.qEn}
                   </h3>
