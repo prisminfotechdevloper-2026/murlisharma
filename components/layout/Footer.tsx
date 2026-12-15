@@ -162,8 +162,8 @@ export default function Footer() {
       {/* Bottom Copyright Strip */}
       <div className="bg-[#451404] text-center py-3.5 px-4 text-xs sm:text-sm text-[#FFFBEB]/95 border-t border-[#FDE68A]/20">
         <p>
-          © {new Date().getFullYear()} Pandit Murli Sharma Ji. All Rights
-          Reserved. | Designed with devotion ♥
+          © 2026 Pandit Murli Sharma Ji. All Rights Reserved. | Designed with
+          devotion ♥
         </p>
         <p className="text-xs text-[#FDE68A] mt-0.5">
           Design &amp; Developed by{" "}
