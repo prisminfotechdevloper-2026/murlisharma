@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
-import MandirDoorPreloader from "@/components/effects/MandirDoorPreloader";
 
 const notoDevanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari", "latin"],
@@ -64,10 +63,7 @@ export default function RootLayout({
       className={`${notoDevanagari.variable} ${tiroDevanagari.variable}`}
     >
       <body className="antialiased selection:bg-[#FFEDD5] selection:text-[#7C2D12]">
-        <LanguageProvider>
-          <MandirDoorPreloader />
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -18,7 +18,7 @@ export default function Footer() {
     COMMON_INFO.mapUrl ||
     "https://maps.google.com/?q=Maa+Baglamukhi+Mandir+Nalkheda";
 
-  const emailAddress = COMMON_INFO.email || "contact@prisminfotechsolution.com";
+  const emailAddress = COMMON_INFO.email || "Sharmamurli758@Gmail.com";
 
   const quickLinks = [
     { href: "/", label: "Home" },
@@ -151,12 +151,9 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="pt-2 space-y-1">
+          <div className="pt-2">
             <p className="font-heading text-lg font-bold text-[#FDE68A]">
               || जय माँ बगलामुखी ||
-            </p>
-            <p className="text-sm font-semibold text-white">
-              धर्म ही जीवन है
             </p>
           </div>
         </div>
@@ -170,7 +167,9 @@ export default function Footer() {
         </p>
         <p className="text-xs text-[#FDE68A] mt-0.5">
           Design &amp; Developed by{" "}
-          <span className="underline font-semibold">Prism Infotech</span>
+          <span className="underline font-semibold">
+            Prism Infotech Solution
+          </span>
         </p>
       </div>
     </footer>
