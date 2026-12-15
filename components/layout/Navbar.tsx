@@ -23,24 +23,24 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#F3C98B] shadow-2xs">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#F3C98B] shadow-2xs overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Left: Brand Logo + Title */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 min-w-0 shrink-0"
+          className="flex items-center gap-2 min-w-0 flex-1"
           onClick={() => setMobileOpen(false)}
         >
           <img
             src="/images/brand-logo.png"
             alt="पंडित मुरली शर्मा"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#EA580C] shrink-0"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#EA580C] shrink-0"
           />
-          <div className="min-w-0 leading-tight">
-            <p className="font-heading text-sm sm:text-base font-bold text-[#2B0D03] truncate">
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="font-heading text-xs sm:text-base font-bold text-[#2B0D03] truncate">
               {isHi ? "पंडित मुरली शर्मा" : "Pandit Murli Sharma"}
             </p>
-            <p className="text-[11px] sm:text-xs font-medium text-[#B43703] truncate">
+            <p className="text-[10px] sm:text-xs font-medium text-[#B43703] truncate">
               {isHi
                 ? "माँ बगलामुखी हवन पूजा, नलखेड़ा"
                 : "Maa Baglamukhi Havan Puja, Nalkheda"}
@@ -49,7 +49,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 shrink-0">
           {navLinks.map((item) => {
             const active = pathname === item.href;
             return (
@@ -68,8 +68,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Clean Language Switch + Mobile Menu Button */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Language Switch + Mobile Menu Button */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div
             role="group"
             aria-label="Language switch"
@@ -78,7 +78,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLang("hi")}
-              className={`px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold leading-none transition whitespace-nowrap cursor-pointer ${
+              className={`px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold leading-none transition whitespace-nowrap cursor-pointer ${
                 isHi
                   ? "bg-[#EA580C] text-white shadow-2xs"
                   : "text-[#3B1206] hover:text-[#C2410C]"
@@ -89,7 +89,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold leading-none transition whitespace-nowrap cursor-pointer ${
+              className={`px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold leading-none transition whitespace-nowrap cursor-pointer ${
                 !isHi
                   ? "bg-[#EA580C] text-white shadow-2xs"
                   : "text-[#3B1206] hover:text-[#C2410C]"
@@ -103,12 +103,12 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="md:hidden w-9 h-9 rounded-xl border border-[#E5A95C] bg-[#FFF8EB] text-[#7C2D12] flex items-center justify-center shrink-0 cursor-pointer"
+            className="md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[#E5A95C] bg-[#FFF8EB] text-[#7C2D12] flex items-center justify-center shrink-0 cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             )}
           </button>
         </div>
