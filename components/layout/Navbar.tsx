@@ -18,6 +18,7 @@ export default function Navbar() {
     { href: "/pandit-ji", label: isHi ? "पंडित जी" : "Pandit ji" },
     { href: "/mandir", label: isHi ? "मंदिर" : "Mandir" },
     { href: "/puja-havan", label: isHi ? "पूजा हवन" : "Puja Havan" },
+    { href: "/anubhav", label: isHi ? "अनुभव" : "Anubhav" },
     { href: "/gallery", label: isHi ? "गैलरी" : "Gallery" },
     { href: "/contact", label: isHi ? "संपर्क" : "Contact" },
   ];
@@ -49,14 +50,14 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2 shrink-0">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 shrink-0">
           {navLinks.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-1.5 rounded-full text-sm font-bold transition whitespace-nowrap ${
+                className={`px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-sm font-bold transition whitespace-nowrap ${
                   active
                     ? "bg-[#EA580C] text-white"
                     : "text-[#3B1206] hover:bg-[#FFF8EB] hover:text-[#C2410C]"

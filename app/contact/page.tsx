@@ -8,6 +8,59 @@ import { Phone, MessageCircle, Mail, MapPin, Send } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { COMMON_INFO } from "@/data/siteData";
 
+const CONTACT_PUJA_OPTIONS = [
+  {
+    value: "Samanya Havan Puja (₹2450)",
+    hi: "सामान्य हवन एवं पूजन — ₹2450",
+    en: "Samanya Havan & Puja — ₹2450",
+  },
+  {
+    value: "Special Lal Mirch Havan (₹21000)",
+    hi: "स्पेशल लाल मिर्च हवन (3 घंटा, 4 पंडित) — ₹21000",
+    en: "Special Lal Mirch Havan (3 hrs, 4 Pandits) — ₹21000",
+  },
+  {
+    value: "36000 Mahamantar Anushthan Archana Abhishek Havan (₹31000)",
+    hi: "36,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन (6 घंटा, 21 पंडित) — ₹31000",
+    en: "36,000 Mahamantar Anushthan Archana Abhishek Havan (6 hrs, 21 Pandits) — ₹31000",
+  },
+  {
+    value: "125000 Mahamantar Anushthan Archana Abhishek Havan (₹51000)",
+    hi: "1,25,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन (6 घंटा, 35 पंडित) — ₹51000",
+    en: "1,25,000 Mahamantar Anushthan Archana Abhishek Havan (6 hrs, 35 Pandits) — ₹51000",
+  },
+  {
+    value: "Maa Baglamukhi Special Havan",
+    hi: "माँ बगलामुखी विशेष हवन",
+    en: "Maa Baglamukhi Special Havan",
+  },
+  {
+    value: "Online Havan Anushthan",
+    hi: "ऑनलाइन हवन अनुष्ठान",
+    en: "Online Havan Anushthan",
+  },
+  {
+    value: "Shatru Badha Nivaran Anushthan",
+    hi: "शत्रु बाधा निवारण अनुष्ठान",
+    en: "Shatru Badha Nivaran Anushthan",
+  },
+  {
+    value: "Legal / Court Case Victory Puja",
+    hi: "न्यायालय / कोर्ट केस विजय पूजा",
+    en: "Legal / Court Case Victory Puja",
+  },
+  {
+    value: "Business & Career Siddhi Havan",
+    hi: "व्यापार एवं कार्य सिद्धि हवन",
+    en: "Business & Career Siddhi Havan",
+  },
+  {
+    value: "Navagraha Shanti & Special Puja",
+    hi: "नवग्रह शांति एवं विशेष पूजन",
+    en: "Navagraha Shanti & Special Puja",
+  },
+];
+
 export default function ContactPage() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
@@ -18,7 +71,7 @@ export default function ContactPage() {
   const [gotra, setGotra] = useState("");
   const [city, setCity] = useState("");
   const [stateName, setStateName] = useState("Rajasthan");
-  const [pujaType, setPujaType] = useState("Special Havan");
+  const [pujaType, setPujaType] = useState(CONTACT_PUJA_OPTIONS[0].value);
   const [preferredDate, setPreferredDate] = useState("");
   const [message, setMessage] = useState("");
 
@@ -32,20 +85,12 @@ export default function ContactPage() {
     { value: "Other", hi: "अन्य (Other)", en: "Other" },
   ];
 
-  const pujaOptions = [
-    { value: "Special Havan", hi: "माँ बगलामुखी विशेष हवन", en: "Maa Baglamukhi Special Havan" },
-    { value: "Online Havan", hi: "ऑनलाइन हवन अनुष्ठान", en: "Online Havan Anushthan" },
-    { value: "Shatru Badha Nivaran", hi: "शत्रु बाधा निवारण अनुष्ठान", en: "Shatru Badha Nivaran Anushthan" },
-    { value: "Court Case Victory Puja", hi: "न्यायालय / कोर्ट केस विजय पूजा", en: "Legal / Court Case Victory Puja" },
-    { value: "Business & Career Siddhi", hi: "व्यापार एवं कार्य सिद्धि हवन", en: "Business & Career Siddhi Havan" },
-    { value: "Navagraha Shanti Puja", hi: "नवग्रह शांति एवं विशेष पूजन", en: "Navagraha Shanti & Special Puja" },
-  ];
-
   const selectedStateLabel =
     stateOptions.find((s) => s.value === stateName)?.[isHi ? "hi" : "en"] || stateName;
 
   const selectedPujaLabel =
-    pujaOptions.find((p) => p.value === pujaType)?.[isHi ? "hi" : "en"] || pujaType;
+    CONTACT_PUJA_OPTIONS.find((p) => p.value === pujaType)?.[isHi ? "hi" : "en"] ||
+    pujaType;
 
   const modeLabel = isHi
     ? mode === "mandir"
@@ -334,7 +379,7 @@ export default function ContactPage() {
                     onChange={(e) => setPujaType(e.target.value)}
                     className="w-full rounded-xl border border-[#F3C98B] px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#EA580C]"
                   >
-                    {pujaOptions.map((item) => (
+                    {CONTACT_PUJA_OPTIONS.map((item) => (
                       <option key={item.value} value={item.value}>
                         {isHi ? item.hi : item.en}
                       </option>

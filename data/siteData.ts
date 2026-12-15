@@ -196,7 +196,7 @@ export const SITE_DATA = {
           badge: "शांति एवं शुभ आरंभ",
           title: "सामान्य हवन (Samanya Havan)",
           subtitle: "शांति, सकारात्मक ऊर्जा और आशीर्वाद के लिए",
-          dakshina: "₹2,850",
+          dakshina: "₹2,450",
           duration: "लगभग 1 घंटा",
           image: "/images/havan-samanya.jpg",
           details: [
@@ -503,7 +503,7 @@ export const SITE_DATA = {
           badge: "Peace & Auspicious Start",
           title: "Samanya Havan",
           subtitle: "For peace, positive energy, and divine blessings",
-          dakshina: "₹2,850",
+          dakshina: "₹2,450",
           duration: "Approx. 1 Hour",
           image: "/images/havan-samanya.jpg",
           details: [

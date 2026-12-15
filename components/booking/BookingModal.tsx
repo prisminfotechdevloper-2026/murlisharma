@@ -12,41 +12,56 @@ interface BookingModalProps {
   defaultService?: string;
 }
 
-const HAVAN_SERVICE_OPTIONS = [
+export const HAVAN_PACKAGES = [
   {
-    value: "Santana Prapti & Dharmik Anushthan",
-    hi: "संतान प्राप्ति एवं अन्य धार्मिक अनुष्ठान",
-    en: "Santana Prapti & Other Dharmik Anushthan",
+    id: "samanya-havan",
+    value: "Samanya Havan Puja (₹2450)",
+    hiTitle: "सामान्य हवन एवं पूजन",
+    enTitle: "Samanya Havan & Puja",
+    hiDesc: "दैनिक/सामान्य वैदिक पूजन एवं हवन संकल्प।",
+    enDesc: "Standard Vedic puja and havan sankalp.",
+    fee: "₹2450",
+    duration: "1.5 - 2 घंटे",
+    pandits: "1 - 2 पंडित",
+    samagri: "सामान्य पूजन एवं हवन सामग्री",
   },
   {
-    value: "Maa Baglamukhi Vishesh Havan",
-    hi: "माँ बगलामुखी विशेष हवन",
-    en: "Maa Baglamukhi Special Havan",
+    id: "lal-mirch-havan",
+    value: "Special Lal Mirch Havan (₹21000)",
+    hiTitle: "स्पेशल लाल मिर्च हवन (शत्रु निवारण हेतु)",
+    enTitle: "Special Lal Mirch Havan (Shatru Nivaran)",
+    hiDesc:
+      "शत्रु निवारण हेतु • 51 प्रकार की औषधि, लाल मिर्च, बहेड़ा, सेमर पुष्प, पलाश पुष्प।",
+    enDesc:
+      "For shatru nivaran • 51 herbs, red chilli, baheda, semar flower, palash flower.",
+    fee: "₹21000",
+    duration: "3 घंटा",
+    pandits: "4 पंडित",
+    samagri: "51 औषधि, लाल मिर्च, बहेड़ा, सेमर पुष्प, पलाश पुष्प",
   },
   {
-    value: "Online Havan Anushthan",
-    hi: "ऑनलाइन हवन अनुष्ठान",
-    en: "Online Havan Anushthan",
+    id: "36000-mahamantar",
+    value: "36000 Mahamantar Anushthan Archana Abhishek Havan (₹31000)",
+    hiTitle: "36,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन",
+    enTitle: "36,000 Mahamantar Anushthan Archana Abhishek Havan",
+    hiDesc: "महामंत्र जाप, अर्चन, अभिषेक एवं हवन अनुष्ठान।",
+    enDesc: "Mahamantar chanting, archana, abhishek & havan anushthan.",
+    fee: "₹31000",
+    duration: "6 घंटा",
+    pandits: "21 पंडित",
+    samagri: "संपूर्ण अभिषेक, अर्चन व हवन सामग्री",
   },
   {
-    value: "Shatru Badha Nivaran Anushthan",
-    hi: "शत्रु बाधा निवारण अनुष्ठान",
-    en: "Shatru Badha Nivaran Anushthan",
-  },
-  {
-    value: "Court Case Victory Puja",
-    hi: "न्यायालय / कोर्ट केस विजय पूजा",
-    en: "Legal / Court Case Victory Puja",
-  },
-  {
-    value: "Vyapar & Karya Siddhi Havan",
-    hi: "व्यापार एवं कार्य सिद्धि हवन",
-    en: "Business & Career Siddhi Havan",
-  },
-  {
-    value: "Navagraha Shanti & Special Puja",
-    hi: "नवग्रह शांति एवं विशेष पूजन",
-    en: "Navagraha Shanti & Special Puja",
+    id: "125000-mahamantar",
+    value: "125000 Mahamantar Anushthan Archana Abhishek Havan (₹51000)",
+    hiTitle: "1,25,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन",
+    enTitle: "1,25,000 Mahamantar Anushthan Archana Abhishek Havan",
+    hiDesc: "वृहद 1,25,000 महामंत्र अनुष्ठान, अर्चन, अभिषेक एवं हवन।",
+    enDesc: "Grand 1,25,000 mahamantar anushthan, archana, abhishek & havan.",
+    fee: "₹51000",
+    duration: "6 घंटा",
+    pandits: "35 पंडित",
+    samagri: "वृहद अनुष्ठान, अभिषेक व हवन सामग्री",
   },
 ];
 
@@ -63,7 +78,7 @@ export default function BookingModal({
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [selectedService, setSelectedService] = useState(
-    HAVAN_SERVICE_OPTIONS[0].value
+    HAVAN_PACKAGES[0].value
   );
   const [gotra, setGotra] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
@@ -71,11 +86,11 @@ export default function BookingModal({
   useEffect(() => {
     if (!activeServiceProp) return;
 
-    const matched = HAVAN_SERVICE_OPTIONS.find(
+    const matched = HAVAN_PACKAGES.find(
       (item) =>
         item.value.toLowerCase() === activeServiceProp.toLowerCase() ||
-        item.hi === activeServiceProp ||
-        item.en.toLowerCase() === activeServiceProp.toLowerCase()
+        item.hiTitle === activeServiceProp ||
+        item.enTitle.toLowerCase() === activeServiceProp.toLowerCase()
     );
 
     if (matched) {
@@ -87,14 +102,17 @@ export default function BookingModal({
 
   if (!isOpen) return null;
 
-  const customServiceNotInList = !HAVAN_SERVICE_OPTIONS.some(
+  const customServiceNotInList = !HAVAN_PACKAGES.some(
     (item) => item.value === selectedService
   );
 
-  const displayServiceLabel =
-    HAVAN_SERVICE_OPTIONS.find((item) => item.value === selectedService)?.[
-      isHi ? "hi" : "en"
-    ] || selectedService;
+  const selectedPkg = HAVAN_PACKAGES.find(
+    (item) => item.value === selectedService
+  );
+
+  const displayServiceLabel = selectedPkg
+    ? `${isHi ? selectedPkg.hiTitle : selectedPkg.enTitle} (${selectedPkg.fee})`
+    : selectedService;
 
   const whatsappMessage = isHi
     ? [
@@ -103,18 +121,26 @@ export default function BookingModal({
         `• भक्त का नाम: ${fullName || "—"}`,
         `• मोबाइल नंबर: ${mobile || "—"}`,
         `• अनुष्ठान / हवन: ${displayServiceLabel}`,
+        selectedPkg ? `• समय: ${selectedPkg.duration}` : "",
+        selectedPkg ? `• पंडित संख्या: ${selectedPkg.pandits}` : "",
         `• गोत्र: ${gotra || "—"}`,
         `• संभावित तिथि: ${preferredDate || "—"}`,
-      ].join("\n")
+      ]
+        .filter(Boolean)
+        .join("\n")
     : [
         "|| Jai Maa Baglamukhi ||",
         "New Havan / Anushthan Booking Request:",
         `• Devotee Name: ${fullName || "—"}`,
         `• Mobile Number: ${mobile || "—"}`,
         `• Havan / Service: ${displayServiceLabel}`,
+        selectedPkg ? `• Duration: ${selectedPkg.duration}` : "",
+        selectedPkg ? `• Pandits: ${selectedPkg.pandits}` : "",
         `• Gotra: ${gotra || "—"}`,
         `• Preferred Date: ${preferredDate || "—"}`,
-      ].join("\n");
+      ]
+        .filter(Boolean)
+        .join("\n");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,7 +177,6 @@ export default function BookingModal({
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-sm">
-          {/* Full Name */}
           <div>
             <label className="block font-bold text-xs sm:text-sm text-[#3B1206] mb-1">
               {isHi ? "पूरा नाम *" : "Full Name *"}
@@ -166,7 +191,6 @@ export default function BookingModal({
             />
           </div>
 
-          {/* Mobile / WhatsApp */}
           <div>
             <label className="block font-bold text-xs sm:text-sm text-[#3B1206] mb-1">
               {isHi ? "मोबाइल / WhatsApp *" : "Mobile / WhatsApp *"}
@@ -181,7 +205,6 @@ export default function BookingModal({
             />
           </div>
 
-          {/* Havan / Service Dropdown */}
           <div>
             <label className="block font-bold text-xs sm:text-sm text-[#3B1206] mb-1">
               {isHi ? "हवन / सेवा चुनें *" : "Select Havan / Service *"}
@@ -194,15 +217,21 @@ export default function BookingModal({
               {customServiceNotInList && (
                 <option value={selectedService}>{selectedService}</option>
               )}
-              {HAVAN_SERVICE_OPTIONS.map((service) => (
-                <option key={service.value} value={service.value}>
-                  {isHi ? service.hi : service.en}
+              {HAVAN_PACKAGES.map((pkg) => (
+                <option key={pkg.id} value={pkg.value}>
+                  {`${isHi ? pkg.hiTitle : pkg.enTitle} — ${pkg.fee}`}
                 </option>
               ))}
             </select>
+            {selectedPkg && (
+              <p className="text-xs text-[#9A3412] mt-1.5 font-medium">
+                {isHi
+                  ? `शुल्क: ${selectedPkg.fee} • समय: ${selectedPkg.duration} • पंडित संख्या: ${selectedPkg.pandits}`
+                  : `Fee: ${selectedPkg.fee} • Duration: ${selectedPkg.duration} • Pandits: ${selectedPkg.pandits}`}
+              </p>
+            )}
           </div>
 
-          {/* Gotra & Preferred Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block font-bold text-xs sm:text-sm text-[#3B1206] mb-1">
@@ -230,7 +259,6 @@ export default function BookingModal({
             </div>
           </div>
 
-          {/* Live Preview */}
           <div className="bg-[#FFF2DB] border border-[#E5A95C]/70 rounded-xl p-3 text-xs text-[#5A1E08] whitespace-pre-line">
             <p className="font-bold text-[#B43703] mb-1">
               {isHi
@@ -240,7 +268,6 @@ export default function BookingModal({
             {whatsappMessage}
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             className="w-full bg-gradient-to-r from-[#EA580C] to-[#C2410C] hover:from-[#C2410C] hover:to-[#9A3412] text-white font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition cursor-pointer"
