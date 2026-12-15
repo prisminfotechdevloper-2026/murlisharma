@@ -15,8 +15,16 @@ import {
   Phone,
   CalendarCheck,
   CheckCircle2,
+  HelpCircle,
 } from "lucide-react";
 import { COMMON_INFO } from "@/data/siteData";
+
+const HERO_IMAGE_CANDIDATES = [
+  "/images/mandir-hero.jpg",
+  "/images/mandir.jpg",
+  "/images/hero-bg.jpg",
+  "/images/brand-logo.png",
+];
 
 function RevealOnScroll({
   children,
@@ -68,22 +76,55 @@ const PROCESS_STEPS = [
     step: "01",
     titleHi: "संकल्प एवं सेवा चयन",
     titleEn: "Select Havan & Sankalp",
-    descHi: "अपनी आवश्यकता अनुसार सामान्य, विशेष, महाविशेष या महामंत्र अनुष्ठान चुनें।",
-    descEn: "Choose Samanya, Vishesh, Mahavishesh, or Mahamantar anushthan.",
+    descHi:
+      "अपनी आवश्यकता अनुसार सामान्य (₹2450), विशेष, महाविशेष, लाल मिर्च हवन (₹21000) या 36,000 / 1,25,000 महामंत्र अनुष्ठान चुनें।",
+    descEn:
+      "Choose Samanya (₹2450), Vishesh, Mahavishesh, Lal Mirch Havan (₹21000), or 36,000 / 1,25,000 Mahamantar Anushthan.",
   },
   {
     step: "02",
     titleHi: "नाम, गोत्र व तिथि साझा करें",
     titleEn: "Share Name, Gotra & Date",
-    descHi: "पूरा नाम, गोत्र, स्थान व संभावित तिथि भरकर WhatsApp पर विवरण भेजें।",
-    descEn: "Submit your name, gotra, city, and preferred date directly via WhatsApp.",
+    descHi:
+      "पूरा नाम, गोत्र, स्थान व संभावित तिथि भरकर WhatsApp पर विवरण भेजें और समय सुनिश्चित करें।",
+    descEn:
+      "Fill full name, gotra, city, and preferred date to send details directly on WhatsApp.",
   },
   {
     step: "03",
     titleHi: "वैदिक विधि से अनुष्ठान",
     titleEn: "Vedic Ritual Execution",
-    descHi: "नलखेड़ा मंदिर में प्रत्यक्ष या नाम व गोत्र से ऑनलाइन विधि-विधान से पूजन।",
-    descEn: "Performed at Nalkheda temple or via online sankalp with proper rituals.",
+    descHi:
+      "नलखेड़ा मंदिर में प्रत्यक्ष या घर से नाम व गोत्र द्वारा ऑनलाइन विधि-विधान से हवन संपन्न किया जाता है।",
+    descEn:
+      "Performed at Nalkheda temple or via online sankalp by name and gotra with traditional Vedic rituals.",
+  },
+];
+
+const PUJA_FAQS = [
+  {
+    qHi: "क्या हवन व पूजन सामग्री की व्यवस्था उपलब्ध रहती है?",
+    qEn: "Are puja and havan samagri arrangements included?",
+    aHi:
+      "हाँ, अनुष्ठान के अनुसार आवश्यक वैदिक व तांत्रिक पूजन सामग्री की व्यवस्था उपलब्ध रहती है। विशेष अनुष्ठान की विस्तृत जानकारी WhatsApp या कॉल पर दी जाती है।",
+    aEn:
+      "Yes, required Vedic and traditional havan samagri is arranged according to the selected anushthan. Specific details are shared on call or WhatsApp.",
+  },
+  {
+    qHi: "जो भक्त नलखेड़ा नहीं आ सकते, वे कैसे संकल्प ले सकते हैं?",
+    qEn: "How can devotees outside Nalkheda take sankalp?",
+    aHi:
+      "आप अपना पूरा नाम, गोत्र, शहर और हवन का प्रकार WhatsApp पर भेजकर घर से ऑनलाइन संकल्प ले सकते हैं।",
+    aEn:
+      "Devotees can share their full name, gotra, city, and selected havan on WhatsApp to take sankalp remotely.",
+  },
+  {
+    qHi: "स्पेशल लाल मिर्च हवन और 36,000 / 1,25,000 महामंत्र अनुष्ठान की अवधि क्या है?",
+    qEn: "What are the durations for Lal Mirch Havan and Mahamantar Anushthan?",
+    aHi:
+      "स्पेशल लाल मिर्च हवन (₹21000) 3 घंटा (4 पंडित), 36,000 महामंत्र अनुष्ठान (₹31000) 6 घंटा (21 पंडित), और 1,25,000 महामंत्र अनुष्ठान (₹51000) 6 घंटा (35 पंडित) में संपन्न होता है।",
+    aEn:
+      "Special Lal Mirch Havan (₹21000) takes 3 hrs (4 pandits), 36,000 Mahamantar Anushthan (₹31000) takes 6 hrs (21 pandits), and 1,25,000 Mahamantar Anushthan (₹51000) takes 6 hrs (35 pandits).",
   },
 ];
 
@@ -91,6 +132,7 @@ export default function PujaHavanPage() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
 
+  const [heroImgIdx, setHeroImgIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(
     HAVAN_PACKAGES[0].value
@@ -110,27 +152,35 @@ export default function PujaHavanPage() {
       : "Jai Maa Baglamukhi! I need details regarding Havan / Anushthan."
   )}`;
 
+  const currentHeroSrc =
+    HERO_IMAGE_CANDIDATES[heroImgIdx] || "/images/brand-logo.png";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206]">
       <TopBar />
       <Navbar />
 
-      {/* Full-Width Hero Section Matching Mandir & Anubhav Pages */}
-      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[400px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      {/* Full-Width Hero Section with Image & Fallback */}
+      <section className="relative overflow-hidden min-h-[350px] sm:min-h-[420px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
         <img
-          src="/images/mandir-hero.jpg"
+          src={currentHeroSrc}
           alt={
             isHi
               ? "माँ बगलामुखी हवन एवं अनुष्ठान नलखेड़ा"
               : "Maa Baglamukhi Havan & Anushthan Nalkheda"
           }
+          onError={() => {
+            setHeroImgIdx((prev) =>
+              prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
+            );
+          }}
           className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(43,13,3,0.72) 0%, rgba(124,45,18,0.68) 55%, rgba(28,8,2,0.84) 100%)",
+              "linear-gradient(180deg, rgba(35,10,2,0.68) 0%, rgba(124,45,18,0.62) 55%, rgba(28,8,2,0.82) 100%)",
           }}
         />
 
@@ -292,6 +342,33 @@ export default function PujaHavanPage() {
                     {isHi ? "अभी बुक करें" : "Book Now"}
                   </button>
                 </article>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </section>
+
+        {/* Helpful FAQ Section */}
+        <section className="space-y-4">
+          <RevealOnScroll>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
+              <HelpCircle className="w-6 h-6 text-[#EA580C]" />
+              <span>
+                {isHi ? "अनुष्ठान संबंधी सामान्य प्रश्न" : "Frequently Asked Questions"}
+              </span>
+            </h2>
+          </RevealOnScroll>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {PUJA_FAQS.map((faq, idx) => (
+              <RevealOnScroll key={faq.qEn} delayMs={idx * 75}>
+                <div className="h-full bg-white rounded-2xl border border-[#F3C98B] p-5 shadow-2xs space-y-2">
+                  <h3 className="font-bold text-sm text-[#7C2D12] leading-snug">
+                    {isHi ? faq.qHi : faq.qEn}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#3B1206] leading-relaxed">
+                    {isHi ? faq.aHi : faq.aEn}
+                  </p>
+                </div>
               </RevealOnScroll>
             ))}
           </div>

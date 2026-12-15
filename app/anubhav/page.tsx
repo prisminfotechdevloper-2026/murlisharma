@@ -17,7 +17,15 @@ import {
   Send,
   CalendarCheck,
   CheckCircle2,
+  Award,
 } from "lucide-react";
+
+const HERO_IMAGE_CANDIDATES = [
+  "/images/mandir-hero.jpg",
+  "/images/mandir.jpg",
+  "/images/hero-bg.jpg",
+  "/images/brand-logo.png",
+];
 
 function RevealOnScroll({
   children,
@@ -88,6 +96,33 @@ const HIGHLIGHTS_STATS = [
     valueEn: "Mandir & Online",
     labelHi: "नलखेड़ा धाम एवं घर से संकल्प",
     labelEn: "Nalkheda Dham & Home Sankalp",
+  },
+];
+
+const EXPERIENCE_PILLARS = [
+  {
+    titleHi: "स्पष्ट संकल्प व पारदर्शी संवाद",
+    titleEn: "Clear Sankalp & Transparent Updates",
+    descHi:
+      "बुकिंग से लेकर अनुष्ठान संपन्न होने तक भक्तों के नाम, गोत्र और उद्देश्य के अनुसार स्पष्ट संवाद।",
+    descEn:
+      "Clear communication aligned with the devotee's name, gotra, and sankalp purpose.",
+  },
+  {
+    titleHi: "विद्वान आचार्यों द्वारा विधि-विधान",
+    titleEn: "Rituals By Experienced Acharyas",
+    descHi:
+      "सामान्य हवन (₹2450), विशेष व महाविशेष हवन, लाल मिर्च हवन (4 पंडित) और 21 / 35 पंडितों के अनुष्ठान।",
+    descEn:
+      "Samanya Havan (₹2450), Vishesh & Mahavishesh Havan, Lal Mirch Havan (4 Pandits), and 21 / 35 Pandit anushthans.",
+  },
+  {
+    titleHi: "नलखेड़ा व देश-विदेश से जुड़ने की सुविधा",
+    titleEn: "Nalkheda & Remote Devotee Support",
+    descHi:
+      "मध्य प्रदेश, राजस्थान, महाराष्ट्र, गुजरात व अन्य शहरों के भक्तों का नियमित विश्वास।",
+    descEn:
+      "Trusted by devotees across Madhya Pradesh, Rajasthan, Maharashtra, Gujarat, and beyond.",
   },
 ];
 
@@ -262,6 +297,7 @@ export default function AnubhavPage() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
 
+  const [heroImgIdx, setHeroImgIdx] = useState(0);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [reviews, setReviews] = useState(INITIAL_REVIEWS);
   const [reviewerName, setReviewerName] = useState("");
@@ -320,27 +356,35 @@ export default function AnubhavPage() {
     setReviewerComment("");
   };
 
+  const currentHeroSrc =
+    HERO_IMAGE_CANDIDATES[heroImgIdx] || "/images/brand-logo.png";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#3B1206]">
       <TopBar />
       <Navbar />
 
-      {/* Full-Width Hero Section Matching Other Pages */}
-      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[400px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
+      {/* Full-Width Hero Section with Image & Fallback */}
+      <section className="relative overflow-hidden min-h-[350px] sm:min-h-[420px] flex items-center justify-center text-center text-white border-b-4 border-[#F59E0B]">
         <img
-          src="/images/mandir-hero.jpg"
+          src={currentHeroSrc}
           alt={
             isHi
               ? "माँ बगलामुखी मंदिर परिसर नलखेड़ा"
               : "Maa Baglamukhi Temple Campus Nalkheda"
           }
+          onError={() => {
+            setHeroImgIdx((prev) =>
+              prev + 1 < HERO_IMAGE_CANDIDATES.length ? prev + 1 : prev
+            );
+          }}
           className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(43,13,3,0.72) 0%, rgba(124,45,18,0.68) 55%, rgba(28,8,2,0.84) 100%)",
+              "linear-gradient(180deg, rgba(35,10,2,0.68) 0%, rgba(124,45,18,0.62) 55%, rgba(28,8,2,0.82) 100%)",
           }}
         />
 
@@ -412,6 +456,35 @@ export default function AnubhavPage() {
               </div>
             </RevealOnScroll>
           ))}
+        </section>
+
+        {/* Key Experience Pillars */}
+        <section className="space-y-4">
+          <RevealOnScroll>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#2B0D03] flex items-center gap-2">
+              <Award className="w-6 h-6 text-[#EA580C]" />
+              <span>
+                {isHi
+                  ? "श्रद्धालुओं के भरोसे के प्रमुख आधार"
+                  : "Pillars of Devotee Trust"}
+              </span>
+            </h2>
+          </RevealOnScroll>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {EXPERIENCE_PILLARS.map((pillar, idx) => (
+              <RevealOnScroll key={pillar.titleEn} delayMs={idx * 80}>
+                <div className="h-full bg-white rounded-2xl border border-[#E5A95C] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-2">
+                  <h3 className="font-heading text-base sm:text-lg font-bold text-[#2B0D03]">
+                    {isHi ? pillar.titleHi : pillar.titleEn}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5A1E08] leading-relaxed">
+                    {isHi ? pillar.descHi : pillar.descEn}
+                  </p>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
         </section>
 
         {/* Screenshot / Proof Style Experience Cards */}

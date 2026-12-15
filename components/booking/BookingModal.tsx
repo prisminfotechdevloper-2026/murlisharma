@@ -23,8 +23,8 @@ export const HAVAN_PACKAGES = [
     hiDesc: "दैनिक/सामान्य वैदिक पूजन एवं हवन संकल्प।",
     enDesc: "Standard Vedic puja and havan sankalp.",
     fee: "₹2450",
-    duration: "1.5 - 2 घंटे",
-    pandits: "1 - 2 पंडित",
+    duration: "1.5 घंटे",
+    pandits: "1 पंडित",
     samagri: "सामान्य पूजन एवं हवन सामग्री",
   },
   {
@@ -38,9 +38,9 @@ export const HAVAN_PACKAGES = [
       "विशेष संकल्प के साथ माँ बगलामुखी वैदिक पूजन, पाठ एवं हवन।",
     enDesc:
       "Special sankalp Maa Baglamukhi Vedic puja, path, and havan.",
-    fee: "संपर्क करें",
-    duration: "2 - 3 घंटे",
-    pandits: "2 - 3 पंडित",
+    fee: "₹5600",
+    duration: "1.5 - 2 घंटे",
+    pandits: "2 पंडित",
     samagri: "विशेष पूजन व हवन सामग्री",
   },
   {
@@ -54,9 +54,9 @@ export const HAVAN_PACKAGES = [
       "गंभीर बाधा व विशेष मनोकामना हेतु महाविशेष संकल्प, पाठ, अभिषेक एवं हवन।",
     enDesc:
       "Mahavishesh sankalp, path, abhishek, and havan for major obstacles and wishes.",
-    fee: "संपर्क करें",
-    duration: "4 - 5 घंटे",
-    pandits: "5 - 11 पंडित",
+    fee: "₹11500",
+    duration: "2 - 2.5 घंटे",
+    pandits: "3 पंडित",
     samagri: "महाविशेष अनुष्ठान एवं हवन सामग्री",
   },
   {
@@ -115,7 +115,7 @@ export const HAVAN_PACKAGES = [
     enDesc:
       "Baglamukhi path and havan for legal hurdles, disputes, and opposition relief.",
     fee: "संपर्क करें",
-    duration: "2.5 - 3.5 घंटे",
+    duration: "2 घंटे",
     pandits: "3 - 5 पंडित",
     samagri: "पीली सरसों, हल्दी, हवन व पूजन सामग्री",
   },
@@ -132,7 +132,7 @@ export const HAVAN_PACKAGES = [
       "Havan for business stability, new ventures, career progress, and financial flow.",
     fee: "संपर्क करें",
     duration: "2 - 3 घंटे",
-    pandits: "2 - 4 पंडित",
+    pandits: "2 - 3 पंडित",
     samagri: "श्री सूक्त / बगलामुखी पूजन व हवन सामग्री",
   },
   {
@@ -147,8 +147,8 @@ export const HAVAN_PACKAGES = [
     enDesc:
       "Special puja for planetary peace, family harmony, and health well-being.",
     fee: "संपर्क करें",
-    duration: "2.5 - 4 घंटे",
-    pandits: "2 - 5 पंडित",
+    duration: "2 - 3 घंटे",
+    pandits: "2 पंडित",
     samagri: "नवग्रह, अभिषेक व वैदिक पूजन सामग्री",
   },
   {
