@@ -16,10 +16,26 @@ const tiroDevanagari = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://murlisharma.vercel.app"),
-  title: "पंडित मुरली शर्मा जी | माँ बगलामुखी हवन पूजा, नलखेड़ा",
+  metadataBase: new URL("https://www.baglamukhihawanpandit.com"),
+  title: {
+    default: "पंडित मुरली शर्मा जी | माँ बगलामुखी हवन पूजा, नलखेड़ा",
+    template: "%s | पंडित मुरली शर्मा जी • नलखेड़ा",
+  },
   description:
-    "माँ बगलामुखी सिद्ध पीठ नलखेड़ा में वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान, ऑनलाइन संकल्प एवं धार्मिक मार्गदर्शन।",
+    "माँ बगलामुखी सिद्ध पीठ नलखेड़ा (म.प्र.) में पंडित मुरली शर्मा जी द्वारा वैदिक एवं तंत्रोक्त हवन, सामान्य हवन (₹2450), विशेष हवन (₹5600), महाविशेष हवन (₹11500), सर्व बाधा निवारण हवन, स्पेशल लाल मिर्च हवन (₹21000) व 36,000 / 1,25,000 महामंत्र अनुष्ठान।",
+  keywords: [
+    "Maa Baglamukhi Havan Nalkheda",
+    "Pandit Murli Sharma Nalkheda",
+    "Baglamukhi Havan Pandit",
+    "Lal Mirch Havan Nalkheda",
+    "Sarva Badha Nivaran Havan",
+    "माँ बगलामुखी हवन नलखेड़ा",
+    "पंडित मुरली शर्मा जी",
+    "नलखेड़ा मंदिर पूजा बुकिंग",
+  ],
+  alternates: {
+    canonical: "https://www.baglamukhihawanpandit.com",
+  },
   icons: {
     icon: [{ url: "/images/brand-logo.png", type: "image/png" }],
     shortcut: "/images/brand-logo.png",
@@ -29,7 +45,7 @@ export const metadata: Metadata = {
     title: "पंडित मुरली शर्मा जी • माँ बगलामुखी हवन पूजा, नलखेड़ा",
     description:
       "वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान एवं नलखेड़ा या ऑनलाइन पूजा बुकिंग के लिए संपर्क करें।",
-    url: "https://murlisharma.vercel.app",
+    url: "https://www.baglamukhihawanpandit.com",
     siteName: "पंडित मुरली शर्मा जी",
     images: [
       {
@@ -49,6 +65,70 @@ export const metadata: Metadata = {
       "वैदिक एवं तंत्रोक्त हवन, विशेष अनुष्ठान एवं नलखेड़ा या ऑनलाइन पूजा बुकिंग के लिए संपर्क करें।",
     images: ["/images/brand-logo.png"],
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "पंडित मुरली शर्मा जी - माँ बगलामुखी हवन पूजा, नलखेड़ा",
+  url: "https://www.baglamukhihawanpandit.com",
+  telephone: "+91-9993438840",
+  email: "Sharmamurli758@Gmail.com",
+  image: "https://www.baglamukhihawanpandit.com/images/brand-logo.png",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "माँ बगलामुखी मंदिर परिसर",
+    addressLocality: "Nalkheda",
+    addressRegion: "Madhya Pradesh",
+    addressCountry: "IN",
+  },
+  areaServed: "India",
+  makesOffer: [
+    {
+      "@type": "Offer",
+      name: "सामान्य हवन एवं पूजन",
+      price: "2450",
+      priceCurrency: "INR",
+    },
+    {
+      "@type": "Offer",
+      name: "विशेष बगलामुखी हवन एवं पूजन",
+      price: "5600",
+      priceCurrency: "INR",
+    },
+    {
+      "@type": "Offer",
+      name: "महाविशेष बगलामुखी अनुष्ठान एवं हवन",
+      price: "11500",
+      priceCurrency: "INR",
+    },
+    {
+      "@type": "Offer",
+      name: "सर्व बाधा निवारण हवन",
+    },
+    {
+      "@type": "Offer",
+      name: "स्पेशल लाल मिर्च हवन (4 पंडित)",
+      price: "21000",
+      priceCurrency: "INR",
+    },
+    {
+      "@type": "Offer",
+      name: "36,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन (21 पंडित)",
+      price: "31000",
+      priceCurrency: "INR",
+    },
+    {
+      "@type": "Offer",
+      name: "1,25,000 महामंत्र अनुष्ठान अर्चन अभिषेक हवन (35 पंडित)",
+      price: "51000",
+      priceCurrency: "INR",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -63,6 +143,10 @@ export default function RootLayout({
       className={`${notoDevanagari.variable} ${tiroDevanagari.variable}`}
     >
       <body className="antialiased selection:bg-[#FFEDD5] selection:text-[#7C2D12]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
