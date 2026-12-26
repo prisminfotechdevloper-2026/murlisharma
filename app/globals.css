@@ -1,12 +1,45 @@
 @import "tailwindcss";
 
+@theme {
+  /* Surfaces */
+  --color-surface: #FFFDF8;
+  --color-surface-warm: #FDF1E3;
+  --color-surface-soft: #FFF7EC;
+  --color-surface-tint: #FCE8D8;
+
+  /* Primary Brand — Sacred Maroon & Crimson */
+  --color-brand: #7C0A0A;
+  --color-brand-hover: #620606;
+  --color-brand-bright: #9E1111;
+  --color-brand-deep: #630606;
+
+  /* Secondary Accent — Temple Gold & Saffron */
+  --color-saffron: #D97706;
+  --color-gold: #E2A23B;
+  --color-gold-light: #FCD34D;
+
+  /* Ink & Borders */
+  --color-ink: #2B0D03;
+  --color-ink-muted: #5C2412;
+  --color-border-warm: #E5C19B;
+  --color-border-subtle: #EAD3BA;
+
+  /* Semantic Action */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+}
+
 html {
   scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background-color: #FFFDF8;
-  color: #3B1206;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
   font-family: var(--font-noto), Arial, sans-serif;
 }
 
@@ -14,22 +47,96 @@ body {
   font-family: var(--font-tiro), var(--font-noto), Georgia, serif;
 }
 
+.site-container {
+  width: 100%;
+  padding-inline: clamp(1rem, 3.5vw, 4.5rem);
+}
 
-@keyframes mantraMarquee {
+/* Navbar Moving-in-Arc Animations */
+@keyframes navArcHop {
   0% {
-    transform: translateX(100%);
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 6px rgba(124, 10, 10, 0.25);
+  }
+  42% {
+    transform: translateY(-7px) scale(1.05);
+    box-shadow: 0 10px 22px rgba(226, 162, 59, 0.48), 0 4px 12px rgba(124, 10, 10, 0.35);
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 8px rgba(124, 10, 10, 0.28);
   }
 }
 
-.anim-mantra-marquee {
-  display: inline-block;
-  white-space: nowrap;
-  animation: mantraMarquee 18s linear infinite;
+@keyframes navArcStroke {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.95;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0;
+  }
 }
 
-.anim-mantra-marquee:hover {
-  animation-play-state: paused;
+@keyframes navCtaArcSweep {
+  0% {
+    transform: translate(-110%, 35%) rotate(-12deg) scale(0.85);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(120%, -35%) rotate(12deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes navOrbitalBurst {
+  0% {
+    transform: scale(0.78) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.38) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+.anim-nav-arc-hop {
+  animation: navArcHop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.anim-nav-arc-stroke {
+  stroke-dasharray: 180;
+  animation: navArcStroke 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-nav-cta-sweep,
+.group:hover .nav-cta-sweep-hover {
+  animation: navCtaArcSweep 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-nav-orbital {
+  animation: navOrbitalBurst 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes panelFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-panel-fade {
+  animation: panelFadeUp 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

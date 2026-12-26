@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { COMMON_INFO } from "@/data/siteData";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 function WhatsAppBrandIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
@@ -17,9 +17,9 @@ function WhatsAppBrandIcon({ className = "w-7 h-7" }: { className?: string }) {
 }
 
 export default function WhatsAppFloat() {
-  const waHref = `https://wa.me/${COMMON_INFO.whatsapp}?text=${encodeURIComponent(
+  const waHref = buildWhatsAppUrl(
     "जय माँ बगलामुखी! मुझे पूजा / हवन बुकिंग के लिए संपर्क करना है।"
-  )}`;
+  );
 
   return (
     <a
@@ -28,9 +28,9 @@ export default function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-16 md:bottom-5 right-4 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-2 border-white shadow-xl flex items-center justify-center transition hover:scale-105 active:scale-95 anim-float"
+      className="fixed bottom-5 right-4 z-40 w-13 h-13 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white border-2 border-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
     >
-      <WhatsAppBrandIcon className="w-8 h-8" />
+      <WhatsAppBrandIcon className="w-7 h-7" />
     </a>
   );
 }
