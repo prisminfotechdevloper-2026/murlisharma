@@ -136,7 +136,7 @@ export default function HeroMobile({
         {/* Gentle top-only veil behind heading */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none transition-all duration-700"
+          className="absolute inset-0 pointer-events-none transition-[background,opacity] duration-700"
           style={{ background: topScrim }}
         />
 

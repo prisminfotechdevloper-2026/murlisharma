@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from "next/font/google";
-import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import AppProviders from "@/providers/AppProviders";
 
@@ -144,24 +144,14 @@ export default function RootLayout({
       className={`${notoDevanagari.variable} ${tiroDevanagari.variable}`}
     >
       <body className="antialiased selection:bg-surface-tint selection:text-brand">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-71BRPH25MW"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-71BRPH25MW');
-          `}
-        </Script>
-
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <AppProviders>{children}</AppProviders>
+        <GoogleAnalytics gaId="G-71BRPH25MW" />
       </body>
     </html>
   );

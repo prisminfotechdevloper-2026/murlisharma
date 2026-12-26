@@ -18,7 +18,7 @@ export default function AboutSection() {
     <section
       id="about-pandit-ji"
       aria-labelledby="about-pandit-heading"
-      className="relative w-full bg-surface py-14 sm:py-18 lg:py-24 overflow-hidden"
+      className="relative w-full bg-surface py-4 sm:py-5 lg:py-6 overflow-hidden"
     >
       {/* Soft ambient radial warmth (zero box borders) */}
       <div
@@ -26,9 +26,9 @@ export default function AboutSection() {
         className="pointer-events-none absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-surface-warm opacity-80 blur-3xl"
       />
 
-      <div className="relative z-10 site-container grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto] gap-y-8 lg:gap-y-7 lg:gap-x-14 xl:gap-x-20 items-start">
+      <div className="relative z-10 site-container grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto] gap-y-5 lg:gap-y-5 lg:gap-x-10 xl:gap-x-14 items-start">
         {/* 1. Mobile Top & Desktop Left-Top: Heading + Voice Control + Intro Summary */}
-        <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-6">
+        <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-4">
           {/* Heading Block */}
           <div className="space-y-2 text-left">
             <h2
@@ -63,10 +63,10 @@ export default function AboutSection() {
           </div>
 
           {/* Flowing Unboxed Narrative Paragraphs */}
-          <div className="space-y-4 text-sm sm:text-base lg:text-[16.5px] text-ink/90 leading-[1.85]">
+          <div className="space-y-3 text-sm sm:text-base lg:text-[16px] text-ink/90 leading-[1.75]">
             {data.paragraphs.map((para, idx) => (
               <p
-                key={idx}
+                key={para}
                 className={`transition-colors duration-300 rounded-xl ${
                   speakingParaIdx === idx
                     ? "bg-surface-warm/75 px-3 py-2 -mx-3 text-ink"
@@ -156,7 +156,7 @@ export default function AboutSection() {
           <div className="flex flex-wrap items-center gap-5 pt-1">
             <Link
               href="/pandit-ji"
-              className="group relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base px-7 py-3 shadow-sm transition-all active:scale-95"
+              className="group relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base px-7 py-3 shadow-sm transition-[transform,background-color] active:scale-95"
             >
               <span
                 aria-hidden="true"

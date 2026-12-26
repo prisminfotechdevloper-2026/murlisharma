@@ -1,112 +1,59 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, CalendarDays, Home, Menu, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Home } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useGlidingNavPill } from "@/hooks/useGlidingNavPill";
 
 interface NavbarProps {
   overlay?: boolean;
 }
 
+function getNavLinks(isHi: boolean) {
+  return [
+    { href: "/", label: isHi ? "होम" : "Home", isHome: true },
+    { href: "/puja-havan", label: isHi ? "पूजा और हवन" : "Puja & Havan" },
+    { href: "/mandir", label: isHi ? "मंदिर" : "Mandir" },
+    { href: "/anubhav", label: isHi ? "अनुभव" : "Anubhav" },
+    { href: "/contact", label: isHi ? "संपर्क" : "Contact" },
+  ];
+}
+
 export default function Navbar({ overlay = false }: NavbarProps) {
   const pathname = usePathname();
   const { lang, setLang } = useLanguage();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [pendingNav, setPendingNav] = useState<{
     fromPath: string;
     href: string;
   } | null>(null);
   const [arcPulseKey, setArcPulseKey] = useState(0);
   const [ctaSweepKey, setCtaSweepKey] = useState(0);
-  const [menuBurstKey, setMenuBurstKey] = useState(0);
   const [logoBurstKey, setLogoBurstKey] = useState(0);
 
-  const navContainerRef = useRef<HTMLElement | null>(null);
-  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const activePillRef = useRef<HTMLDivElement | null>(null);
-  const activePillInnerRef = useRef<HTMLDivElement | null>(null);
-  const prevHrefRef = useRef<string | null>(null);
-
   const isHi = lang === "hi";
-
-  const navLinks = [
-    { href: "/", label: isHi ? "होम" : "Home", isHome: true },
-    { href: "/puja-havan", label: isHi ? "पूजा और हवन" : "Puja & Havan" },
-    { href: "/#havan", label: isHi ? "अनुष्ठान" : "Anushthan" },
-    { href: "/anubhav", label: isHi ? "अनुभव" : "Anubhav" },
-    { href: "/contact", label: isHi ? "संपर्क" : "Contact" },
-  ];
-
+  const navLinks = getNavLinks(isHi);
   const activeHref =
     pendingNav && pendingNav.fromPath === pathname ? pendingNav.href : pathname;
 
-  useEffect(() => {
-    const syncActivePill = () => {
-      const pill = activePillRef.current;
-      const targetEl = linkRefs.current[activeHref];
-      if (!pill || !targetEl) {
-        if (pill) pill.style.opacity = "0";
-        return;
-      }
-
-      pill.style.width = `${targetEl.offsetWidth}px`;
-      pill.style.height = `${targetEl.offsetHeight}px`;
-      pill.style.transform = `translate3d(${targetEl.offsetLeft}px, 0, 0)`;
-      pill.style.opacity = "1";
-
-      // Trigger parabolic arc hop whenever active tab changes
-      if (prevHrefRef.current && prevHrefRef.current !== activeHref) {
-        const inner = activePillInnerRef.current;
-        if (inner) {
-          inner.classList.remove("anim-nav-arc-hop");
-          void inner.offsetWidth;
-          inner.classList.add("anim-nav-arc-hop");
-        }
-      }
-      prevHrefRef.current = activeHref;
-    };
-
-    syncActivePill();
-
-    const navEl = navContainerRef.current;
-    if (!navEl || typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", syncActivePill);
-      return () => window.removeEventListener("resize", syncActivePill);
-    }
-
-    const observer = new ResizeObserver(syncActivePill);
-    observer.observe(navEl);
-    window.addEventListener("resize", syncActivePill);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", syncActivePill);
-    };
-  }, [activeHref, lang]);
+  const { containerRef, itemRefs, pillRef, pillInnerRef } =
+    useGlidingNavPill<HTMLAnchorElement>(activeHref, lang);
 
   const handleNavClick = (href: string) => {
-    setMobileOpen(false);
     setPendingNav({ fromPath: pathname, href });
     setArcPulseKey((k) => k + 1);
   };
 
   const handleCtaClick = () => {
-    setMobileOpen(false);
     setCtaSweepKey((k) => k + 1);
     setPendingNav({ fromPath: pathname, href: "/contact" });
   };
 
   const handleLogoClick = () => {
-    setMobileOpen(false);
     setLogoBurstKey((k) => k + 1);
     setPendingNav({ fromPath: pathname, href: "/" });
-  };
-
-  const handleMenuToggle = () => {
-    setMenuBurstKey((k) => k + 1);
-    setMobileOpen((prev) => !prev);
   };
 
   const headerPositionClass = overlay
@@ -115,13 +62,12 @@ export default function Navbar({ overlay = false }: NavbarProps) {
 
   return (
     <header className={`w-full ${headerPositionClass}`}>
-      <div className="site-container h-16 md:h-[72px] flex items-center justify-between gap-4">
-        {/* Left: Om Logo | Brand Name | Translucent Arc-Animated Nav Pill Bar */}
+      <div className="site-container h-16 md:h-[72px] flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
         <div className="flex items-center min-w-0">
           <Link
             href="/"
             onClick={handleLogoClick}
-            className="group relative flex items-center gap-2.5 sm:gap-3 shrink-0 active:scale-95 transition-transform"
+            className="group relative flex items-center gap-2 sm:gap-2.5 shrink-0 active:scale-95 transition-transform"
           >
             <div className="relative flex items-center justify-center">
               <Image
@@ -130,7 +76,7 @@ export default function Navbar({ overlay = false }: NavbarProps) {
                 width={48}
                 height={44}
                 priority
-                className="w-10 h-10 md:w-11 md:h-11 object-contain shrink-0 transition-transform duration-500 group-hover:rotate-12"
+                className="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 object-contain shrink-0 transition-transform duration-500 group-hover:rotate-12"
               />
               {logoBurstKey > 0 && (
                 <span
@@ -142,35 +88,33 @@ export default function Navbar({ overlay = false }: NavbarProps) {
             </div>
             <span
               aria-hidden="true"
-              className="hidden md:block h-5 w-[1.5px] bg-brand/45 shrink-0"
+              className="hidden lg:block h-5 w-[1.5px] bg-brand/45 shrink-0"
             />
-            <span className="font-heading text-lg sm:text-xl md:text-[22px] font-bold text-brand tracking-tight whitespace-nowrap">
+            <span className="font-heading text-[16px] sm:text-lg lg:text-xl xl:text-[22px] font-bold text-brand tracking-tight whitespace-nowrap">
               {isHi ? "पंडित मुरली शर्मा जी" : "Pandit Murli Sharma Ji"}
             </span>
           </Link>
 
           <span
             aria-hidden="true"
-            className="hidden lg:block h-5 w-[1.5px] bg-ink-muted/40 mx-4 xl:mx-5 shrink-0"
+            className="hidden xl:block h-5 w-[1.5px] bg-ink-muted/40 mx-4 shrink-0"
           />
 
-          {/* Desktop Translucent Pill Bar with Gliding Arc Indicator */}
           <nav
-            ref={navContainerRef}
+            ref={containerRef}
+            data-pill-ready="false"
             aria-label="Primary navigation"
-            className="relative hidden md:flex items-center gap-1 lg:gap-1.5 bg-white/45 backdrop-blur-md border border-white/55 rounded-full p-1 shadow-2xs md:ml-3 lg:ml-0"
+            className="group/nav relative hidden lg:flex items-center gap-1 bg-white/50 backdrop-blur-md border border-white/60 rounded-full p-1 shadow-2xs lg:ml-3 xl:ml-0"
           >
-            {/* Moving Gliding Arc Pill */}
             <div
-              ref={activePillRef}
+              ref={pillRef}
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-1 opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               <div
-                ref={activePillInnerRef}
+                ref={pillInnerRef}
                 className="relative w-full h-full rounded-full bg-gradient-to-r from-brand-bright to-brand shadow-xs"
               >
-                {/* Sweeping golden arc trace on click */}
                 {arcPulseKey > 0 && (
                   <svg
                     key={arcPulseKey}
@@ -193,23 +137,26 @@ export default function Navbar({ overlay = false }: NavbarProps) {
 
             {navLinks.map((item) => {
               const isActive = activeHref === item.href;
-
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   ref={(el) => {
-                    linkRefs.current[item.href] = el;
+                    itemRefs.current[item.href] = el;
                   }}
                   onClick={() => handleNavClick(item.href)}
-                  className={`relative z-10 inline-flex items-center gap-1.5 px-3.5 lg:px-4 py-1.5 rounded-full text-sm lg:text-[15px] whitespace-nowrap transition-all duration-300 active:scale-95 ${
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 rounded-full text-sm xl:text-[15px] whitespace-nowrap transition-colors duration-300 active:scale-95 ${
                     isActive
-                      ? "text-white font-bold"
+                      ? "text-white font-bold group-data-[pill-ready=false]/nav:bg-gradient-to-r group-data-[pill-ready=false]/nav:from-brand-bright group-data-[pill-ready=false]/nav:to-brand group-data-[pill-ready=false]/nav:shadow-xs"
                       : "text-ink hover:text-brand font-semibold"
                   }`}
                 >
-                  {item.isHome && isActive && (
-                    <Home className="w-3.5 h-3.5 fill-white text-white shrink-0 transition-transform duration-300" />
+                  {item.isHome && (
+                    <Home
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${
+                        isActive ? "fill-white text-white" : ""
+                      }`}
+                    />
                   )}
                   <span>{item.label}</span>
                 </Link>
@@ -218,14 +165,44 @@ export default function Navbar({ overlay = false }: NavbarProps) {
           </nav>
         </div>
 
-        {/* Right: Desktop CTA Pill with Arc Sweep + Mobile Orbital Hamburger */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div
+            role="group"
+            aria-label={isHi ? "भाषा चुनें" : "Switch language"}
+            className="inline-flex items-center rounded-full bg-white/75 backdrop-blur-md border border-border-warm/80 p-0.5 shadow-2xs"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("hi")}
+              aria-pressed={isHi}
+              className={`px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-95 cursor-pointer ${
+                isHi
+                  ? "bg-brand text-white shadow-2xs"
+                  : "text-ink hover:text-brand"
+              }`}
+            >
+              <span className="sm:hidden">हि</span>
+              <span className="hidden sm:inline">हिन्दी</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={!isHi}
+              className={`px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-95 cursor-pointer ${
+                !isHi
+                  ? "bg-brand text-white shadow-2xs"
+                  : "text-ink hover:text-brand"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <Link
             href="/contact"
             onClick={handleCtaClick}
-            className="group relative overflow-hidden hidden md:inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm lg:text-[15px] px-5 lg:px-6 py-2.5 rounded-full border border-white/50 shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+            className="group relative overflow-hidden hidden lg:inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm xl:text-[15px] px-4 xl:px-5 py-2.5 rounded-full border border-white/50 shadow-sm transition-[transform,background-color] duration-200 active:scale-95 whitespace-nowrap"
           >
-            {/* Hover / Click Golden Arc Sweep */}
             <span
               key={ctaSweepKey}
               aria-hidden="true"
@@ -239,99 +216,8 @@ export default function Navbar({ overlay = false }: NavbarProps) {
             </span>
             <ArrowRight className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-
-          <button
-            type="button"
-            onClick={handleMenuToggle}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            className="relative md:hidden w-11 h-11 rounded-full bg-brand hover:bg-brand-hover text-white flex items-center justify-center shadow-xs transition-all duration-200 active:scale-90 shrink-0 cursor-pointer"
-          >
-            {menuBurstKey > 0 && (
-              <span
-                key={menuBurstKey}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full border-2 border-gold-light anim-nav-orbital"
-              />
-            )}
-            <span
-              className={`transition-transform duration-300 ${
-                mobileOpen ? "rotate-90" : "rotate-0"
-              }`}
-            >
-              {mobileOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </span>
-          </button>
         </div>
       </div>
-
-      {/* Mobile Dropdown Menu with Smooth Arc Entry */}
-      {mobileOpen && (
-        <div className="md:hidden bg-surface-soft border-t border-border-subtle px-4 py-4 space-y-2 shadow-md">
-          <nav aria-label="Mobile navigation" className="space-y-1">
-            {navLinks.map((item) => {
-              const isActive = activeHref === item.href;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className={`relative overflow-hidden flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 active:scale-[0.98] ${
-                    isActive
-                      ? "bg-gradient-to-r from-brand-bright to-brand text-white shadow-xs"
-                      : "text-ink hover:bg-surface-tint"
-                  }`}
-                >
-                  {item.isHome && <Home className="w-4 h-4 shrink-0" />}
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="pt-2 border-t border-border-subtle flex items-center justify-between gap-3">
-            <Link
-              href="/contact"
-              onClick={handleCtaClick}
-              className="group relative overflow-hidden flex-1 inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm px-4 py-2.5 rounded-full active:scale-95 transition-transform"
-            >
-              <CalendarDays className="w-4 h-4 shrink-0" />
-              <span>{isHi ? "बुकिंग करें" : "Book Now"}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-
-            <div
-              role="group"
-              aria-label="Language switch"
-              className="inline-flex items-center rounded-full border border-border-warm bg-white p-0.5 shrink-0"
-            >
-              <button
-                type="button"
-                onClick={() => setLang("hi")}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
-                  isHi ? "bg-brand text-white" : "text-ink"
-                }`}
-              >
-                हिन्दी
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
-                  !isHi ? "bg-brand text-white" : "text-ink"
-                }`}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

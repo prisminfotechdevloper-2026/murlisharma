@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 
 type Language = "hi" | "en";
 
@@ -21,13 +27,19 @@ const LanguageContext = createContext<LanguageContextType>({
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("hi");
 
-  const setLang = (l: Language) => setLangState(l);
-  const toggleLang = () => setLangState((prev) => (prev === "hi" ? "en" : "hi"));
+  const setLang = useCallback((l: Language) => setLangState(l), []);
+  const toggleLang = useCallback(
+    () => setLangState((prev) => (prev === "hi" ? "en" : "hi")),
+    []
+  );
+
+  const value = useMemo(
+    () => ({ lang, setLang, setLanguage: setLang, toggleLang }),
+    [lang, setLang, toggleLang]
+  );
 
   return (
-    <LanguageContext.Provider
-      value={{ lang, setLang, setLanguage: setLang, toggleLang }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

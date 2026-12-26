@@ -1,7 +1,26 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+interface WhatsAppFloatProps {
+  revealOnScroll?: boolean;
+}
+
+function subscribeScroll(onStoreChange: () => void) {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  window.addEventListener("resize", onStoreChange, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", onStoreChange);
+    window.removeEventListener("resize", onStoreChange);
+  };
+}
+
+function getScrolledPastHeroSnapshot() {
+  if (typeof window === "undefined") return false;
+  const threshold = Math.min(460, Math.round(window.innerHeight * 0.55));
+  return window.scrollY > threshold;
+}
 
 function WhatsAppBrandIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
@@ -16,21 +35,43 @@ function WhatsAppBrandIcon({ className = "w-7 h-7" }: { className?: string }) {
   );
 }
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({
+  revealOnScroll = false,
+}: WhatsAppFloatProps) {
+  const hasScrolled = useSyncExternalStore(
+    subscribeScroll,
+    getScrolledPastHeroSnapshot,
+    () => false
+  );
+
+  const isVisible = !revealOnScroll || hasScrolled;
+
   const waHref = buildWhatsAppUrl(
     "जय माँ बगलामुखी! मुझे पूजा / हवन बुकिंग के लिए संपर्क करना है।"
   );
 
   return (
-    <a
-      href={waHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp"
-      className="fixed bottom-5 right-4 z-40 w-13 h-13 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white border-2 border-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
+    <div
+      className={`fixed bottom-20 lg:bottom-5 right-4 z-40 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+        isVisible
+          ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+          : "opacity-0 translate-y-6 scale-75 pointer-events-none"
+      }`}
+      aria-hidden={!isVisible}
     >
-      <WhatsAppBrandIcon className="w-7 h-7" />
-    </a>
+      
+
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={isVisible ? 0 : -1}
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+        className="relative w-13 h-13 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white border-2 border-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
+      >
+        <WhatsAppBrandIcon className="w-7 h-7" />
+      </a>
+    </div>
   );
 }

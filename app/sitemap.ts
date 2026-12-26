@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/anubhav",
     "/gallery",
     "/contact",
+    "/privacy-policy",
+    "/terms",
   ];
 
   return routes.map((route) => ({
