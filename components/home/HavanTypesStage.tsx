@@ -1,5 +1,6 @@
 "use client";
 
+import type { MutableRefObject } from "react";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,12 +9,70 @@ import type {
   HavanPujaSectionData,
   RitualCatalogItem,
 } from "@/data/havanPujaContent";
-import { useMovingInArcs } from "@/hooks/useMovingInArcs";
+import {
+  useMovingInArcs,
+  type ArcFlightState,
+} from "@/hooks/useMovingInArcs";
 import {
   RitualBadgeIcon,
   RitualLotusIcon,
+  SacredRitualArrowIcon,
 } from "@/components/home/RitualBadgeIcon";
 import RitualProcessTimeline from "@/components/home/RitualProcessTimeline";
+
+function ArcFlightOverlay({
+  arcFlight,
+  trailPathRef,
+  flyingOrbRef,
+}: {
+  arcFlight: ArcFlightState;
+  trailPathRef: MutableRefObject<SVGPathElement | null>;
+  flyingOrbRef: MutableRefObject<HTMLDivElement | null>;
+}) {
+  return (
+    <div
+      key={arcFlight.id}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-50 overflow-visible"
+    >
+      <svg className="w-full h-full overflow-visible">
+        <path
+          ref={trailPathRef}
+          d={arcFlight.pathD}
+          fill="none"
+          stroke="url(#arcTrailGold)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          style={{ opacity: 0 }}
+        />
+        <defs>
+          <linearGradient
+            id="arcTrailGold"
+            gradientUnits="userSpaceOnUse"
+            x1={arcFlight.startX}
+            y1={arcFlight.startY}
+            x2={arcFlight.endX}
+            y2={arcFlight.endY}
+          >
+            <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.18" />
+            <stop offset="55%" stopColor="#E2A23B" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#7C0A0A" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div
+        ref={flyingOrbRef}
+        style={{
+          transform: `translate3d(${arcFlight.startX}px, ${arcFlight.startY}px, 0) translate(-50%, -50%) rotate(${arcFlight.startAngle}deg)`,
+        }}
+        className="absolute left-0 top-0 w-9 h-9 rounded-full bg-gradient-to-br from-brand-bright via-brand to-brand-deep text-gold-light border-2 border-gold-light shadow-[0_6px_20px_rgba(124,10,10,0.4),0_0_14px_rgba(252,211,77,0.55)] flex items-center justify-center"
+      >
+        <SacredRitualArrowIcon className="w-4 h-4 shrink-0" />
+      </div>
+    </div>
+  );
+}
 
 interface HavanTypesStageProps {
   data: HavanPujaSectionData;
@@ -36,6 +95,7 @@ export default function HavanTypesStage({
   const [landingRitualId, setLandingRitualId] = useState<string | null>(null);
   const {
     arcFlight,
+    stageRef,
     targetRef,
     sourceRefs,
     flyingOrbRef,
@@ -52,55 +112,16 @@ export default function HavanTypesStage({
 
   return (
     <div
+      ref={stageRef}
       id="havan-types-stage"
-      className="relative w-full bg-[#FFF5E6] pt-2 pb-10 sm:pb-12 scroll-mt-16 overflow-hidden"
+      className="relative w-full bg-[#FFF5E6] pt-2 pb-10 sm:pb-12 scroll-mt-16 overflow-x-clip"
     >
       {arcFlight && (
-        <div
-          key={arcFlight.id}
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50"
-        >
-          <svg className="w-full h-full overflow-visible">
-            <path
-              ref={trailPathRef}
-              d={arcFlight.pathD}
-              fill="none"
-              stroke="url(#arcTrailGold)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              style={{ opacity: 0 }}
-            />
-            <defs>
-              <linearGradient
-                id="arcTrailGold"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.25" />
-                <stop offset="55%" stopColor="#D97706" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#7C0A0A" stopOpacity="0.9" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <div
-            ref={flyingOrbRef}
-            style={{
-              transform: `translate3d(${arcFlight.startX}px, ${arcFlight.startY}px, 0) translate(-50%, -50%)`,
-            }}
-            className="fixed left-0 top-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-deep via-brand to-saffron text-white pl-1.5 pr-3.5 py-1.5 border-2 border-gold-light shadow-[0_8px_24px_rgba(124,10,10,0.45)]"
-          >
-            <span className="w-7 h-7 rounded-full bg-black/25 border border-gold-light/80 flex items-center justify-center shrink-0">
-              <RitualBadgeIcon iconKey={arcFlight.iconKey} isSelected />
-            </span>
-            <span className="font-heading text-xs font-extrabold whitespace-nowrap text-gold-light">
-              {arcFlight.title}
-            </span>
-          </div>
-        </div>
+        <ArcFlightOverlay
+          arcFlight={arcFlight}
+          trailPathRef={trailPathRef}
+          flyingOrbRef={flyingOrbRef}
+        />
       )}
 
       <div className="relative z-10 site-container space-y-6">
@@ -133,17 +154,15 @@ export default function HavanTypesStage({
         >
           {data.rituals.map((ritual) => {
             const isSelected = ritual.id === activeRitual.id;
+            const isLaunching = arcFlight?.ritualId === ritual.id;
             return (
               <button
                 key={ritual.id}
-                ref={(el) => {
-                  sourceRefs.current[ritual.id] = el;
-                }}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleRitualPick(ritual)}
-                className={`group flex items-center gap-2.5 sm:gap-3 rounded-full p-1.5 pr-3 sm:pr-4 text-left transition-[transform,background-color,border-color,color,box-shadow] duration-300 border ${
+                className={`group flex items-center gap-2 sm:gap-2.5 rounded-full p-1.5 pr-2 sm:pr-2.5 text-left transition-[transform,background-color,border-color,color,box-shadow] duration-300 border ${
                   isSelected
                     ? "bg-gradient-to-r from-brand-deep via-brand to-brand-bright text-white border-brand shadow-md -translate-y-0.5 cursor-default"
                     : "bg-white/90 hover:bg-white text-ink border-gold/70 hover:border-brand shadow-2xs cursor-pointer"
@@ -174,72 +193,90 @@ export default function HavanTypesStage({
                     {ritual.price} • {ritual.duration}
                   </span>
                 </div>
+
+                <span
+                  ref={(el) => {
+                    sourceRefs.current[ritual.id] = el;
+                  }}
+                  aria-hidden="true"
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 border transition-[transform,opacity,background-color,border-color,color] duration-300 ${
+                    isLaunching
+                      ? "opacity-25 scale-75"
+                      : isSelected
+                      ? "bg-black/25 border-gold-light/70 text-gold-light"
+                      : "bg-surface-warm/90 border-gold/55 text-brand group-hover:bg-brand group-hover:border-brand group-hover:text-gold-light group-hover:translate-x-0.5"
+                  }`}
+                >
+                  <SacredRitualArrowIcon className="w-3.5 h-3.5" />
+                </span>
               </button>
             );
           })}
         </div>
 
-        <div
-          key={activeRitual.id}
-          className="pt-2 border-t border-border-warm/80 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start anim-stage-reveal"
-        >
+        <div className="pt-2 border-t border-border-warm/80 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <div className="relative mx-auto lg:mx-0 max-w-[420px] lg:max-w-none">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-t-[90px] rounded-b-2xl bg-surface-tint"
-              />
-              <div className="relative aspect-[16/10] w-full rounded-t-[90px] rounded-b-2xl overflow-hidden bg-surface-warm shadow-md border border-gold/60">
-                <Image
-                  src={activeRitual.image}
-                  alt={activeRitual.title}
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 38vw"
-                  className="object-cover anim-ken-burns"
-                />
+            <div
+              key={activeRitual.id}
+              className="space-y-4 anim-stage-reveal"
+            >
+              <div className="relative mx-auto lg:mx-0 max-w-[420px] lg:max-w-none">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-22 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent"
+                  className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-t-[90px] rounded-b-2xl bg-surface-tint"
                 />
-                <div className="absolute inset-x-0 bottom-0 px-5 py-3.5 flex items-end justify-between gap-4 text-white">
-                  <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-gold-light font-bold">
-                      {data.priceLabel}
-                    </span>
-                    <span className="font-heading text-lg sm:text-xl font-extrabold leading-none">
-                      {activeRitual.price}
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="block text-[10px] uppercase tracking-wider text-white/75 font-semibold">
-                      {data.durationLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gold-light">
-                      <Clock className="w-3.5 h-3.5" />
-                      {activeRitual.duration}
-                    </span>
+                <div className="relative aspect-[16/10] w-full rounded-t-[90px] rounded-b-2xl overflow-hidden bg-surface-warm shadow-md border border-gold/60">
+                  <Image
+                    src={activeRitual.image}
+                    alt={activeRitual.title}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 38vw"
+                    className="object-cover anim-ken-burns"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-22 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 px-5 py-3.5 flex items-end justify-between gap-4 text-white">
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-gold-light font-bold">
+                        {data.priceLabel}
+                      </span>
+                      <span className="font-heading text-lg sm:text-xl font-extrabold leading-none">
+                        {activeRitual.price}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="block text-[10px] uppercase tracking-wider text-white/75 font-semibold">
+                        {data.durationLabel}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gold-light">
+                        <Clock className="w-3.5 h-3.5" />
+                        {activeRitual.duration}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold tracking-wider uppercase text-brand-bright">
-                {data.samagriHeading}
-              </p>
-              <ul className="divide-y divide-border-subtle">
-                {activeRitual.samagriPoints.map((pt, idx) => (
-                  <li
-                    key={pt}
-                    className="py-2 flex items-baseline gap-3 text-xs sm:text-sm text-ink font-medium"
-                  >
-                    <span className="font-heading text-xs font-bold text-brand shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-bold tracking-wider uppercase text-brand-bright">
+                  {data.samagriHeading}
+                </p>
+                <ul className="divide-y divide-border-subtle">
+                  {activeRitual.samagriPoints.map((pt, idx) => (
+                    <li
+                      key={pt}
+                      className="py-2 flex items-baseline gap-3 text-xs sm:text-sm text-ink font-medium"
+                    >
+                      <span className="font-heading text-xs font-bold text-brand shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -247,7 +284,7 @@ export default function HavanTypesStage({
                 ref={targetRef}
                 href={`/contact?puja=${activeRitual.id}`}
                 className={`group relative overflow-visible inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-hover text-white font-bold text-xs sm:text-sm px-6 py-2.5 shadow-sm transition-[transform,background-color,box-shadow] active:scale-95 ${
-                  landingRitualId === activeRitual.id ? "anim-nav-arc-hop" : ""
+                  landingRitualId === activeRitual.id ? "anim-booking-arrive" : ""
                 }`}
               >
                 {landingRitualId === activeRitual.id && (
@@ -283,7 +320,10 @@ export default function HavanTypesStage({
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
+          <div
+            key={activeRitual.id}
+            className="lg:col-span-7 space-y-5 anim-stage-reveal"
+          >
             <div className="space-y-1.5">
               <span className="inline-block text-xs font-bold tracking-wider uppercase text-saffron">
                 {activeRitual.badge}

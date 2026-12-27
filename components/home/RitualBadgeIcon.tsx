@@ -24,6 +24,32 @@ export function RitualLotusIcon({ className = "w-4 h-4" }: { className?: string 
   );
 }
 
+export function SacredRitualArrowIcon({
+  className = "w-3.5 h-3.5",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 12H18.5"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12.5 5.5L20 12L12.5 18.5L15.2 12L12.5 5.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Traditional tiered Havan Kund (Yajna Vedi) with rising Agni flame */
 export function HavanKundIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (

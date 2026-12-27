@@ -3,14 +3,16 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, Quote } from "lucide-react";
+import { ArrowRight, Mail, Phone, Quote } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   PANDIT_PAGE_DATA,
   type PanditSpecialization,
 } from "@/data/panditPageContent";
+import { COMMON_INFO } from "@/data/siteData";
 import { buildBookingHref, buildDirectCallHref } from "@/lib/rituals";
 import AboutVoicePlayer from "@/components/home/AboutVoicePlayer";
+import { InstagramGlyph } from "@/components/shared/InstagramGlyph";
 
 function EditorialMasterySpread({
   spec,
@@ -317,6 +319,22 @@ export default function PanditJiPageClient() {
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>{content.callBtn}</span>
+              </a>
+              <a
+                href={COMMON_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="anim-cta-windup inline-flex items-center gap-2 rounded-full border border-border-warm bg-white text-brand hover:border-brand font-bold text-xs sm:text-sm px-4 py-2.5"
+              >
+                <InstagramGlyph className="w-3.5 h-3.5 text-saffron shrink-0" />
+                <span>{COMMON_INFO.instagramHandle}</span>
+              </a>
+              <a
+                href={`mailto:${COMMON_INFO.email}`}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink-muted hover:text-brand underline decoration-gold underline-offset-4 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-saffron shrink-0" />
+                <span>{COMMON_INFO.email}</span>
               </a>
             </div>
           </div>

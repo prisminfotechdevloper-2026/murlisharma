@@ -87,6 +87,7 @@ export function buildRootEntityGraph() {
             closes: "21:00",
           },
         ],
+        sameAs: [COMMON_INFO.instagramProfileCanonical],
         founder: { "@id": `${SITE_URL}/#pandit-murli-sharma` },
       },
       {
@@ -98,6 +99,8 @@ export function buildRootEntityGraph() {
         image: `${SITE_URL}/images/gal-pandit-profile.jpg`,
         url: `${SITE_URL}/pandit-ji`,
         telephone: `+91-${COMMON_INFO.phone}`,
+        email: COMMON_INFO.email,
+        sameAs: [COMMON_INFO.instagramProfileCanonical],
         worksFor: { "@id": `${SITE_URL}/#organization` },
         workLocation: {
           "@type": "Place",

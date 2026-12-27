@@ -78,10 +78,10 @@ export default function PrivacyPolicyPage() {
               Analytics) उपयोग किए जा सकते हैं। किसी भी प्रश्न या जानकारी हटाने के
               अनुरोध के लिए आप{" "}
               <a
-                href="mailto:Sharmamurli758@Gmail.com"
+                href="mailto:sharmamurli758@gmail.com"
                 className="font-bold text-brand underline decoration-gold underline-offset-4"
               >
-                Sharmamurli758@Gmail.com
+                sharmamurli758@gmail.com
               </a>{" "}
               या +91 9993438840 पर संपर्क कर सकते हैं।
             </p>

@@ -132,12 +132,12 @@ export default function WhatsAppBookingForm({
 
     setIsLaunching(true);
     setLaunchedUrl(waUrl);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
 
     if (launchTimerRef.current) clearTimeout(launchTimerRef.current);
     launchTimerRef.current = setTimeout(() => {
       setIsLaunching(false);
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    }, 450);
+    }, 550);
   };
 
   return (

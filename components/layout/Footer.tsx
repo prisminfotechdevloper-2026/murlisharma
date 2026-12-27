@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { COMMON_INFO } from "@/data/siteData";
+import { InstagramGlyph } from "@/components/shared/InstagramGlyph";
 
 const FOOTER_TEXT = {
   hi: {
@@ -219,6 +220,18 @@ export default function Footer() {
                 >
                   <Mail className="w-3.5 h-3.5 text-saffron shrink-0" />
                   <span>{COMMON_INFO.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={COMMON_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand font-semibold transition-colors"
+                >
+                  <InstagramGlyph className="w-3.5 h-3.5 text-saffron shrink-0" />
+                  <span>{COMMON_INFO.instagramHandle}</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-70" />
                 </a>
               </li>
               <li className="flex items-start gap-2">

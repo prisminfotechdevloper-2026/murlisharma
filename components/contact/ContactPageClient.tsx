@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_CONTENT } from "@/data/contactContent";
 import { COMMON_INFO } from "@/data/siteData";
@@ -10,6 +10,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import WhatsAppBookingForm from "@/components/contact/WhatsAppBookingForm";
 import TravelGuideSection from "@/components/contact/TravelGuideSection";
 import { WhatsAppBrandGlyph } from "@/components/layout/WhatsAppMiniChat";
+import { InstagramGlyph } from "@/components/shared/InstagramGlyph";
 
 export default function ContactPageClient() {
   const { lang } = useLanguage();
@@ -85,6 +86,16 @@ export default function ContactPageClient() {
             >
               <MapPin className="w-4 h-4 shrink-0" />
               <span>{content.quickMapLabel}</span>
+            </a>
+
+            <a
+              href={COMMON_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-xs sm:text-sm px-4 py-2.5 transition-colors"
+            >
+              <InstagramGlyph className="w-4 h-4 text-gold-light shrink-0" />
+              <span>{COMMON_INFO.instagramHandle}</span>
             </a>
           </div>
         </div>
@@ -170,6 +181,24 @@ export default function ContactPageClient() {
                       className="font-bold text-ink hover:text-brand break-all transition-colors"
                     >
                       {COMMON_INFO.email}
+                    </a>
+                  </div>
+                </li>
+
+                <li className="py-3 flex items-start gap-3">
+                  <InstagramGlyph className="w-4 h-4 text-brand shrink-0 mt-1" />
+                  <div>
+                    <span className="block text-[11px] font-bold text-ink-muted uppercase">
+                      Instagram
+                    </span>
+                    <a
+                      href={COMMON_INFO.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-brand hover:text-saffron transition-colors"
+                    >
+                      <span>{COMMON_INFO.instagramHandle}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </li>

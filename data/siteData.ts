@@ -2,8 +2,12 @@ export const COMMON_INFO = {
   phone: "9993438840",
   phoneFormatted: "+91 9993438840",
   whatsapp: "919993438840",
-  email: "Sharmamurli758@Gmail.com",
+  email: "sharmamurli758@gmail.com",
   altEmail: "panditmurlisharma@gmail.com",
+  instagramUrl:
+    "https://www.instagram.com/pandit_murali_sharma?gwpx=MWl1dmVoNTFkczh5NA==",
+  instagramProfileCanonical: "https://www.instagram.com/pandit_murali_sharma",
+  instagramHandle: "@pandit_murali_sharma",
   mapUrl: "https://maps.google.com/?q=Maa+Baglamukhi+Mandir+Nalkheda",
 };
 
