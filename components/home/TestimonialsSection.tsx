@@ -4,14 +4,60 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BadgeCheck,
   ChevronLeft,
   ChevronRight,
   Flame,
+  Heart,
+  Star,
+  Users,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { TESTIMONIALS_DATA } from "@/data/testimonialsContent";
 import { useInfiniteLoopSlider } from "@/hooks/useInfiniteLoopSlider";
+
+const TRUST_METRICS = {
+  hi: [
+    { id: "exp", value: "15+", label: "वर्षों का अनुभव", Icon: Award },
+    { id: "pujas", value: "10,000+", label: "संपन्न पूजा-हवन", Icon: Heart },
+    { id: "devotees", value: "50K+", label: "संतुष्ट श्रद्धालु", Icon: Users },
+    { id: "rating", value: "4.9★", label: "गूगल रेटिंग", Icon: Star },
+  ],
+  en: [
+    { id: "exp", value: "15+", label: "YEARS EXPERIENCE", Icon: Award },
+    { id: "pujas", value: "10,000+", label: "PUJAS PERFORMED", Icon: Heart },
+    { id: "devotees", value: "50K+", label: "HAPPY DEVOTEES", Icon: Users },
+    { id: "rating", value: "4.9★", label: "GOOGLE RATING", Icon: Star },
+  ],
+} as const;
+
+function TrustMetricsRow({ lang }: { lang: "hi" | "en" }) {
+  const stats = TRUST_METRICS[lang];
+  return (
+    <div className="w-full rounded-2xl bg-white border border-border-warm/90 px-2 py-3.5 sm:px-6 sm:py-5 shadow-[0_12px_30px_-18px_rgba(124,10,10,0.14)] grid grid-cols-4 divide-x divide-border-subtle">
+      {stats.map(({ id, value, label, Icon }) => (
+        <div
+          key={id}
+          className="group flex flex-col items-center justify-center text-center px-1.5 sm:px-4 space-y-1 sm:space-y-1.5"
+        >
+          <span className="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-surface-warm border border-border-subtle flex items-center justify-center text-brand transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+            <Icon
+              className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="font-heading text-base sm:text-2xl font-extrabold text-ink leading-none tracking-tight tabular-nums pt-0.5 whitespace-nowrap">
+            {value}
+          </span>
+          <span className="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-ink-muted leading-tight">
+            {label}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function TestimonialsSection() {
   const { lang } = useLanguage();
@@ -82,6 +128,8 @@ export default function TestimonialsSection() {
             </button>
           </div>
         </div>
+
+        <TrustMetricsRow lang={lang} />
 
         <div
           className="overflow-hidden -mx-2 sm:-mx-2.5"
