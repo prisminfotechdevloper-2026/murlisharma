@@ -43,7 +43,7 @@ export default function TestimonialsSection() {
     <section
       id="verified-testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative w-full bg-surface-warm/80 py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="relative w-full bg-surface-warm/80 py-8 sm:py-10 lg:py-12 overflow-hidden below-fold-section"
     >
       <div className="site-container space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

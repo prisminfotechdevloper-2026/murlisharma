@@ -103,7 +103,7 @@ export default function PreviousHavanSlider() {
     <section
       id="previous-havan"
       aria-labelledby="previous-havan-heading"
-      className="relative w-full bg-surface py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="relative w-full bg-surface py-8 sm:py-10 lg:py-12 overflow-hidden below-fold-section"
     >
       <div className="site-container space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

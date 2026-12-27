@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_CONTENT } from "@/data/contactContent";
@@ -25,9 +26,13 @@ export default function ContactPageClient() {
     <div className="w-full">
       {/* Top Sacred Maroon Editorial Banner */}
       <section className="relative w-full bg-gradient-to-br from-[#5A0404] via-brand to-[#440303] text-white pt-8 sm:pt-10 pb-14 sm:pb-16 overflow-hidden">
-        <div
+        <Image
+          src="/images/hero-temple-bg.jpg"
+          alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[url('/images/hero-temple-bg.jpg')] bg-cover bg-center opacity-[0.08] mix-blend-luminosity"
+          fill
+          sizes="100vw"
+          className="pointer-events-none object-cover opacity-[0.08] mix-blend-luminosity"
         />
         <div
           aria-hidden="true"

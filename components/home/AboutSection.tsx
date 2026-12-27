@@ -18,7 +18,7 @@ export default function AboutSection() {
     <section
       id="about-pandit-ji"
       aria-labelledby="about-pandit-heading"
-      className="relative w-full bg-surface py-4 sm:py-5 lg:py-6 overflow-hidden"
+      className="relative w-full bg-surface py-4 sm:py-5 lg:py-6 overflow-hidden below-fold-section"
     >
       {/* Soft ambient radial warmth (zero box borders) */}
       <div

@@ -1,18 +1,37 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/shared/PageShell";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
+
+const title = "नियम एवं शर्तें (Terms & Conditions)";
+const description =
+  "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पूजा, हवन व ऑनलाइन अनुष्ठान बुकिंग से संबंधित नियम एवं शर्तें।";
 
 export const metadata: Metadata = {
-  title: "नियम एवं शर्तें (Terms & Conditions)",
-  description:
-    "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पूजा, हवन व ऑनलाइन अनुष्ठान बुकिंग से संबंधित नियम एवं शर्तें।",
+  title,
+  description,
   alternates: {
-    canonical: "https://www.baglamukhihawanpandit.com/terms",
+    canonical: "/terms",
+  },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/terms`,
+    type: "website",
   },
 };
 
 export default function TermsPage() {
   return (
     <PageShell>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "होम", path: "/" },
+          { name: "नियम एवं शर्तें", path: "/terms" },
+        ])}
+      />
+      <Breadcrumbs currentLabel="नियम एवं शर्तें" />
       <section className="site-container py-10 sm:py-12 space-y-6">
         <div className="max-w-4xl space-y-6">
         <div className="space-y-2">

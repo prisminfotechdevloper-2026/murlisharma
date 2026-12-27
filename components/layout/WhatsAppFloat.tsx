@@ -49,6 +49,7 @@ export default function WhatsAppFloat({
           : "opacity-0 translate-y-6 scale-75 pointer-events-none"
       }`}
       aria-hidden={!isVisible}
+      inert={!isVisible ? true : undefined}
     >
       {isVisible && isOpen && (
         <WhatsAppMiniChat isHi={isHi} onClose={() => setIsOpen(false)} />

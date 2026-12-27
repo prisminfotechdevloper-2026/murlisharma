@@ -13,8 +13,8 @@
   --color-brand-bright: #9E1111;
   --color-brand-deep: #630606;
 
-  /* Secondary Accent — Temple Gold & Saffron */
-  --color-saffron: #D97706;
+  /* Secondary Accent — Temple Gold & Deep Saffron (AA contrast on ivory) */
+  --color-saffron: #B45309;
   --color-gold: #E2A23B;
   --color-gold-light: #FCD34D;
 
@@ -50,6 +50,16 @@ body {
 .site-container {
   width: 100%;
   padding-inline: clamp(0.875rem, 2vw, 2.5rem);
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
 }
 
 /* Navbar Unified Gliding Pill Settle & Sheen */
@@ -324,4 +334,40 @@ body {
 
 .anim-step-reveal {
   animation: stepDetailReveal 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-ken-burns,
+  .anim-ember-glow,
+  .anim-mandala-spin,
+  .anim-bell-sway-left,
+  .anim-bell-sway-right,
+  .anim-bell-clapper,
+  .anim-route-dash,
+  .anim-stage-reveal,
+  .anim-pose-1,
+  .anim-pose-2,
+  .anim-pose-3,
+  .anim-panel-fade,
+  .anim-step-reveal,
+  .anim-nav-pill-settle,
+  .anim-nav-pill-sheen,
+  .anim-nav-orbital,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .slider-track {
+    transition-duration: 150ms !important;
+  }
+
+  .anim-cta-windup:hover,
+  .anim-cta-windup:active {
+    transform: none !important;
+  }
 }

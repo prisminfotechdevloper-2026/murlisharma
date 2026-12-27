@@ -122,7 +122,7 @@ export default function HeroDesktop({
               width={slide.width}
               height={slide.height}
               priority={idx === 0}
-              sizes="100vw"
+              sizes="(max-width: 1024px) 100vw, 75vw"
               className={`h-full w-full lg:w-auto lg:min-w-[72%] lg:ml-auto object-cover ${slide.posClass}`}
             />
           </div>

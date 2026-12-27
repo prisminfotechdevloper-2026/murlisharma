@@ -1,18 +1,37 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/shared/PageShell";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
+
+const title = "गोपनीयता नीति (Privacy Policy)";
+const description =
+  "पंडित मुरली शर्मा जी की वेबसाइट पर पूजा, हवन व संकल्प बुकिंग हेतु साझा की गई व्यक्तिगत जानकारी की गोपनीयता नीति।";
 
 export const metadata: Metadata = {
-  title: "गोपनीयता नीति (Privacy Policy)",
-  description:
-    "पंडित मुरली शर्मा जी की वेबसाइट पर पूजा, हवन व संकल्प बुकिंग हेतु साझा की गई व्यक्तिगत जानकारी की गोपनीयता नीति।",
+  title,
+  description,
   alternates: {
-    canonical: "https://www.baglamukhihawanpandit.com/privacy-policy",
+    canonical: "/privacy-policy",
+  },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/privacy-policy`,
+    type: "website",
   },
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <PageShell>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "होम", path: "/" },
+          { name: "गोपनीयता नीति", path: "/privacy-policy" },
+        ])}
+      />
+      <Breadcrumbs currentLabel="गोपनीयता नीति" />
       <section className="site-container py-10 sm:py-12 space-y-6">
         <div className="max-w-4xl space-y-6">
         <div className="space-y-2">

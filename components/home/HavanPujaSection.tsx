@@ -21,7 +21,7 @@ export default function HavanPujaSection() {
     <section
       id="havan-puja"
       aria-labelledby="havan-puja-heading"
-      className="w-full"
+      className="w-full below-fold-section"
     >
       {/* Part 1: Deep Maroon Spread (What is Havan, Why Perform & Solutions Intro) */}
       <HavanIntroPart data={data} />

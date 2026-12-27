@@ -23,11 +23,45 @@ export function useInfiniteLoopSlider({
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const isResettingRef = useRef(false);
+  const isInViewRef = useRef(true);
+  const prefersReducedMotionRef = useRef(false);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    prefersReducedMotionRef.current = motionQuery.matches;
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotionRef.current = e.matches;
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    const trackEl = trackRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (trackEl && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isInViewRef.current = entry?.isIntersecting ?? true;
+        },
+        { rootMargin: "120px 0px" }
+      );
+      observer.observe(trackEl);
+    }
+
+    return () => {
+      motionQuery.removeEventListener("change", handleMotionChange);
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
-      if (isResettingRef.current) return;
+      if (
+        isResettingRef.current ||
+        !isInViewRef.current ||
+        prefersReducedMotionRef.current
+      ) {
+        return;
+      }
       if (direction === "ltr") {
         setActiveIdx((prev) => (prev <= 0 ? total : prev - 1));
       } else {
