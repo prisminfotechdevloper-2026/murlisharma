@@ -25,35 +25,45 @@ function getNavLinks(isHi: boolean) {
 export default function Navbar({ overlay = false }: NavbarProps) {
   const pathname = usePathname();
   const { lang, setLang } = useLanguage();
-  const [pendingNav, setPendingNav] = useState<{
-    fromPath: string;
-    href: string;
-  } | null>(null);
-  const [arcPulseKey, setArcPulseKey] = useState(0);
+  const [prevPath, setPrevPath] = useState(pathname);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [sheenKey, setSheenKey] = useState(0);
   const [ctaSweepKey, setCtaSweepKey] = useState(0);
   const [logoBurstKey, setLogoBurstKey] = useState(0);
 
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setPendingHref(null);
+  }
+
   const isHi = lang === "hi";
   const navLinks = getNavLinks(isHi);
-  const activeHref =
-    pendingNav && pendingNav.fromPath === pathname ? pendingNav.href : pathname;
+  const activeHref = pendingHref ?? pathname;
 
   const { containerRef, itemRefs, pillRef, pillInnerRef } =
     useGlidingNavPill<HTMLAnchorElement>(activeHref, lang);
 
   const handleNavClick = (href: string) => {
-    setPendingNav({ fromPath: pathname, href });
-    setArcPulseKey((k) => k + 1);
+    if (href !== activeHref) {
+      setPendingHref(href);
+      setSheenKey((k) => k + 1);
+    }
   };
 
   const handleCtaClick = () => {
     setCtaSweepKey((k) => k + 1);
-    setPendingNav({ fromPath: pathname, href: "/contact" });
+    if (activeHref !== "/contact") {
+      setPendingHref("/contact");
+      setSheenKey((k) => k + 1);
+    }
   };
 
   const handleLogoClick = () => {
     setLogoBurstKey((k) => k + 1);
-    setPendingNav({ fromPath: pathname, href: "/" });
+    if (activeHref !== "/") {
+      setPendingHref("/");
+      setSheenKey((k) => k + 1);
+    }
   };
 
   const headerPositionClass = overlay
@@ -104,33 +114,22 @@ export default function Navbar({ overlay = false }: NavbarProps) {
             ref={containerRef}
             data-pill-ready="false"
             aria-label="Primary navigation"
-            className="group/nav relative hidden lg:flex items-center gap-1 bg-white/50 backdrop-blur-md border border-white/60 rounded-full p-1 shadow-2xs lg:ml-3 xl:ml-0"
+            className="group/nav relative hidden lg:flex items-center gap-1 bg-white/55 backdrop-blur-md border border-white/65 rounded-full p-1 shadow-2xs lg:ml-3 xl:ml-0"
           >
             <div
               ref={pillRef}
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,opacity] duration-[460ms] ease-[cubic-bezier(0.25,1,0.35,1)]"
             >
               <div
                 ref={pillInnerRef}
-                className="relative w-full h-full rounded-full bg-gradient-to-r from-brand-bright to-brand shadow-xs"
+                className="relative overflow-hidden w-full h-full rounded-full bg-gradient-to-r from-brand-bright to-brand shadow-[0_3px_10px_rgba(124,10,10,0.24)] ring-1 ring-gold/35"
               >
-                {arcPulseKey > 0 && (
-                  <svg
-                    key={arcPulseKey}
-                    viewBox="0 0 120 36"
-                    preserveAspectRatio="none"
-                    className="absolute -inset-1 w-[calc(100%+8px)] h-[calc(100%+8px)] overflow-visible"
-                  >
-                    <path
-                      d="M10 30 Q60 -8 110 30"
-                      fill="none"
-                      stroke="#FCD34D"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      className="anim-nav-arc-stroke"
-                    />
-                  </svg>
+                {sheenKey > 0 && (
+                  <span
+                    key={sheenKey}
+                    className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-gold-light/45 to-transparent anim-nav-pill-sheen"
+                  />
                 )}
               </div>
             </div>
@@ -145,10 +144,11 @@ export default function Navbar({ overlay = false }: NavbarProps) {
                     itemRefs.current[item.href] = el;
                   }}
                   onClick={() => handleNavClick(item.href)}
-                  className={`relative z-10 inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 rounded-full text-sm xl:text-[15px] whitespace-nowrap transition-colors duration-300 active:scale-95 ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 rounded-full text-sm xl:text-[15px] whitespace-nowrap transition-[color,background-color] duration-250 ${
                     isActive
                       ? "text-white font-bold group-data-[pill-ready=false]/nav:bg-gradient-to-r group-data-[pill-ready=false]/nav:from-brand-bright group-data-[pill-ready=false]/nav:to-brand group-data-[pill-ready=false]/nav:shadow-xs"
-                      : "text-ink hover:text-brand font-semibold"
+                      : "text-ink hover:text-brand hover:bg-surface-warm/75 font-semibold"
                   }`}
                 >
                   {item.isHome && (
@@ -201,7 +201,7 @@ export default function Navbar({ overlay = false }: NavbarProps) {
           <Link
             href="/contact"
             onClick={handleCtaClick}
-            className="group relative overflow-hidden hidden lg:inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm xl:text-[15px] px-4 xl:px-5 py-2.5 rounded-full border border-white/50 shadow-sm transition-[transform,background-color] duration-200 active:scale-95 whitespace-nowrap"
+            className="anim-cta-windup group relative overflow-hidden hidden lg:inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm xl:text-[15px] px-4 xl:px-5 py-2.5 rounded-full border border-white/50 shadow-sm whitespace-nowrap"
           >
             <span
               key={ctaSweepKey}

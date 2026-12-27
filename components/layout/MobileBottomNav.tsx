@@ -18,11 +18,14 @@ export default function MobileBottomNav() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
 
-  const [pendingNav, setPendingNav] = useState<{
-    fromPath: string;
-    href: string;
-  } | null>(null);
-  const [arcPulseKey, setArcPulseKey] = useState(0);
+  const [prevPath, setPrevPath] = useState(pathname);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [sheenKey, setSheenKey] = useState(0);
+
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setPendingHref(null);
+  }
 
   const items = [
     { href: "/", label: isHi ? "होम" : "Home", icon: Home },
@@ -32,15 +35,16 @@ export default function MobileBottomNav() {
     { href: "/contact", label: isHi ? "बुकिंग" : "Book", icon: CalendarDays },
   ];
 
-  const activeHref =
-    pendingNav && pendingNav.fromPath === pathname ? pendingNav.href : pathname;
+  const activeHref = pendingHref ?? pathname;
 
   const { containerRef, itemRefs, pillRef, pillInnerRef } =
     useGlidingNavPill<HTMLSpanElement>(activeHref, lang);
 
   const handleTabClick = (href: string) => {
-    setPendingNav({ fromPath: pathname, href });
-    setArcPulseKey((k) => k + 1);
+    if (href !== activeHref) {
+      setPendingHref(href);
+      setSheenKey((k) => k + 1);
+    }
   };
 
   return (
@@ -58,34 +62,17 @@ export default function MobileBottomNav() {
         <div
           ref={pillRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,opacity] duration-[460ms] ease-[cubic-bezier(0.25,1,0.35,1)]"
         >
           <div
             ref={pillInnerRef}
-            className="relative w-full h-full rounded-full bg-gradient-to-r from-brand-bright to-brand shadow-xs"
+            className="relative overflow-hidden w-full h-full rounded-full bg-gradient-to-r from-brand-bright to-brand shadow-[0_3px_10px_rgba(124,10,10,0.24)] ring-1 ring-gold/35"
           >
-            {arcPulseKey > 0 && (
-              <>
-                <span
-                  key={`burst-${arcPulseKey}`}
-                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-gold-light anim-nav-orbital"
-                />
-                <svg
-                  key={`arc-${arcPulseKey}`}
-                  viewBox="0 0 64 28"
-                  preserveAspectRatio="none"
-                  className="absolute -inset-1 w-[calc(100%+8px)] h-[calc(100%+8px)] overflow-visible"
-                >
-                  <path
-                    d="M6 24 Q32 -12 58 24"
-                    fill="none"
-                    stroke="#FCD34D"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    className="anim-nav-arc-stroke"
-                  />
-                </svg>
-              </>
+            {sheenKey > 0 && (
+              <span
+                key={sheenKey}
+                className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-gold-light/45 to-transparent anim-nav-pill-sheen"
+              />
             )}
           </div>
         </div>
@@ -100,13 +87,13 @@ export default function MobileBottomNav() {
               href={item.href}
               onClick={() => handleTabClick(item.href)}
               aria-current={isActive ? "page" : undefined}
-              className="group relative z-10 flex flex-col items-center justify-center gap-0.5 py-1.5 transition-transform duration-150 active:scale-90"
+              className="group relative z-10 flex flex-col items-center justify-center gap-0.5 py-1.5"
             >
               <span
                 ref={(el) => {
                   itemRefs.current[item.href] = el;
                 }}
-                className={`inline-flex items-center justify-center rounded-full px-3.5 py-1 transition-colors duration-300 ${
+                className={`inline-flex items-center justify-center rounded-full px-3.5 py-1 transition-colors duration-250 ${
                   isActive
                     ? "text-gold-light group-data-[pill-ready=false]/mnav:bg-gradient-to-r group-data-[pill-ready=false]/mnav:from-brand-bright group-data-[pill-ready=false]/mnav:to-brand group-data-[pill-ready=false]/mnav:shadow-xs"
                     : "text-ink-muted group-hover:text-brand"

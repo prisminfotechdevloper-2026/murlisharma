@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 
 /**
  * Keeps a gliding pill indicator synced cleanly to the active nav target.
- * Uses transition:none on first paint to avoid slide-in glitches across routes.
+ * Compensates for container borders and webfont measurements for zero 1px drift.
  */
 export function useGlidingNavPill<T extends HTMLElement>(
   activeHref: string,
@@ -31,8 +31,10 @@ export function useGlidingNavPill<T extends HTMLElement>(
 
       const containerRect = containerEl.getBoundingClientRect();
       const targetRect = targetEl.getBoundingClientRect();
-      const offsetX = targetRect.left - containerRect.left;
-      const offsetY = targetRect.top - containerRect.top;
+      const offsetX =
+        targetRect.left - containerRect.left - containerEl.clientLeft;
+      const offsetY =
+        targetRect.top - containerRect.top - containerEl.clientTop;
 
       const isInitialMeasure = !hasPositionedRef.current;
       if (isInitialMeasure) {
@@ -56,9 +58,9 @@ export function useGlidingNavPill<T extends HTMLElement>(
       } else if (prevHrefRef.current && prevHrefRef.current !== activeHref) {
         const inner = pillInnerRef.current;
         if (inner) {
-          inner.classList.remove("anim-nav-arc-hop");
+          inner.classList.remove("anim-nav-pill-settle");
           void inner.offsetWidth;
-          inner.classList.add("anim-nav-arc-hop");
+          inner.classList.add("anim-nav-pill-settle");
         }
       }
 
@@ -67,15 +69,26 @@ export function useGlidingNavPill<T extends HTMLElement>(
 
     syncPill();
 
+    let isCancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!isCancelled) {
+        syncPill();
+      }
+    });
+
     if (!containerEl || typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", syncPill);
-      return () => window.removeEventListener("resize", syncPill);
+      return () => {
+        isCancelled = true;
+        window.removeEventListener("resize", syncPill);
+      };
     }
 
     const observer = new ResizeObserver(syncPill);
     observer.observe(containerEl);
     window.addEventListener("resize", syncPill);
     return () => {
+      isCancelled = true;
       observer.disconnect();
       window.removeEventListener("resize", syncPill);
     };

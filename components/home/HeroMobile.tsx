@@ -127,7 +127,7 @@ export default function HeroMobile({
               alt={isHi ? slide.altHi : slide.altEn}
               fill
               priority={idx === 0}
-              sizes="100vw"
+              sizes="(max-width: 767px) 100vw, 1px"
               className={`object-cover ${slide.posClass}`}
             />
           </div>

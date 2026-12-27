@@ -22,46 +22,123 @@ function LotusMotif({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
-function HangingBell({ className = "" }: { className?: string }) {
+function HangingBell({
+  side,
+  className = "",
+}: {
+  side: "left" | "right";
+  className?: string;
+}) {
+  const gradId = side === "left" ? "brassBellLeft" : "brassBellRight";
+  const rimGradId = side === "left" ? "brassRimLeft" : "brassRimRight";
+  const swayClass =
+    side === "left" ? "anim-bell-sway-left" : "anim-bell-sway-right";
+
   return (
     <svg
-      viewBox="0 0 64 128"
+      viewBox="0 0 64 116"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`${swayClass} ${className}`}
     >
-      <line
-        x1="32"
-        y1="0"
-        x2="32"
-        y2="54"
-        stroke="#E2A23B"
-        strokeWidth="2.5"
-        strokeDasharray="3 2"
-      />
-      <circle cx="32" cy="56" r="5" fill="#FCD34D" />
-      <path
-        d="M18 96C18 76 23 62 32 62C41 62 46 76 46 96L52 106H12L18 96Z"
-        fill="url(#bellGoldGrad)"
-        stroke="#FCD34D"
-        strokeWidth="1.5"
-      />
-      <ellipse cx="32" cy="106" rx="20" ry="3.5" fill="#D97706" />
-      <circle cx="32" cy="112" r="4" fill="#FCD34D" />
       <defs>
         <linearGradient
-          id="bellGoldGrad"
-          x1="12"
-          y1="62"
+          id={gradId}
+          x1="14"
+          y1="42"
           x2="52"
-          y2="106"
+          y2="92"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#FCD34D" />
-          <stop offset="55%" stopColor="#E2A23B" />
-          <stop offset="100%" stopColor="#92400E" />
+          <stop offset="0%" stopColor="#9A5B0C" />
+          <stop offset="28%" stopColor="#FDE68A" />
+          <stop offset="56%" stopColor="#E2A23B" />
+          <stop offset="85%" stopColor="#B45309" />
+          <stop offset="100%" stopColor="#78350F" />
+        </linearGradient>
+        <linearGradient
+          id={rimGradId}
+          x1="10"
+          y1="92"
+          x2="54"
+          y2="92"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#78350F" />
+          <stop offset="50%" stopColor="#451A03" />
+          <stop offset="100%" stopColor="#78350F" />
         </linearGradient>
       </defs>
+
+      {/* Authentic Chain Links from Top */}
+      <ellipse cx="32" cy="5" rx="2.6" ry="4.5" stroke="#FCD34D" strokeWidth="1.7" />
+      <ellipse cx="32" cy="13" rx="2" ry="4.2" stroke="#E2A23B" strokeWidth="1.6" />
+      <ellipse cx="32" cy="21" rx="2.6" ry="4.5" stroke="#FCD34D" strokeWidth="1.7" />
+      <ellipse cx="32" cy="29" rx="2" ry="4.2" stroke="#E2A23B" strokeWidth="1.6" />
+      <circle cx="32" cy="36.5" r="3.6" fill="#FDE68A" stroke="#B45309" strokeWidth="1.2" />
+
+      {/* Ornate Crown / Kalash Handle */}
+      <path
+        d="M27.5 40.5C27.5 38.5 29.5 37 32 37C34.5 37 36.5 38.5 36.5 40.5L35.5 44.5H28.5L27.5 40.5Z"
+        fill="#E2A23B"
+        stroke="#FDE68A"
+        strokeWidth="1"
+      />
+
+      {/* Swinging Brass Clapper (Lattu) */}
+      <g className="anim-bell-clapper">
+        <line x1="32" y1="84" x2="32" y2="98" stroke="#D97706" strokeWidth="2.2" />
+        <circle
+          cx="32"
+          cy="101.5"
+          r="4.5"
+          fill="#FDE68A"
+          stroke="#92400E"
+          strokeWidth="1.2"
+        />
+      </g>
+
+      {/* Sculpted Temple Brass Bell Body */}
+      <path
+        d="M24 44.5C24 44.5 18 52 17 69C16.2 80 12.2 87 8.5 91.5C7.6 92.6 8.3 94.2 9.8 94.2H54.2C55.7 94.2 56.4 92.6 55.5 91.5C51.8 87 47.8 80 47 69C46 52 40 44.5 40 44.5H24Z"
+        fill={`url(#${gradId})`}
+        stroke="#FDE68A"
+        strokeWidth="1.2"
+      />
+
+      {/* Specular Curved Shine Strip */}
+      <path
+        d="M24.5 49C22.5 57 21.5 72 17.5 85"
+        stroke="#FFFBEB"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+
+      {/* Engraved Temple Ring Bands */}
+      <path
+        d="M19.5 64C27 65.8 37 65.8 44.5 64"
+        stroke="#78350F"
+        strokeWidth="1.2"
+        opacity="0.55"
+      />
+      <path
+        d="M15.2 81.5C25.5 84 38.5 84 48.8 81.5"
+        stroke="#78350F"
+        strokeWidth="1.4"
+        opacity="0.6"
+      />
+
+      {/* Concave Hollow Mouth Shadow */}
+      <ellipse
+        cx="32"
+        cy="93.8"
+        rx="21.5"
+        ry="3.4"
+        fill={`url(#${rimGradId})`}
+        stroke="#FCD34D"
+        strokeWidth="1"
+      />
     </svg>
   );
 }
@@ -97,13 +174,19 @@ export default function HavanIntroPart({ data }: HavanIntroPartProps) {
         className="pointer-events-none absolute top-10 left-1/3 w-[380px] h-[380px] rounded-full bg-saffron/15 blur-3xl anim-ember-glow"
       />
 
-        {/* Decorative Hanging Temple Bells (XL Screens so smaller laptops keep full content width) */}
-        <HangingBell className="hidden xl:block pointer-events-none absolute top-0 left-2 w-11 h-24 opacity-85 drop-shadow-lg" />
-        <HangingBell className="hidden xl:block pointer-events-none absolute top-0 right-2 w-11 h-24 opacity-85 drop-shadow-lg" />
+      {/* Decorative Swinging Mandir Brass Bells (Clear of Header Text) */}
+      <HangingBell
+        side="left"
+        className="hidden xl:block pointer-events-none absolute top-0 left-1.5 2xl:left-3 w-9 2xl:w-11 h-20 2xl:h-24 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
+      />
+      <HangingBell
+        side="right"
+        className="hidden xl:block pointer-events-none absolute top-0 right-1.5 2xl:right-3 w-9 2xl:w-11 h-20 2xl:h-24 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
+      />
 
       <div className="relative z-10 site-container space-y-5 lg:space-y-6">
-        {/* Top Bar: Left Title with Om & Lotus | Top-Right Circular Chapter Index */}
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+        {/* Top Bar: Left Title with Om & Lotus | Top-Right Circular Chapter Index (padded clear of side bells on xl) */}
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 xl:px-10 2xl:px-6">
           <div className="max-w-2xl space-y-1.5 text-left">
             <div className="flex items-center justify-start gap-3">
               <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent to-gold-light" />

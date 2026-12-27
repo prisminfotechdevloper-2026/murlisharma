@@ -7,7 +7,6 @@ import {
   Orbit,
   Scale,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import type { RitualIconKey } from "@/data/havanPujaContent";
@@ -25,6 +24,29 @@ export function RitualLotusIcon({ className = "w-4 h-4" }: { className?: string 
   );
 }
 
+/** Traditional tiered Havan Kund (Yajna Vedi) with rising Agni flame */
+export function HavanKundIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 3c1.6 2 2.6 3.6 2.6 5.2a2.6 2.6 0 1 1-5.2 0c0-1.1.5-2.2 1.3-3.2.2 1 .7 1.5 1.3 1.8-.3-1.3-.3-2.5 0-3.8Z" />
+      <path d="M5 13h14" />
+      <path d="M6.5 13l1 3.2h9l1-3.2" />
+      <path d="M4.5 19.5h15" />
+      <path d="M7.5 16.2L6.5 19.5" />
+      <path d="M16.5 16.2l1 3.3" />
+    </svg>
+  );
+}
+
 export function RitualBadgeIcon({
   iconKey,
   isSelected,
@@ -37,7 +59,7 @@ export function RitualBadgeIcon({
     case "flame":
       return <Flame className={cls} />;
     case "mahavishesh":
-      return <Sparkles className={cls} />;
+      return <HavanKundIcon className={cls} />;
     case "shield":
     case "protection":
       return <ShieldCheck className={cls} />;

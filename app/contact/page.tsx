@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/shared/PageShell";
+import ContactPageClient from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "संपर्क एवं बुकिंग • नलखेड़ा",
+  title: "संपर्क, WhatsApp बुकिंग व नलखेड़ा यात्रा मार्ग",
   description:
-    "पंडित मुरली शर्मा जी से हवन, अनुष्ठान या ऑनलाइन संकल्प बुकिंग के लिए कॉल, WhatsApp, ईमेल व मंदिर पता।",
+    "पंडित मुरली शर्मा जी से हवन व अनुष्ठान बुकिंग (सीधा WhatsApp फॉर्म) तथा उज्जैन, इंदौर, भोपाल और कोटा से माँ बगलामुखी मंदिर नलखेड़ा पहुँचने की पूरी दूरी, ट्रेन व फ्लाइट जानकारी।",
   alternates: {
     canonical: "https://www.baglamukhihawanpandit.com/contact",
   },
@@ -13,11 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageShell>
-      <section className="site-container py-16 text-center">
-        <h1 className="font-heading text-3xl font-bold text-brand">
-          संपर्क करें
-        </h1>
-      </section>
+      <ContactPageClient />
     </PageShell>
   );
 }

@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useState, useSyncExternalStore } from "react";
+import { X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import WhatsAppMiniChat, {
+  WhatsAppBrandGlyph,
+} from "@/components/layout/WhatsAppMiniChat";
 
 interface WhatsAppFloatProps {
   revealOnScroll?: boolean;
@@ -22,22 +26,13 @@ function getScrolledPastHeroSnapshot() {
   return window.scrollY > threshold;
 }
 
-function WhatsAppBrandIcon({ className = "w-7 h-7" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.354.614 4.651 1.78 6.675L2.56 29.333l6.824-1.79a13.276 13.276 0 0 0 6.62 1.79h.006c7.363 0 13.337-5.974 13.337-13.337 0-3.562-1.388-6.91-3.908-9.428a13.247 13.247 0 0 0-9.431-3.901zm7.78 18.963c-.325.915-1.883 1.748-2.63 1.86-.67.1-1.519.142-2.452-.155-.565-.18-1.29-.419-2.22-.819-3.906-1.686-6.458-5.616-6.654-5.876-.195-.26-1.588-2.112-1.588-4.028 0-1.917 1.004-2.86 1.361-3.25.357-.39.778-.487 1.038-.487.26 0 .52.003.747.014.24.012.56-.091.876.669.325.78 1.103 2.691 1.2 2.886.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.507-.585.682-.195.195-.398.406-.171.796.227.39 1.009 1.664 2.167 2.695 1.488 1.326 2.743 1.737 3.133 1.932.39.195.617.163.844-.098.227-.26.974-1.136 1.234-1.526.26-.39.52-.325.876-.195.357.13 2.273 1.072 2.663 1.267.39.195.65.292.747.455.098.163.098.942-.227 1.857z" />
-    </svg>
-  );
-}
-
 export default function WhatsAppFloat({
   revealOnScroll = false,
 }: WhatsAppFloatProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === "hi";
+  const [isOpen, setIsOpen] = useState(false);
+
   const hasScrolled = useSyncExternalStore(
     subscribeScroll,
     getScrolledPastHeroSnapshot,
@@ -46,32 +41,65 @@ export default function WhatsAppFloat({
 
   const isVisible = !revealOnScroll || hasScrolled;
 
-  const waHref = buildWhatsAppUrl(
-    "जय माँ बगलामुखी! मुझे पूजा / हवन बुकिंग के लिए संपर्क करना है।"
-  );
-
   return (
     <div
-      className={`fixed bottom-20 lg:bottom-5 right-4 z-40 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+      className={`fixed bottom-20 lg:bottom-5 right-4 z-40 flex flex-col items-end gap-3 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
         isVisible
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-6 scale-75 pointer-events-none"
       }`}
       aria-hidden={!isVisible}
     >
-      
+      {isVisible && isOpen && (
+        <WhatsAppMiniChat isHi={isHi} onClose={() => setIsOpen(false)} />
+      )}
 
-      <a
-        href={waHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={isVisible ? 0 : -1}
-        aria-label="Chat on WhatsApp"
-        title="Chat on WhatsApp"
-        className="relative w-13 h-13 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white border-2 border-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
-      >
-        <WhatsAppBrandIcon className="w-7 h-7" />
-      </a>
+      <div className="flex items-center gap-2.5">
+        {!isOpen && (
+          <button
+            type="button"
+            tabIndex={isVisible ? 0 : -1}
+            onClick={() => setIsOpen(true)}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-[#128C7E]/25 px-3.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.12)] text-xs font-bold text-[#075E54] hover:bg-white transition-colors cursor-pointer"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+            <span>{isHi ? "पंडित जी से बात करें" : "Chat with Pandit Ji"}</span>
+          </button>
+        )}
+
+        <div className="relative">
+          {isVisible && !isOpen && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 rounded-full bg-[#25D366]/40 animate-ping [animation-duration:2.6s]"
+            />
+          )}
+
+          <button
+            type="button"
+            tabIndex={isVisible ? 0 : -1}
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
+            aria-expanded={isOpen}
+            className="relative w-14 h-14 rounded-full bg-gradient-to-br from-[#2EE573] via-[#25D366] to-[#128C7E] text-white border-2 border-white/90 shadow-[0_10px_28px_rgba(18,140,126,0.48),inset_0_1px_1px_rgba(255,255,255,0.55)] flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            {isOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <WhatsAppBrandGlyph className="w-7 h-7 drop-shadow-xs" />
+            )}
+
+            {!isOpen && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-brand text-[9px] font-extrabold text-gold-light border border-white flex items-center justify-center shadow-xs"
+              >
+                1
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
