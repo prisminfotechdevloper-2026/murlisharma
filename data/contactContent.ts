@@ -62,7 +62,7 @@ export interface ContactPageContent {
 export const CONTACT_CONTENT: Record<"hi" | "en", ContactPageContent> = {
   hi: {
     eyebrow: "संपर्क एवं ऑनलाइन / ऑफलाइन संकल्प बुकिंग",
-    heading: "पंडित मुरली शर्मा जी से जुड़ें",
+    heading: "पंडित मुरली मनोहर शर्मा जी से जुड़ें",
     subHeading:
       "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पूजा, हवन व अनुष्ठान बुकिंग और मंदिर पहुँचने का संपूर्ण मार्गदर्शन",
     quickCallLabel: "सीधे कॉल करें",
@@ -260,7 +260,7 @@ export const CONTACT_CONTENT: Record<"hi" | "en", ContactPageContent> = {
   },
   en: {
     eyebrow: "Contact & Sankalp Booking",
-    heading: "Connect with Pandit Murli Sharma Ji",
+    heading: "Connect with Pandit Murli Manohar Sharma Ji",
     subHeading:
       "Book Puja, Havan or Online Sankalp at Maa Baglamukhi Siddha Peeth, Nalkheda — with complete travel & route guidance",
     quickCallLabel: "Direct Call",

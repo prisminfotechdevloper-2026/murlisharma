@@ -31,8 +31,8 @@ const DESKTOP_SLIDES = [
     src: "/images/hero-havan-1.jpg",
     width: 1280,
     height: 960,
-    altHi: "पंडित मुरली शर्मा जी द्वारा वैदिक हवन एवं संकल्प पूजन",
-    altEn: "Vedic Havan and Sankalp Puja by Pandit Murli Sharma Ji",
+    altHi: "पंडित मुरली मनोहर शर्मा जी द्वारा वैदिक हवन एवं संकल्प पूजन",
+    altEn: "Vedic Havan and Sankalp Puja by Pandit Murli Manohar Sharma Ji",
     posClass: "object-[center_40%]",
   },
   {

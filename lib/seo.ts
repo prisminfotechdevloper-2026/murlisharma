@@ -1,7 +1,7 @@
 import { COMMON_INFO } from "@/data/siteData";
 
 export const SITE_URL = "https://www.baglamukhihawanpandit.com";
-export const SITE_NAME = "पंडित मुरली शर्मा जी • माँ बगलामुखी धाम, नलखेड़ा";
+export const SITE_NAME = "पंडित मुरली मनोहर शर्मा जी • माँ बगलामुखी धाम, नलखेड़ा";
 
 export interface BreadcrumbItem {
   name: string;
@@ -41,8 +41,8 @@ export function buildRootEntityGraph() {
       {
         "@type": "LocalBusiness",
         "@id": `${SITE_URL}/#organization`,
-        name: "पंडित मुरली शर्मा जी - माँ बगलामुखी हवन पूजा, नलखेड़ा",
-        alternateName: "Pandit Murli Sharma Ji Baglamukhi Havan Puja Nalkheda",
+        name: "पंडित मुरली मनोहर शर्मा जी - माँ बगलामुखी हवन पूजा, नलखेड़ा",
+        alternateName: "Pandit Murli Manohar Sharma Ji Baglamukhi Havan Puja Nalkheda",
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -93,8 +93,8 @@ export function buildRootEntityGraph() {
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#pandit-murli-sharma`,
-        name: "पंडित मुरली शर्मा जी",
-        alternateName: "Pandit Murli Sharma Ji",
+        name: "पंडित मुरली मनोहर शर्मा जी",
+        alternateName: "Pandit Murli Manohar Sharma Ji",
         jobTitle: "ज्योतिषाचार्य एवं वैदिक साधक",
         image: `${SITE_URL}/images/gal-pandit-profile.jpg`,
         url: `${SITE_URL}/pandit-ji`,

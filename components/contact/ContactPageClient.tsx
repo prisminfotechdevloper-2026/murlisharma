@@ -144,8 +144,8 @@ export default function ContactPageClient() {
                 </span>
                 <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-brand">
                   {isHi
-                    ? "पंडित मुरली शर्मा जी"
-                    : "Pandit Murli Sharma Ji"}
+                    ? "पंडित मुरली मनोहर शर्मा जी"
+                    : "Pandit Murli Manohar Sharma Ji"}
                 </h2>
                 <p className="text-xs sm:text-sm text-ink-muted">
                   {isHi

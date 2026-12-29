@@ -16,7 +16,7 @@ import { InstagramGlyph } from "@/components/shared/InstagramGlyph";
 
 const FOOTER_TEXT = {
   hi: {
-    brandName: "पंडित मुरली शर्मा जी",
+    brandName: "पंडित मुरली मनोहर शर्मा जी",
     subBrand: "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा",
     tagline:
       "वैदिक विधि-विधान से हवन, विशेष अनुष्ठान, कुंडली विश्लेषण व ऑनलाइन संकल्प सेवा।",
@@ -44,7 +44,7 @@ const FOOTER_TEXT = {
     ],
   },
   en: {
-    brandName: "Pandit Murli Sharma Ji",
+    brandName: "Pandit Murli Manohar Sharma Ji",
     subBrand: "Maa Baglamukhi Siddha Peeth, Nalkheda",
     tagline:
       "Authentic Vedic Havan, Special Anushthan, Kundli consultation & live online Sankalp.",

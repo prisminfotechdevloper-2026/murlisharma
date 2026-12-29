@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "पंडित मुरली शर्मा जी • माँ बगलामुखी हवन पूजा, नलखेड़ा",
-    short_name: "पंडित मुरली शर्मा जी",
+    name: "पंडित मुरली मनोहर शर्मा जी • माँ बगलामुखी हवन पूजा, नलखेड़ा",
+    short_name: "पंडित मुरली मनोहर शर्मा जी",
     description:
       "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में वैदिक पूजा, हवन, कुंडली विश्लेषण व ऑनलाइन संकल्प सेवा।",
     start_url: "/",

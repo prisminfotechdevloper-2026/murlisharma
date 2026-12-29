@@ -42,7 +42,7 @@ export const ANUBHAV_PAGE_DATA: Record<"hi" | "en", AnubhavPageContent> = {
     eyebrow: "सत्यापित यजमान कथाएं • प्रत्यक्ष व ऑनलाइन संकल्प",
     heading: "भक्तों के अनुभव एवं परिणाम",
     subHeading:
-      "नलखेड़ा सिद्ध पीठ में पंडित मुरली शर्मा जी के मार्गदर्शन में संपन्न हवन व अनुष्ठान से श्रद्धालुओं को मिले वास्तविक अनुभव",
+      "नलखेड़ा सिद्ध पीठ में पंडित मुरली मनोहर शर्मा जी के मार्गदर्शन में संपन्न हवन व अनुष्ठान से श्रद्धालुओं को मिले वास्तविक अनुभव",
     spotlightHeading: "विशेष यजमान झलकियाँ",
     filters: [
       { id: "all", label: "सभी अनुभव (9)" },
@@ -112,7 +112,7 @@ export const ANUBHAV_PAGE_DATA: Record<"hi" | "en", AnubhavPageContent> = {
       },
       {
         title: "सीधा मंदिर आचार्य संपर्क",
-        detail: "कोई मध्यस्थ नहीं — सीधे पंडित मुरली शर्मा जी से विधि, समय व दक्षिणा तय होती है।",
+        detail: "कोई मध्यस्थ नहीं — सीधे पंडित मुरली मनोहर शर्मा जी से विधि, समय व दक्षिणा तय होती है।",
       },
       {
         title: "लाइव वीडियो प्रमाण व प्रसाद",
@@ -129,7 +129,7 @@ export const ANUBHAV_PAGE_DATA: Record<"hi" | "en", AnubhavPageContent> = {
     eyebrow: "Verified Yajman Journeys • In-Person & Online Sankalp",
     heading: "Devotees' Real Experiences & Outcomes",
     subHeading:
-      "True stories of challenges overcome through authentic Havan and Vedic Anushthan guided by Pandit Murli Sharma Ji",
+      "True stories of challenges overcome through authentic Havan and Vedic Anushthan guided by Pandit Murli Manohar Sharma Ji",
     spotlightHeading: "Featured Devotee Spotlights",
     filters: [
       { id: "all", label: "All Experiences (9)" },
@@ -209,7 +209,7 @@ export const ANUBHAV_PAGE_DATA: Record<"hi" | "en", AnubhavPageContent> = {
     inquireRitualBtn: "Explore This Havan",
     shareExperienceTitle: "Ready to Book Your Sankalp or Share Feedback?",
     shareExperienceSub:
-      "Connect directly with Pandit Murli Sharma Ji for clear Vedic guidance tailored to your challenge.",
+      "Connect directly with Pandit Murli Manohar Sharma Ji for clear Vedic guidance tailored to your challenge.",
     shareExperienceBtn: "Connect with Pandit Ji",
   },
 };

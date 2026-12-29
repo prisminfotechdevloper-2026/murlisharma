@@ -63,7 +63,7 @@ export const GALLERY_PAGE_DATA: Record<"hi" | "en", GalleryPageContent> = {
         id: "gal-pandit-profile",
         src: "/images/gal-pandit-profile.jpg",
         category: "pandit",
-        title: "पंडित मुरली शर्मा जी",
+        title: "पंडित मुरली मनोहर शर्मा जी",
         caption: "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पूजा मार्गदर्शन",
         focusTop: true,
       },
@@ -139,7 +139,7 @@ export const GALLERY_PAGE_DATA: Record<"hi" | "en", GalleryPageContent> = {
     eyebrow: "Sacred Visual Archive • Nalkheda Dham",
     heading: "Puja, Havan & Mandir Gallery",
     subHeading:
-      "High-resolution glimpses of authentic Havans, temple courtyards, and Vedic rituals led by Pandit Murli Sharma Ji (click any frame for full view)",
+      "High-resolution glimpses of authentic Havans, temple courtyards, and Vedic rituals led by Pandit Murli Manohar Sharma Ji (click any frame for full view)",
     categories: [
       { id: "all", label: "All Highlights" },
       { id: "havan", label: "Havan & Ahuti" },
@@ -170,7 +170,7 @@ export const GALLERY_PAGE_DATA: Record<"hi" | "en", GalleryPageContent> = {
         id: "gal-pandit-profile",
         src: "/images/gal-pandit-profile.jpg",
         category: "pandit",
-        title: "Pandit Murli Sharma Ji",
+        title: "Pandit Murli Manohar Sharma Ji",
         caption: "Guiding devotees at Maa Baglamukhi Siddha Peeth, Nalkheda",
         focusTop: true,
       },

@@ -133,7 +133,7 @@ export const MANDIR_PAGE_DATA: Record<"hi" | "en", MandirPageContent> = {
         title: "सिद्ध हवन कुंड व यज्ञशाला",
         subtitle: "विशाल आहुति वेदी एवं अनुष्ठान परिसर",
         detail:
-          "मंदिर परिसर की यज्ञशाला में पंडित मुरली शर्मा जी के सान्निध्य में सामान्य से लेकर 51-औषधि लाल मिर्च हवन व महामंत्र अनुष्ठान संपन्न किए जाते हैं।",
+          "मंदिर परिसर की यज्ञशाला में पंडित मुरली मनोहर शर्मा जी के सान्निध्य में सामान्य से लेकर 51-औषधि लाल मिर्च हवन व महामंत्र अनुष्ठान संपन्न किए जाते हैं।",
         image: "/images/dham-stambh-aangan.jpg",
       },
       {
@@ -265,7 +265,7 @@ export const MANDIR_PAGE_DATA: Record<"hi" | "en", MandirPageContent> = {
         title: "Sacred Yagyashala & Havan Kund",
         subtitle: "Dedicated altars for Vedic & Tantric Havans",
         detail:
-          "Within the Yagyashala complex, Pandit Murli Sharma Ji performs Samanya, 41-herb Mahavishesh, and 51-herb Lal Mirch Havans.",
+          "Within the Yagyashala complex, Pandit Murli Manohar Sharma Ji performs Samanya, 41-herb Mahavishesh, and 51-herb Lal Mirch Havans.",
         image: "/images/dham-stambh-aangan.jpg",
       },
       {

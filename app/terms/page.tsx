@@ -42,7 +42,7 @@ export default function TermsPage() {
             नियम एवं शर्तें (Terms & Conditions)
           </h1>
           <p className="text-xs sm:text-sm text-ink-muted">
-            अंतिम अपडेट: 2026 | पंडित मुरली शर्मा जी, नलखेड़ा
+            अंतिम अपडेट: 2026 | पंडित मुरली मनोहर शर्मा जी, नलखेड़ा
           </p>
         </div>
 

@@ -6,7 +6,7 @@ import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 const title = "गोपनीयता नीति (Privacy Policy)";
 const description =
-  "पंडित मुरली शर्मा जी की वेबसाइट पर पूजा, हवन व संकल्प बुकिंग हेतु साझा की गई व्यक्तिगत जानकारी की गोपनीयता नीति।";
+  "पंडित मुरली मनोहर शर्मा जी की वेबसाइट पर पूजा, हवन व संकल्प बुकिंग हेतु साझा की गई व्यक्तिगत जानकारी की गोपनीयता नीति।";
 
 export const metadata: Metadata = {
   title,

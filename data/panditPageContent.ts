@@ -48,7 +48,7 @@ export interface PanditPageContent {
 export const PANDIT_PAGE_DATA: Record<"hi" | "en", PanditPageContent> = {
   hi: {
     eyebrow: "ज्योतिषाचार्य एवं वैदिक साधक • नलखेड़ा",
-    heading: "पंडित मुरली शर्मा जी",
+    heading: "पंडित मुरली मनोहर शर्मा जी",
     subHeading:
       "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में सनातन वैदिक एवं तंत्रोक्त विधि से पूजा, हवन, कुंडली विश्लेषण और संकल्प सेवा",
     lineageBadge: "पिता श्री दुर्गा प्रसाद शर्मा • वैदिक परंपरा",
@@ -61,7 +61,7 @@ export const PANDIT_PAGE_DATA: Record<"hi" | "en", PanditPageContent> = {
     ],
     introHeading: "जीवन परिचय एवं साधना पथ",
     introParagraphs: [
-      "पंडित मुरली शर्मा जी (पिता श्री दुर्गा प्रसाद शर्मा) माँ बगलामुखी सिद्ध पीठ, नलखेड़ा (मध्य प्रदेश) के निष्ठावान वैदिक आचार्य एवं ज्योतिषाचार्य हैं। वर्षों से वे देश-विदेश से आने वाले श्रद्धालुओं के लिए शास्त्रोक्त हवन, विशेष महापूजा और दोष निवारण अनुष्ठान संपन्न करा रहे हैं।",
+      "पंडित मुरली मनोहर शर्मा जी (पिता श्री दुर्गा प्रसाद शर्मा) माँ बगलामुखी सिद्ध पीठ, नलखेड़ा (मध्य प्रदेश) के निष्ठावान वैदिक आचार्य एवं ज्योतिषाचार्य हैं। वर्षों से वे देश-विदेश से आने वाले श्रद्धालुओं के लिए शास्त्रोक्त हवन, विशेष महापूजा और दोष निवारण अनुष्ठान संपन्न करा रहे हैं।",
       "केवल कर्मकांड ही नहीं, बल्कि यजमान की जन्मकुंडली, हस्तरेखा और मुख-मुद्रा (फेस रीडिंग) का सूक्ष्म अध्ययन कर वे सही समस्या की जड़ तक पहुँचते हैं — ताकि अनावश्यक उपायों के बजाय सटीक वैदिक समाधान मिल सके।",
       "चाहे नलखेड़ा मंदिर परिसर में प्रत्यक्ष उपस्थित होकर हवन कराना हो या दूर बैठे परिवार के लिए लाइव वीडियो कॉल द्वारा संकल्प लेना हो, प्रत्येक अनुष्ठान पूर्ण शुद्धता व गोपनीयता के साथ कराया जाता है।",
     ],
@@ -177,7 +177,7 @@ export const PANDIT_PAGE_DATA: Record<"hi" | "en", PanditPageContent> = {
   },
   en: {
     eyebrow: "Vedic Astrologer & Sadhak • Nalkheda",
-    heading: "Pandit Murli Sharma Ji",
+    heading: "Pandit Murli Manohar Sharma Ji",
     subHeading:
       "Authentic Vedic & Tantric Puja, Havan, Kundli consultation and live Sankalp at Maa Baglamukhi Siddha Peeth, Nalkheda",
     lineageBadge: "S/o Shri Durga Prasad Sharma • Sanatan Tradition",
@@ -190,7 +190,7 @@ export const PANDIT_PAGE_DATA: Record<"hi" | "en", PanditPageContent> = {
     ],
     introHeading: "Sacred Lineage & Spiritual Journey",
     introParagraphs: [
-      "Pandit Murli Sharma Ji (S/o Shri Durga Prasad Sharma) serves at Maa Baglamukhi Siddha Peeth, Nalkheda (Madhya Pradesh). For years, he has guided devotees from across India and abroad with authentic Vedic Havans, Maha Anushthans, and Dosha Nivaran rituals.",
+      "Pandit Murli Manohar Sharma Ji (S/o Shri Durga Prasad Sharma) serves at Maa Baglamukhi Siddha Peeth, Nalkheda (Madhya Pradesh). For years, he has guided devotees from across India and abroad with authentic Vedic Havans, Maha Anushthans, and Dosha Nivaran rituals.",
       "Beyond performing rituals, he closely studies each devotee's Janam Kundli, Palmistry, and Face Reading to diagnose the root imbalance—ensuring clear, purposeful Vedic guidance without unnecessary remedies.",
       "Whether visiting Nalkheda Dham in person or joining remotely through a live video Sankalp, every ritual is conducted with strict purity, scriptural accuracy, and complete confidentiality.",
     ],
@@ -300,7 +300,7 @@ export const PANDIT_PAGE_DATA: Record<"hi" | "en", PanditPageContent> = {
     ],
     sankalpTitle: "Schedule Your Consultation & Sankalp",
     sankalpDesc:
-      "Speak directly with Pandit Murli Sharma Ji to understand which Vedic ritual fits your situation best.",
+      "Speak directly with Pandit Murli Manohar Sharma Ji to understand which Vedic ritual fits your situation best.",
     bookBtn: "Book with Pandit Ji",
     callBtn: "Call Directly",
   },

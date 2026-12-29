@@ -24,7 +24,7 @@ export const TESTIMONIALS_DATA: Record<"hi" | "en", TestimonialsSectionData> = {
     eyebrow: "भक्तों के वास्तविक अनुभव • 9 सत्यापित यजमान",
     heading: "समस्या, वैदिक समाधान और प्राप्त परिणाम",
     subHeading:
-      "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पंडित मुरली शर्मा जी द्वारा कराए गए हवन व अनुष्ठान से श्रद्धालुओं को मिले अनुभव",
+      "माँ बगलामुखी सिद्ध पीठ, नलखेड़ा में पंडित मुरली मनोहर शर्मा जी द्वारा कराए गए हवन व अनुष्ठान से श्रद्धालुओं को मिले अनुभव",
     problemLabel: "समस्या",
     solutionLabel: "समाधान एवं अनुभव",
     havanLabel: "कराया गया हवन",
@@ -126,7 +126,7 @@ export const TESTIMONIALS_DATA: Record<"hi" | "en", TestimonialsSectionData> = {
     eyebrow: "Devotees' Real Experiences • 9 Verified Yajmans",
     heading: "Challenges, Vedic Solutions & Divine Outcomes",
     subHeading:
-      "Verified journeys of devotees who performed Havan and Anushthan under the guidance of Pandit Murli Sharma Ji",
+      "Verified journeys of devotees who performed Havan and Anushthan under the guidance of Pandit Murli Manohar Sharma Ji",
     problemLabel: "Challenge",
     solutionLabel: "Solution & Outcome",
     havanLabel: "Havan Performed",

@@ -27,8 +27,8 @@ export const SITE_DATA = {
     mantraTop: "|| जय माँ बगलामुखी ||",
     mantraCenter: "|| जय माँ बगलामुखी ||",
     whatsappLabel: "WhatsApp करें",
-    panditName: "पंडित मुरली शर्मा जी",
-    panditShort: "पंडित मुरली शर्मा",
+    panditName: "पंडित मुरली मनोहर शर्मा जी",
+    panditShort: "पंडित मुरली मनोहर शर्मा",
     fatherName: "पिता श्री दुर्गा प्रसाद शर्मा",
     subBrand: "माँ बगलामुखी हवन पूजा, नलखेड़ा",
     title: "ज्योतिषाचार्य एवं वैदिक साधक",
@@ -71,7 +71,7 @@ export const SITE_DATA = {
     ],
     aboutSection: {
       subtitle: "|| हमारे बारे में ||",
-      heading: "पंडित मुरली शर्मा जी के बारे में",
+      heading: "पंडित मुरली मनोहर शर्मा जी के बारे में",
       description:
         "माँ बगलामुखी मंदिर, नलखेड़ा के प्रतिष्ठित पंडित जी जो वर्षों से श्रद्धालुओं के लिए पूजा, हवन एवं धार्मिक अनुष्ठान कर रहे हैं। उनका उद्देश्य है – धर्म, भक्ति और सकारात्मक ऊर्जा का संचार।",
       points: [
@@ -108,7 +108,7 @@ export const SITE_DATA = {
         "“धर्म, आस्था और सेवा के माध्यम से सभी के जीवन में सकारात्मक ऊर्जा का संचार करना ही हमारा उद्देश्य है।”",
       bioTitle: "हमारे बारे में",
       bioText:
-        "मैं पंडित मुरली शर्मा, माँ बगलामुखी की कृपा से वैदिक मंत्रों, हवन-पूजा और धार्मिक अनुष्ठानों का वर्षों से सेवा कार्य कर रहा हूँ। मेरा उद्देश्य है कि हर भक्त को सही मार्गदर्शन, शांति, समृद्धि और सकारात्मक ऊर्जा प्रदान की जाए।",
+        "मैं पंडित मुरली मनोहर शर्मा, माँ बगलामुखी की कृपा से वैदिक मंत्रों, हवन-पूजा और धार्मिक अनुष्ठानों का वर्षों से सेवा कार्य कर रहा हूँ। मेरा उद्देश्य है कि हर भक्त को सही मार्गदर्शन, शांति, समृद्धि और सकारात्मक ऊर्जा प्रदान की जाए।",
       bioFooter: "माँ बगलामुखी की कृपा से ही सब संभव है।",
       qualitiesTitle: "मेरी विशेषताएँ",
       qualities: [
@@ -281,7 +281,7 @@ export const SITE_DATA = {
         {
           name: "अमित वर्मा",
           city: "इंदौर",
-          text: "माँ बगलामुखी मंदिर में पंडित मुरली शर्मा जी द्वारा कराया गया विशेष हवन अत्यंत फलदायी रहा।",
+          text: "माँ बगलामुखी मंदिर में पंडित मुरली मनोहर शर्मा जी द्वारा कराया गया विशेष हवन अत्यंत फलदायी रहा।",
         },
         {
           name: "सुनीता पाटीदार",
@@ -303,7 +303,7 @@ export const SITE_DATA = {
         {
           name: "अमित वर्मा",
           city: "इंदौर",
-          text: "माँ बगलामुखी मंदिर में पंडित मुरली शर्मा जी द्वारा कराया गया विशेष हवन अत्यंत फलदायी रहा।",
+          text: "माँ बगलामुखी मंदिर में पंडित मुरली मनोहर शर्मा जी द्वारा कराया गया विशेष हवन अत्यंत फलदायी रहा।",
         },
       ],
     },
@@ -326,7 +326,7 @@ export const SITE_DATA = {
       followTitle: "Follow Us",
       rightTagline: "धर्म ही जीवन है",
       copyright:
-        "© 2026 Pandit Murli Sharma Ji. All Rights Reserved. | Designed with devotion ♥",
+        "© 2026 Pandit Murli Manohar Sharma Ji. All Rights Reserved. | Designed with devotion ♥",
     },
   },
 
@@ -334,8 +334,8 @@ export const SITE_DATA = {
     mantraTop: "|| Jai Maa Baglamukhi ||",
     mantraCenter: "|| Jai Maa Baglamukhi ||",
     whatsappLabel: "WhatsApp",
-    panditName: "Pandit Murli Sharma Ji",
-    panditShort: "Pandit Murli Sharma",
+    panditName: "Pandit Murli Manohar Sharma Ji",
+    panditShort: "Pandit Murli Manohar Sharma",
     fatherName: "S/o Shri Durga Prasad Sharma",
     subBrand: "Maa Baglamukhi Havan Puja, Nalkheda",
     title: "Astrologer & Vedic Sadhak",
@@ -378,7 +378,7 @@ export const SITE_DATA = {
     ],
     aboutSection: {
       subtitle: "|| About Us ||",
-      heading: "About Pandit Murli Sharma Ji",
+      heading: "About Pandit Murli Manohar Sharma Ji",
       description:
         "A revered priest at Maa Baglamukhi Mandir, Nalkheda, performing Puja, Havan, and Vedic rituals for devotees for years. His mission is spreading dharma, devotion, and positive energy.",
       points: [
@@ -415,7 +415,7 @@ export const SITE_DATA = {
         "“Spreading positive energy in everyone's life through dharma, faith, and service is our mission.”",
       bioTitle: "About Me",
       bioText:
-        "I am Pandit Murli Sharma, serving devotees for years with Vedic mantras, Havan-Puja, and sacred rituals by the grace of Maa Baglamukhi. My aim is to guide every devotee toward peace, prosperity, and positivity.",
+        "I am Pandit Murli Manohar Sharma, serving devotees for years with Vedic mantras, Havan-Puja, and sacred rituals by the grace of Maa Baglamukhi. My aim is to guide every devotee toward peace, prosperity, and positivity.",
       bioFooter: "Everything is possible by the grace of Maa Baglamukhi.",
       qualitiesTitle: "My Specialties",
       qualities: [
@@ -588,7 +588,7 @@ export const SITE_DATA = {
         {
           name: "Amit Verma",
           city: "Indore",
-          text: "The Vishesh Havan performed by Pandit Murli Sharma ji at Maa Baglamukhi temple was deeply fulfilling.",
+          text: "The Vishesh Havan performed by Pandit Murli Manohar Sharma ji at Maa Baglamukhi temple was deeply fulfilling.",
         },
         {
           name: "Sunita Patidar",
@@ -610,7 +610,7 @@ export const SITE_DATA = {
         {
           name: "Amit Verma",
           city: "Indore",
-          text: "The Vishesh Havan performed by Pandit Murli Sharma ji at Maa Baglamukhi temple was deeply fulfilling.",
+          text: "The Vishesh Havan performed by Pandit Murli Manohar Sharma ji at Maa Baglamukhi temple was deeply fulfilling.",
         },
       ],
     },
@@ -633,7 +633,7 @@ export const SITE_DATA = {
       followTitle: "Follow Us",
       rightTagline: "Dharma is Life",
       copyright:
-        "© 2026 Pandit Murli Sharma Ji. All Rights Reserved. | Designed with devotion ♥",
+        "© 2026 Pandit Murli Manohar Sharma Ji. All Rights Reserved. | Designed with devotion ♥",
     },
   },
 };

@@ -27,8 +27,8 @@ const MOBILE_SLIDES = [
   },
   {
     src: "/images/hero-havan-1.jpg",
-    altHi: "पंडित मुरली शर्मा जी द्वारा वैदिक हवन एवं संकल्प पूजन",
-    altEn: "Vedic Havan and Sankalp Puja by Pandit Murli Sharma Ji",
+    altHi: "पंडित मुरली मनोहर शर्मा जी द्वारा वैदिक हवन एवं संकल्प पूजन",
+    altEn: "Vedic Havan and Sankalp Puja by Pandit Murli Manohar Sharma Ji",
     posClass: "object-[center_58%]",
   },
   {

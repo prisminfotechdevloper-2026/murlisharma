@@ -5,9 +5,9 @@ import PanditJiPageClient from "@/components/pandit/PanditJiPageClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
-const title = "पंडित मुरली शर्मा जी • परिचय एवं साधना";
+const title = "पंडित मुरली मनोहर शर्मा जी • परिचय एवं साधना";
 const description =
-  "माँ बगलामुखी सिद्ध पीठ नलखेड़ा के वैदिक एवं तांत्रिक साधक पंडित मुरली शर्मा जी का परिचय, कुंडली व हस्तरेखा विशेषज्ञता और अनुष्ठान मार्गदर्शन।";
+  "माँ बगलामुखी सिद्ध पीठ नलखेड़ा के वैदिक एवं तांत्रिक साधक पंडित मुरली मनोहर शर्मा जी का परिचय, कुंडली व हस्तरेखा विशेषज्ञता और अनुष्ठान मार्गदर्शन।";
 
 export const metadata: Metadata = {
   title,
@@ -34,7 +34,7 @@ export default function PanditJiPage() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "होम", path: "/" },
-          { name: "पंडित मुरली शर्मा जी", path: "/pandit-ji" },
+          { name: "पंडित मुरली मनोहर शर्मा जी", path: "/pandit-ji" },
         ])}
       />
       <JsonLd
@@ -45,7 +45,7 @@ export default function PanditJiPage() {
           mainEntity: { "@id": `${SITE_URL}/#pandit-murli-sharma` },
         }}
       />
-      <Breadcrumbs currentLabel="पंडित मुरली शर्मा जी" />
+      <Breadcrumbs currentLabel="पंडित मुरली मनोहर शर्मा जी" />
       <PanditJiPageClient />
     </PageShell>
   );

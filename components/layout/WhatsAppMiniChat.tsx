@@ -33,7 +33,7 @@ interface QuickTopic {
 
 const CHAT_COPY = {
   hi: {
-    name: "पंडित मुरली शर्मा जी",
+    name: "पंडित मुरली मनोहर शर्मा जी",
     status: "ऑनलाइन • तुरंत मार्गदर्शन",
     today: "आज",
     greetingTitle: "|| जय माँ बगलामुखी ||",
@@ -76,7 +76,7 @@ const CHAT_COPY = {
     ] as QuickTopic[],
   },
   en: {
-    name: "Pandit Murli Sharma Ji",
+    name: "Pandit Murli Manohar Sharma Ji",
     status: "Online • Nalkheda Dham Desk",
     today: "TODAY",
     greetingTitle: "|| Jai Maa Baglamukhi ||",

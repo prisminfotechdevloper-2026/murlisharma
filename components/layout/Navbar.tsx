@@ -82,7 +82,7 @@ export default function Navbar({ overlay = false }: NavbarProps) {
             <div className="relative flex items-center justify-center">
               <Image
                 src="/images/om-logo.png"
-                alt={isHi ? "पंडित मुरली शर्मा जी" : "Pandit Murli Sharma Ji"}
+                alt={isHi ? "पंडित मुरली मनोहर शर्मा जी" : "Pandit Murli Manohar Sharma Ji"}
                 width={48}
                 height={44}
                 priority
@@ -101,7 +101,7 @@ export default function Navbar({ overlay = false }: NavbarProps) {
               className="hidden lg:block h-5 w-[1.5px] bg-brand/45 shrink-0"
             />
             <span className="font-heading text-[16px] sm:text-lg lg:text-xl xl:text-[22px] font-bold text-brand tracking-tight whitespace-nowrap">
-              {isHi ? "पंडित मुरली शर्मा जी" : "Pandit Murli Sharma Ji"}
+              {isHi ? "पंडित मुरली मनोहर शर्मा जी" : "Pandit Murli Manohar Sharma Ji"}
             </span>
           </Link>
 
