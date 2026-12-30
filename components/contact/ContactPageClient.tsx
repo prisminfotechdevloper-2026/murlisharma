@@ -54,48 +54,48 @@ export default function ContactPageClient() {
             </p>
           </div>
 
-          {/* 3 Instant Contact Pills */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          {/* 4 Instant Contact Pills — Clean 2x2 Grid on Mobile, Flex Row on Tablet+ */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-1">
             <a
               href={`tel:+91${COMMON_INFO.phone}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white text-brand hover:bg-surface-warm font-bold text-xs sm:text-sm px-5 py-2.5 shadow-md transition-[transform,background-color] active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white text-brand hover:bg-surface-warm font-bold text-[11.5px] sm:text-sm px-3 sm:px-5 py-2.5 shadow-md transition-[transform,background-color] active:scale-95 whitespace-nowrap min-w-0"
             >
-              <Phone className="w-4 h-4 text-saffron shrink-0" />
-              <span>{COMMON_INFO.phoneFormatted}</span>
+              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron shrink-0" />
+              <span className="truncate">{COMMON_INFO.phoneFormatted}</span>
             </a>
 
             <a
               href={directWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2EE573] via-[#25D366] to-[#128C7E] text-white font-bold text-xs sm:text-sm px-5 py-2.5 border border-white/40 shadow-[0_8px_22px_rgba(18,140,126,0.38),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-[transform,filter] hover:brightness-105 active:scale-95"
+              className="group relative overflow-hidden inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#2EE573] via-[#25D366] to-[#128C7E] text-white font-bold text-[11.5px] sm:text-sm px-3 sm:px-5 py-2.5 border border-white/40 shadow-[0_8px_22px_rgba(18,140,126,0.38),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-[transform,filter] hover:brightness-105 active:scale-95 whitespace-nowrap min-w-0"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 nav-cta-sweep-hover"
               />
-              <WhatsAppBrandGlyph className="relative z-10 w-4 h-4 shrink-0" />
-              <span className="relative z-10">{content.quickWaLabel}</span>
+              <WhatsAppBrandGlyph className="relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="relative z-10 truncate">{content.quickWaLabel}</span>
             </a>
 
             <a
               href={COMMON_INFO.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-gold-light border border-gold/55 font-bold text-xs sm:text-sm px-5 py-2.5 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/15 hover:bg-white/25 text-gold-light border border-gold/55 font-bold text-[11px] sm:text-sm px-3 sm:px-5 py-2.5 transition-colors whitespace-nowrap min-w-0"
             >
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span>{content.quickMapLabel}</span>
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="truncate">{content.quickMapLabel}</span>
             </a>
 
             <a
               href={COMMON_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-xs sm:text-sm px-4 py-2.5 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-[11px] sm:text-sm px-3 sm:px-4 py-2.5 transition-colors whitespace-nowrap min-w-0"
             >
-              <InstagramGlyph className="w-4 h-4 text-gold-light shrink-0" />
-              <span>{COMMON_INFO.instagramHandle}</span>
+              <InstagramGlyph className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-light shrink-0" />
+              <span className="truncate">{COMMON_INFO.instagramHandle}</span>
             </a>
           </div>
         </div>

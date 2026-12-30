@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Home } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useBooking } from "@/context/BookingContext";
 import { useGlidingNavPill } from "@/hooks/useGlidingNavPill";
 
 interface NavbarProps {
@@ -25,6 +26,8 @@ function getNavLinks(isHi: boolean) {
 export default function Navbar({ overlay = false }: NavbarProps) {
   const pathname = usePathname();
   const { lang, setLang } = useLanguage();
+  const { bookingHref, arrivalSeq, desktopTargetRef } =
+    useBooking();
   const [prevPath, setPrevPath] = useState(pathname);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [sheenKey, setSheenKey] = useState(0);
@@ -199,22 +202,40 @@ export default function Navbar({ overlay = false }: NavbarProps) {
           </div>
 
           <Link
-            href="/contact"
+            ref={desktopTargetRef}
+            href={bookingHref}
             onClick={handleCtaClick}
-            className="anim-cta-windup group relative overflow-hidden hidden lg:inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm xl:text-[15px] px-4 xl:px-5 py-2.5 rounded-full border border-white/50 shadow-sm whitespace-nowrap"
+            className="anim-cta-windup group relative hidden lg:inline-flex rounded-full"
           >
             <span
-              key={ctaSweepKey}
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-gold-light/40 to-transparent opacity-0 nav-cta-sweep-hover ${
-                ctaSweepKey > 0 ? "anim-nav-cta-sweep" : ""
+              key={arrivalSeq > 0 ? `desk-arrive-${arrivalSeq}` : "desk-cta-idle"}
+              className={`relative overflow-visible inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white font-bold text-sm xl:text-[15px] px-4 xl:px-5 py-2.5 rounded-full border border-white/50 shadow-sm whitespace-nowrap ${
+                arrivalSeq > 0 ? "anim-booking-arrive" : ""
               }`}
-            />
-            <CalendarDays className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
-            <span className="relative z-10">
-              {isHi ? "बुकिंग करें" : "Book Now"}
+            >
+              {arrivalSeq > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1 rounded-full border-2 border-gold-light anim-nav-orbital"
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full overflow-hidden"
+              >
+                <span
+                  key={ctaSweepKey}
+                  className={`block w-full h-full bg-gradient-to-r from-transparent via-gold-light/40 to-transparent opacity-0 nav-cta-sweep-hover ${
+                    ctaSweepKey > 0 || arrivalSeq > 0 ? "anim-nav-cta-sweep" : ""
+                  }`}
+                />
+              </span>
+              <CalendarDays className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
+              <span className="relative z-10">
+                {isHi ? "बुकिंग करें" : "Book Now"}
+              </span>
+              <ArrowRight className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
-            <ArrowRight className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

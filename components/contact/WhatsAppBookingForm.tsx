@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CalendarDays, CheckCircle2, ExternalLink } from "lucide-react";
 import type { ContactPageContent } from "@/data/contactContent";
 import { HAVAN_PUJA_DATA } from "@/data/havanPujaContent";
+import { useBooking } from "@/context/BookingContext";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppBrandGlyph } from "@/components/layout/WhatsAppMiniChat";
 
@@ -69,6 +70,7 @@ export default function WhatsAppBookingForm({
 }: WhatsAppBookingFormProps) {
   const isHi = lang === "hi";
   const searchParams = useSearchParams();
+  const { selectedRitualId, selectRitual } = useBooking();
   const ritualList = HAVAN_PUJA_DATA[lang].rituals;
 
   const pujaOptions = [
@@ -85,12 +87,28 @@ export default function WhatsAppBookingForm({
     },
   ];
 
-  const initialPuja = buildInitialPuja(searchParams.get("puja"), pujaOptions);
+  const queryPuja = searchParams.get("puja");
+  const effectivePujaId = queryPuja ?? selectedRitualId;
+  const initialPuja = buildInitialPuja(effectivePujaId, pujaOptions);
+  const isAutoSelected = Boolean(
+    effectivePujaId && pujaOptions.some((o) => o.id === effectivePujaId)
+  );
 
+  const [prevPujaId, setPrevPujaId] = useState<string | null>(effectivePujaId);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
   const [selectedPuja, setSelectedPuja] = useState(initialPuja);
+
+  if (prevPujaId !== effectivePujaId) {
+    setPrevPujaId(effectivePujaId);
+    if (effectivePujaId) {
+      const matched = pujaOptions.find((o) => o.id === effectivePujaId);
+      if (matched) {
+        setSelectedPuja(matched.title);
+      }
+    }
+  }
   const [mode, setMode] = useState<"in-person" | "online">("in-person");
   const [preferredDate, setPreferredDate] = useState("");
   const [message, setMessage] = useState("");
@@ -214,13 +232,30 @@ export default function WhatsAppBookingForm({
         </div>
 
         <label className="block space-y-1.5">
-          <span className="block text-xs font-bold text-ink">
-            {content.pujaLabel}
+          <span className="flex items-center justify-between gap-2 text-xs font-bold text-ink">
+            <span>{content.pujaLabel}</span>
+            {isAutoSelected && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-warm border border-gold/80 px-2 py-0.5 text-[10px] font-bold text-brand">
+                <CheckCircle2 className="w-3 h-3 text-saffron shrink-0" />
+                {isHi ? "स्वतः चयनित" : "Auto-selected"}
+              </span>
+            )}
           </span>
           <select
             value={selectedPuja}
-            onChange={(e) => setSelectedPuja(e.target.value)}
-            className="w-full rounded-xl border border-border-warm bg-surface-soft/60 px-3.5 py-2.5 text-sm font-semibold text-brand focus:border-brand focus:bg-white focus:outline-none transition-colors"
+            onChange={(e) => {
+              const nextTitle = e.target.value;
+              setSelectedPuja(nextTitle);
+              const matched = pujaOptions.find((o) => o.title === nextTitle);
+              if (matched) {
+                selectRitual(matched.id);
+              }
+            }}
+            className={`w-full rounded-xl border px-3.5 py-2.5 text-sm font-semibold text-brand focus:border-brand focus:bg-white focus:outline-none transition-colors ${
+              isAutoSelected
+                ? "border-gold bg-surface-soft ring-2 ring-gold/25"
+                : "border-border-warm bg-surface-soft/60"
+            }`}
           >
             {pujaOptions.map((opt) => (
               <option key={opt.id} value={opt.title}>

@@ -3,6 +3,7 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { BookingProvider } from "@/context/BookingContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
@@ -39,7 +40,9 @@ export default function AppProviders({
 }) {
   return (
     <LanguageProvider>
-      <SiteChrome>{children}</SiteChrome>
+      <BookingProvider>
+        <SiteChrome>{children}</SiteChrome>
+      </BookingProvider>
     </LanguageProvider>
   );
 }

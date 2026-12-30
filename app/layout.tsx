@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import AppProviders from "@/providers/AppProviders";
+import PhoneClickTracker from "@/components/analytics/PhoneClickTracker";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL, buildRootEntityGraph } from "@/lib/seo";
 
@@ -80,8 +82,22 @@ export default function RootLayout({
       className={`${notoDevanagari.variable} ${tiroDevanagari.variable}`}
     >
       <body className="antialiased selection:bg-surface-tint selection:text-brand">
+        <Script
+          id="google-tag-gtm-src"
+          src="https://www.googletagmanager.com/gtag/js?id=GTM-K246SSDP"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'GTM-K246SSDP');
+          `}
+        </Script>
         <JsonLd data={buildRootEntityGraph()} />
         <AppProviders>{children}</AppProviders>
+        <PhoneClickTracker />
         <GoogleAnalytics gaId="G-71BRPH25MW" />
       </body>
     </html>

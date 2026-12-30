@@ -5,17 +5,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BadgeCheck,
-  CalendarDays,
+  CalendarCheck,
   Flame,
   Home,
   Landmark,
+  Phone,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useBooking } from "@/context/BookingContext";
 import { useGlidingNavPill } from "@/hooks/useGlidingNavPill";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { lang } = useLanguage();
+  const { selectedRitualId, bookingHref, arrivalSeq, mobileTargetRef } =
+    useBooking();
   const isHi = lang === "hi";
 
   const [prevPath, setPrevPath] = useState(pathname);
@@ -32,7 +36,7 @@ export default function MobileBottomNav() {
     { href: "/puja-havan", label: isHi ? "पूजा हवन" : "Puja", icon: Flame },
     { href: "/mandir", label: isHi ? "मंदिर" : "Mandir", icon: Landmark },
     { href: "/anubhav", label: isHi ? "अनुभव" : "Reviews", icon: BadgeCheck },
-    { href: "/contact", label: isHi ? "बुकिंग" : "Book", icon: CalendarDays },
+    { href: "/contact", label: isHi ? "संपर्क" : "Contact", icon: Phone },
   ];
 
   const activeHref = pendingHref ?? pathname;
@@ -47,17 +51,75 @@ export default function MobileBottomNav() {
     }
   };
 
+  const handleBookingClick = () => {
+    if (activeHref !== "/contact") {
+      setPendingHref("/contact");
+      setSheenKey((k) => k + 1);
+    }
+  };
+
+  const hasSelectedRitual = Boolean(selectedRitualId);
+
   return (
     <nav
       aria-label={isHi ? "मोबाइल नेविगेशन" : "Mobile bottom navigation"}
-      className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-surface/95 backdrop-blur-md border-t border-border-warm/80 shadow-[0_-6px_22px_rgba(43,13,3,0.08)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-surface/95 backdrop-blur-md border-t border-gold/60 shadow-[0_-6px_22px_rgba(43,13,3,0.08)] pb-[env(safe-area-inset-bottom)]"
     >
+      {/* Floating Center Puja Booking Tab (matches Screenshot 1) */}
+      <div className="pointer-events-auto absolute left-1/2 -translate-x-1/2 bottom-[calc(100%-6px)] z-20">
+        <Link
+          ref={mobileTargetRef}
+          href={bookingHref}
+          onClick={handleBookingClick}
+          aria-label={
+            hasSelectedRitual
+              ? isHi
+                ? "पूजा बुकिंग (चयनित हवन के साथ)"
+                : "Book Puja (with selected havan)"
+              : isHi
+              ? "पूजा बुकिंग"
+              : "Book Puja"
+          }
+          className="group relative block focus-visible:rounded-t-2xl active:scale-95 transition-transform duration-150"
+        >
+          <span
+            key={arrivalSeq > 0 ? `arrive-${arrivalSeq}` : "booking-idle"}
+            className={`relative overflow-visible inline-flex items-center justify-center gap-1.5 rounded-t-2xl rounded-b-[4px] bg-gradient-to-b from-brand-bright via-brand to-[#4E0303] border-t border-x border-gold px-4 py-2 text-white shadow-[0_-6px_18px_rgba(124,10,10,0.28),0_4px_10px_rgba(43,13,3,0.2)] whitespace-nowrap transition-[filter] duration-200 hover:brightness-105 ${
+              arrivalSeq > 0 ? "anim-booking-arrive" : ""
+            }`}
+          >
+            {arrivalSeq > 0 && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-t-2xl rounded-b-md border-2 border-gold-light anim-nav-orbital"
+              />
+            )}
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-t-2xl rounded-b-[4px] overflow-hidden"
+            >
+              <span
+                className={`block w-full h-full bg-gradient-to-r from-transparent via-gold-light/45 to-transparent opacity-0 nav-cta-sweep-hover ${
+                  arrivalSeq > 0 ? "anim-nav-cta-sweep" : ""
+                }`}
+              />
+            </span>
+
+            <CalendarCheck className="relative z-10 w-4 h-4 text-gold-light shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
+            <span className="relative z-10 text-[13px] font-extrabold leading-none tracking-wide">
+              {isHi ? "पूजा बुकिंग" : "Book Puja"}
+            </span>
+          </span>
+        </Link>
+      </div>
+
       <div
         ref={(el) => {
           containerRef.current = el;
         }}
         data-pill-ready="false"
-        className="group/mnav relative grid grid-cols-5 h-16 max-w-xl mx-auto px-1"
+        className="group/mnav relative grid grid-cols-5 h-16 max-w-xl mx-auto px-1 pt-1"
       >
         <div
           ref={pillRef}

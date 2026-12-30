@@ -2,6 +2,7 @@
 
 import type { MutableRefObject } from "react";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, Globe } from "lucide-react";
@@ -9,6 +10,7 @@ import type {
   HavanPujaSectionData,
   RitualCatalogItem,
 } from "@/data/havanPujaContent";
+import { useBooking } from "@/context/BookingContext";
 import {
   useMovingInArcs,
   type ArcFlightState,
@@ -29,11 +31,13 @@ function ArcFlightOverlay({
   trailPathRef: MutableRefObject<SVGPathElement | null>;
   flyingOrbRef: MutableRefObject<HTMLDivElement | null>;
 }) {
-  return (
+  const { ritual, width, height } = arcFlight;
+
+  const overlay = (
     <div
       key={arcFlight.id}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-50 overflow-visible"
+      className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
     >
       <svg className="w-full h-full overflow-visible">
         <path
@@ -41,7 +45,7 @@ function ArcFlightOverlay({
           d={arcFlight.pathD}
           fill="none"
           stroke="url(#arcTrailGold)"
-          strokeWidth="3"
+          strokeWidth="3.2"
           strokeLinecap="round"
           style={{ opacity: 0 }}
         />
@@ -54,24 +58,45 @@ function ArcFlightOverlay({
             x2={arcFlight.endX}
             y2={arcFlight.endY}
           >
-            <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.2" />
             <stop offset="55%" stopColor="#E2A23B" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#7C0A0A" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#7C0A0A" stopOpacity="0.98" />
           </linearGradient>
         </defs>
       </svg>
 
+      {/* Whole flying Havan/Puja pill clone */}
       <div
         ref={flyingOrbRef}
         style={{
-          transform: `translate3d(${arcFlight.startX}px, ${arcFlight.startY}px, 0) translate(-50%, -50%) rotate(${arcFlight.startAngle}deg)`,
+          width: `${width}px`,
+          height: `${height}px`,
+          transform: `translate3d(${arcFlight.startX}px, ${arcFlight.startY}px, 0) translate(-50%, -50%) scale(1)`,
         }}
-        className="absolute left-0 top-0 w-9 h-9 rounded-full bg-gradient-to-br from-brand-bright via-brand to-brand-deep text-gold-light border-2 border-gold-light shadow-[0_6px_20px_rgba(124,10,10,0.4),0_0_14px_rgba(252,211,77,0.55)] flex items-center justify-center"
+        className="fixed left-0 top-0 flex items-center gap-2 sm:gap-2.5 rounded-full p-1.5 pr-2 sm:pr-2.5 text-left bg-gradient-to-r from-brand-deep via-brand to-brand-bright text-white border-2 border-gold-light shadow-[0_12px_30px_rgba(124,10,10,0.45),0_0_20px_rgba(252,211,77,0.55)]"
       >
-        <SacredRitualArrowIcon className="w-4 h-4 shrink-0" />
+        <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 bg-black/25 border border-gold-light/70">
+          <RitualBadgeIcon iconKey={ritual.iconKey} isSelected={true} />
+        </span>
+
+        <div className="min-w-0 flex-1">
+          <span className="font-heading text-xs sm:text-sm font-extrabold block leading-tight truncate">
+            {ritual.title}
+          </span>
+          <span className="block text-[10px] sm:text-[11px] font-semibold truncate text-gold-light">
+            {ritual.price} • {ritual.duration}
+          </span>
+        </div>
+
+        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 border bg-black/25 border-gold-light/70 text-gold-light">
+          <SacredRitualArrowIcon className="w-3.5 h-3.5" />
+        </span>
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(overlay, document.body);
 }
 
 interface HavanTypesStageProps {
@@ -92,6 +117,13 @@ export default function HavanTypesStage({
   const activeRitual =
     data.rituals.find((r) => r.id === activeRitualId) ?? data.rituals[0];
 
+  const {
+    selectedRitualId,
+    selectRitual,
+    triggerArrival,
+    getActiveTargetEl,
+  } = useBooking();
+
   const [landingRitualId, setLandingRitualId] = useState<string | null>(null);
   const {
     arcFlight,
@@ -101,12 +133,23 @@ export default function HavanTypesStage({
     flyingOrbRef,
     trailPathRef,
     launchArc,
-  } = useMovingInArcs(setLandingRitualId);
+  } = useMovingInArcs({
+    resolveTargetEl: getActiveTargetEl,
+    onArrive: (ritualId, targetKind) => {
+      triggerArrival(ritualId);
+      if (targetKind === "inline") {
+        setLandingRitualId(ritualId);
+      }
+    },
+  });
 
   const handleRitualPick = (ritual: RitualCatalogItem) => {
-    if (ritual.id === activeRitual.id) return;
+    if (ritual.id === activeRitual.id && selectedRitualId === ritual.id) {
+      return;
+    }
     setLandingRitualId(null);
     onSelectRitual(ritual.id);
+    selectRitual(ritual.id);
     requestAnimationFrame(() => launchArc(ritual));
   };
 
@@ -154,17 +197,24 @@ export default function HavanTypesStage({
         >
           {data.rituals.map((ritual) => {
             const isSelected = ritual.id === activeRitual.id;
-            const isLaunching = arcFlight?.ritualId === ritual.id;
+            const isLaunching = arcFlight?.ritual.id === ritual.id;
             return (
               <button
                 key={ritual.id}
+                ref={(el) => {
+                  sourceRefs.current[ritual.id] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleRitualPick(ritual)}
-                className={`group flex items-center gap-2 sm:gap-2.5 rounded-full p-1.5 pr-2 sm:pr-2.5 text-left transition-[transform,background-color,border-color,color,box-shadow] duration-300 border ${
+                className={`group flex items-center gap-2 sm:gap-2.5 rounded-full p-1.5 pr-2 sm:pr-2.5 text-left transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 border ${
+                  isLaunching
+                    ? "opacity-45 scale-[0.96]"
+                    : ""
+                } ${
                   isSelected
-                    ? "bg-gradient-to-r from-brand-deep via-brand to-brand-bright text-white border-brand shadow-md -translate-y-0.5 cursor-default"
+                    ? "bg-gradient-to-r from-brand-deep via-brand to-brand-bright text-white border-brand shadow-md -translate-y-0.5 cursor-pointer"
                     : "bg-white/90 hover:bg-white text-ink border-gold/70 hover:border-brand shadow-2xs cursor-pointer"
                 }`}
               >
@@ -195,14 +245,9 @@ export default function HavanTypesStage({
                 </div>
 
                 <span
-                  ref={(el) => {
-                    sourceRefs.current[ritual.id] = el;
-                  }}
                   aria-hidden="true"
-                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 border transition-[transform,opacity,background-color,border-color,color] duration-300 ${
-                    isLaunching
-                      ? "opacity-25 scale-75"
-                      : isSelected
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 border transition-[transform,background-color,border-color,color] duration-300 ${
+                    isSelected
                       ? "bg-black/25 border-gold-light/70 text-gold-light"
                       : "bg-surface-warm/90 border-gold/55 text-brand group-hover:bg-brand group-hover:border-brand group-hover:text-gold-light group-hover:translate-x-0.5"
                   }`}
